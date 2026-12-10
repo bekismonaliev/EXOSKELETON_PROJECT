@@ -201,3 +201,18 @@
 - Sonuç: inme tepe açıları hedefte; bilek limit dışı %20 → %0; animasyon batması 6.5 → 0 cm.
 - Test: `test_motion_library` 22/22, `test_m4_gui(false)` 5/5, `test_m3_closed_loop` 11/11, `test_human_torque` 25/25, smoke 21/21, regresyon 32/32, checkcode uyarısız. Süre bütçesi (2 saat) içinde kaldı; yedek plan (pelvis yüksekliği ayarı) gerekmedi.
 - Yedek: `_backup/20261210/asama12_inis/`.
+
+## 2026-12-10 – M5 yeniden üretildi: kısıtlı seçim, Pareto, PID-PSO varyantı
+- Karar (kullanıcı): "En uygun ayar" = efor azalması ≥ %30 (dış iskeletsiz duruma göre) ve RMSE ≤ 2° olanlar içinde enerjisi en düşük ayar. Keyfi ağırlıklı J kullanılmıyor; eşit ağırlıklı J noktası yalnız karşılaştırma için işaretleniyor.
+- Karar (kullanıcı): Zayıf senaryoda kazançlar elle ayarlanmadı. "PID-PSO" varyantı ayrıca raporlanıyor: destek %60, g PSO ile, amaç kısıtlı seçim kuralı. RMSE koşulu değişmedi.
+- Karar: Destek taraması %10 adım, 5 hareket × 2 senaryo (PID, Simscape, dış iskelet kütleli, bilek 70 N·m).
+- Eklendi:
+  - `run_m5_results` S bölümü (`M5_S_selection.csv`, `M5_Pareto_energy_effort.png`, 300 dpi). Tüm M5 grafikleri artık 300 dpi.
+  - A'ya `PID-PSO` satırları ve `KazancOlcegi` sütunu.
+- Sonuç (simülasyon):
+  - Seçilen ayarlar: sağlıklıda PID %30–40 (güç 15–56 W), zayıfta PID %30 (15–42 W). Efor kısıtı bağlayıcı.
+  - Eşit ağırlıklı J, %50–80 destek seçiyor (1.3–2.6 kat güç).
+  - 70 N·m ile zayıf senaryoda tüm kontrolcüler RMSE ≤ 2° koşulunu sağlıyor.
+  - PID-PSO: g 0.25–0.44; enerji kazancı küçük (yürüme 87 → 85 W).
+- Eski 45 N·m B grafiği `_to_delete/06_Results/20261210_m5/` altına taşındı.
+- Test: `run_m5_results` A/B/S/C/W/P hatasız; önceki adımda regresyon 32/32, smoke 21/21, `test_m3_closed_loop` 11/11; checkcode uyarısız.
