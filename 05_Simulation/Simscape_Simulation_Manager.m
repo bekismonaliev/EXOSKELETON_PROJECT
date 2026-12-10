@@ -104,6 +104,7 @@ try
 catch ME
     stable = false;  msg = ME.message;  so = [];
 end
+if sopts.Visualize, meSideView('Exo_Bilateral_M3_CL'); end
 st = Simscape_Controller_Step('stats');
 
 if stable
@@ -146,6 +147,24 @@ R.Simscape = struct('Model','Exo_Bilateral_M3_CL','ExoMass',sopts.ExoMass,'TauFr
     'SolverSteps',nSolver,'ControllerCalls',st.nCall,'WallTime_s',toc(tic0),'Error',msg);
 R.HumanModelNote = ['Simscape closed_loop: insan plant içinde; tau_bio sanal çevre yükü (tau_serbest Simscape ' ...
     'ters dinamiğinden). Simülasyon sonucu; insan parametreleri (V3) varsayımsaldır.'];
+end
+
+function meSideView(mdl)
+% Mechanics Explorer açılışta yan görünüm + Fit (Karar 10.12.2026). Model x-y sagital düzlemde, yerçekimi -y:
+% 'Front' (XY düzlemine bakış) yan görünümdür. Mechanics Explorer araç çubuğunun çağırdığı iç fonksiyonlar
+% (simmechanics.sli.internal.explorer.setView / fitView, R2026b) kullanılır; belgelenmemiştir ve batch modunda
+% Explorer açılmadığından yalnız arayüzde elle doğrulanabilir. Başarısız olursa yalnız uyarı yazar.
+cb = struct('Context',struct('Object',struct('ModelName',mdl,'Name',mdl,'ExplorerId',mdl)));
+for k = 1:10                                               % Explorer simülasyondan sonra açılabilir
+    try
+        simmechanics.sli.internal.explorer.setView('Front', cb);
+        simmechanics.sli.internal.explorer.fitView(cb);
+        return;
+    catch err
+        pause(0.5);
+    end
+end
+warning('Simscape_Simulation_Manager:meView', 'Mechanics Explorer görünümü ayarlanamadı: %s', err.message);
 end
 
 function S = floorRows(D, motion, q, t)

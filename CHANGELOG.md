@@ -269,3 +269,12 @@
 - Bilinen sınırlama: Merdiven çıkmada ön ayakla basış (ayak ~36° eğik) var. Legacy pelvis yolu ve DF 11.5° hedefi nedeniyle; batma yok. Düzeltilmedi, belgelendi.
 - Test: `test_motion_library` 24/24, `test_stairs_geometry` 10/10, `test_m3_closed_loop` 11/11, regresyon 32/32, smoke 21/21, checkcode uyarısız.
 - Yedek: `_backup/20261210/asama18_merdiven/`.
+
+## 2026-12-10 – Arayüz: tork grafiği, Mechanics Explorer görünümü, başlık
+- Hata: Yürümede tork grafiği y 0–1 ve dikey çizgilerle görünüyordu. Çizim `07_GUI/Exo_Plot.m`'ye taşındı:
+  - Eksen her çizimde sıfırlanıyor, y sınırları veriden açıkça ayarlanıyor, veri yönü sabit.
+  - Veri doğrulandı: 4 kontrolcü, NaN yok.
+  - Test: bozulmuş eksende 4 seçenek (`plot_panel_walking.png`).
+- Karar (kullanıcı): Mechanics Explorer açılışta yan görünüm (`Front`) + Fit (`meSideView`, iç fonksiyonlar). Batch'te ME açılmadığından elle doğrulanmalı.
+- Karar (kullanıcı): 3B başlık ayrı etiket satırında; araç çubuğuyla çakışmıyor.
+- Test: checkcode uyarısız; `Visualize` koşusu batch'te kararlı, ME ayarı sonra `off`; smoke 21/21. Arayüz elle test edilecek (kullanıcı).

@@ -69,3 +69,13 @@ Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirement
 - Simscape zemini (`floorRows`) aynı geometriyi kullanıyor.
 - Kamera alt sınırı artık ayağa göre; inişte öndeki alt basamaklar görünüyor.
 - Test (arayüz açmaz): `test_stairs_geometry`, 10/10 PASS. Yan görünüm PNG'leri `06_Results/20261210_m4/stairs_*.png`.
+
+**Düzeltmeler (10.12.2026 akşamı):**
+- **Tork/güç grafiği (`07_GUI/Exo_Plot.m`):** Yürümede grafik y 0–1 ve yalnız dikey çizgilerle görünüyordu.
+  - Veri doğruydu: dört kontrolcüde de 6x401, NaN yok, −80…41 N·m. Hata canlı uifigure'da oluşuyor ve batch'te yeniden üretilemedi.
+  - Çizim ayrı fonksiyona taşındı. Her çizimde eksen sıfırlanıyor (limit modları, görünüm 2B, lejant), veri yönü 6xN'e getiriliyor, y sınırları veriden açıkça ayarlanıyor; veri yoksa eksende uyarı yazıyor.
+  - Test: önceden bozulmuş eksende (3B görünüm, y 0–1 elle, dikey çizgiler) dört seçenek doğru çiziliyor: `06_Results/20261210_m4/plot_panel_walking.png`.
+- **Mechanics Explorer:** "Mechanics Explorer" düğmesiyle açılınca yan görünüm (`Front`, x-y sagital düzlem) + Fit uygulanıyor (`Simscape_Simulation_Manager > meSideView`).
+  - Kullanılan fonksiyonlar ME araç çubuğunun çağırdığı belgelenmemiş iç fonksiyonlar (`simmechanics.sli.internal.explorer.setView/fitView`).
+  - Batch modunda ME açılmadığı için **elle doğrulanmalı**. Başarısız olursa yalnız uyarı yazılıyor.
+- **Başlık:** 3B görünüm başlığı eksenin içinden üstteki ayrı bir etiket satırına taşındı; eksen araç çubuğuyla çakışmıyor.

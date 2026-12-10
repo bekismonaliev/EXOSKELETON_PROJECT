@@ -58,9 +58,12 @@ st = uilabel(L,'Text',sprintf(['Hazır. "Simüle et" Simscape modelini koşar (i
     '1–2 dk sürebilir).\nSonuçlar simülasyon sonucudur (SIL).']),'WordWrap','on','VerticalAlignment','top');
 place(st,18,[1 2]);
 
-Rt = uigridlayout(g,[2 1]);  Rt.RowHeight = {'2.1x','1x'};  Rt.Padding = [0 0 0 0];
-ax = uiaxes(Rt);  ax.Layout.Row = 1;  title(ax,'3B görünüm (simüle edilen eklem açıları)');
-Bt = uigridlayout(Rt,[1 3]);  Bt.Layout.Row = 2;  Bt.ColumnWidth = {'1.4x','1x','1x'};  Bt.Padding = [0 0 0 0];
+Rt = uigridlayout(g,[3 1]);  Rt.RowHeight = {24,'2.1x','1x'};  Rt.Padding = [0 0 0 0];  Rt.RowSpacing = 2;
+% Başlık eksenin İÇİNDE değil, üstte ayrı satırda: eksen araç çubuğuyla çakışmaz (Karar 10.12.2026)
+ttl = uilabel(Rt,'Text','3B görünüm (simüle edilen eklem açıları)','FontWeight','bold', ...
+    'HorizontalAlignment','center');  ttl.Layout.Row = 1;
+ax = uiaxes(Rt);  ax.Layout.Row = 2;
+Bt = uigridlayout(Rt,[1 3]);  Bt.Layout.Row = 3;  Bt.ColumnWidth = {'1.4x','1x','1x'};  Bt.Padding = [0 0 0 0];
 axP = uiaxes(Bt);  axP.Layout.Column = 1;
 tbl = uitable(Bt,'ColumnName',{'Parametre','İnsan','Dış iskelet'},'RowName',{});  tbl.Layout.Column = 2;
 txt = uitextarea(Bt,'Editable','off','FontName','Consolas');  txt.Layout.Column = 3;
@@ -89,7 +92,8 @@ app = struct('fig',fig,'simulate',@() onSimulate(),'close',@() onClose(), ...
         F = Exo_Scene('prepare',R,D);
         H = Exo_Scene('build',ax,F);
         Exo_Scene('visible',H,cH.Value,cE.Value);
-        title(ax,sprintf('%s | %s | destek %%%d — simüle edilen eklem açıları',dMot.Value,dCtl.Value,round(100*asst)));
+        ttl.Text = sprintf('%s | %s | destek %%%d — simüle edilen eklem açıları (simülasyon sonucu)', ...
+            dMot.Value,dCtl.Value,round(100*asst));
         drawPlot();  updateTable();  updateMetrics();
         showFrame(1);
         bPlay.Enable = 'on';  bME.Enable = 'on';
@@ -146,29 +150,7 @@ app = struct('fig',fig,'simulate',@() onSimulate(),'close',@() onClose(), ...
 
 % ---------------------------------------------------------------- grafik, tablo, metrikler
     function drawPlot()
-        cla(axP);  hold(axP,'on');  grid(axP,'on');
-        if isempty(R), return; end
-        t = R.Time;
-        switch dPlot.Value
-            case 'Dış iskelet torku'
-                plot(axP,t,R.Torque');  ylabel(axP,'tau_{exo} (N·m)');  legend(axP,jn,'Location','eastoutside','FontSize',7);
-            case 'İnsan torku'
-                plot(axP,t,R.TorqueHuman');  ylabel(axP,'tau_{insan} (N·m)');  legend(axP,jn,'Location','eastoutside','FontSize',7);
-            case 'Elektrik gücü'
-                plot(axP,R.Energy.Time,R.Energy.TimePower,'k');  ylabel(axP,'P_{elek} toplam (W)');
-                yline(axP,R.Energy.MeanPowerW,'--r',sprintf('ort. %.0f W',R.Energy.MeanPowerW));
-            case 'Açı izleme (sağ)'
-                c = lines(3);
-                for j = 1:3
-                    plot(axP,t,R.QRef(j,:)*180/pi,'--','Color',c(j,:));
-                    plot(axP,t,R.Q(j,:)*180/pi,'-','Color',c(j,:));
-                end
-                ylabel(axP,'açı (°)');  legend(axP,{'kalça ref','kalça','diz ref','diz','bilek ref','bilek'}, ...
-                    'Location','eastoutside','FontSize',7);
-        end
-        xlabel(axP,'zaman (s)');  xlim(axP,[t(1) t(end)]);
-        cursor = xline(axP,0,'-','Color',[0.4 0.4 0.4],'HandleVisibility','off');
-        hold(axP,'off');
+        cursor = Exo_Plot(axP, R, dPlot.Value);          % 07_GUI/Exo_Plot.m (testte figure ile de çizilir)
     end
 
     function updateTable()
