@@ -158,3 +158,14 @@
 - Test: `test_m3_closed_loop` 11/11 PASS. Çapraz doğrulama 8/8 değişmedi.
   - Kütleli koşu: yürüme RMSE 0.77°, insan RMS +%6.3; merdiven çıkma +%5.7; çömelme −%13.4. Enerji değişimi ≤ %1.3.
 - Yedek: `_backup/20261210/asama8_exokutle/`.
+
+## 2026-12-10 – M4: arayüz (Exo_Platform_App)
+- Eklendi:
+  - `07_GUI/Exo_Platform_App.m`, `07_GUI/Exo_Scene.m`, `run_exo_platform.m`, `test_m4_gui.m`, `docs/M4_GUI.md`.
+  - `Motion_Library`: `M.Def` (hareket tanımı).
+  - `Simscape_Simulation_Manager`: `sopts.Visualize` (Mechanics Explorer).
+- Karar: Batarya kapasitesi arayüzde düzenlenebilir; varsayılan 200 Wh (varsayımsal).
+- Karar: Yürümede koşu bandı görünümü; bant hızı duruştaki ayak hızından tahmin ediliyor. Merdivende basamak konumu duruş noktalarından uyduruluyor, kenar ofseti batmayı en aza indirecek şekilde taranıyor.
+- Karar (sonuçtan SONRA): Merdiven inişindeki 6.5 cm batma "BİLGİ / bilinen sınırlama" olarak raporlanıyor. Kaynak M2 iniş kinematiği: duruş ayağı yaklaşık 30° burun aşağı.
+- Test: `test_m4_gui` 6/6 PASS, 1 BİLGİ; smoke 21/21; checkcode uyarısız.
+- Yedek: `_backup/20261210/asama9_m4/`.
