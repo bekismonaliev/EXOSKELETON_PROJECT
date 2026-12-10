@@ -4,6 +4,7 @@ function R=Simulation_Manager(D,motion,controller,duration,assist,cfg,opts)
 %   Ayrıntı: Human_Torque_Model('options'). 6 argümanlı çağrılar değişmeden çalışır.
 if nargin<7, opts=struct(); end
 ho=Human_Torque_Model('options',opts);
+if strncmpi(char(string(motion)),'ML_',3), Motion_Library('profile',D); end   % M2: kinematik profile göre
 dt=cfg.SampleTime;t=(0:dt:duration)';N=numel(t);n=6;
 q=zeros(n,N);dq=zeros(n,N);qref=zeros(n,N);dqref=zeros(n,N);tau=zeros(n,N);
 q(:,1)=0;state=[];

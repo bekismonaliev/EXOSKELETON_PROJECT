@@ -6,6 +6,12 @@ if any(strcmpi(string(motion),["OpenSim_Gait2354","OpenSim Yürüme"]))
  [q,dq]=OpenSim_Reference_Loader('sample',t,sidePhase);
  return
 end
+% Motion_Library (M2, 10.12.2026): 'ML_' önekli adlar (ML_Yurume, ML_Merdiven_Cikma, ML_Merdiven_Inme,
+% ML_Comelme, ML_One_Egilme). Geçerli profil Motion_Library('profile',D) ile ayarlanır. sidePhase kullanılmaz.
+if strncmpi(char(string(motion)),'ML_',3)
+ [q,dq]=Motion_Library('sample',motion,t);
+ return
+end
 w=2*pi; s=sin(w*t+sidePhase); c=cos(w*t+sidePhase);
 switch lower(string(motion))
 case "yürüme"

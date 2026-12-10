@@ -58,7 +58,10 @@ switch lower(op)
     case 'demand'
         [t, motion, D, J, dqref] = varargin{1:5};
         t = t(:)';
-        if isOpenSim(motion)
+        if isML(motion)
+            [~,~,tb,mi] = Motion_Library('sample', motion, t, D);
+            src = ['Motion_Library: ' mi.TauSource];
+        elseif isOpenSim(motion)
             [~,~,tb] = OpenSim_Reference_Loader('sample', t, 0, D.Mass);
             src = sprintf('OpenSim Inverse Dynamics (gait2354 subject01), kütle %.1f kg''a ölçekli', D.Mass);
         else
@@ -103,6 +106,10 @@ function tf = isOpenSim(motion)
 tf = any(strcmpi(string(motion),["OpenSim_Gait2354","OpenSim Yürüme"]));
 end
 
+function tf = isML(motion)
+tf = strncmpi(char(string(motion)),'ML_',3);
+end
+
 % ---------------------------------------------------------------------------------------------
 function R = simulateClosedLoop(ctrlFun, ctrlName, D, motion, duration, assist, cfg, J, o)
 dt = cfg.SampleTime;  t = (0:dt:duration)';  N = numel(t);
@@ -112,7 +119,9 @@ J = J(:);  c = 0.7;  limits = cfg.TorqueLimits(:);
 lo = deg2rad(cfg.AngleLimitsDeg(:,1));  hi = deg2rad(cfg.AngleLimitsDeg(:,2));
 
 % Referans, talep ve yük (ince ızgara)
-if isOpenSim(motion)
+if isML(motion)
+    [qf,dqf] = Motion_Library('sample', motion, ts', D);
+elseif isOpenSim(motion)
     [qf,dqf] = OpenSim_Reference_Loader('sample', ts', 0);
 else
     qf = zeros(6,Nf);  dqf = zeros(6,Nf);

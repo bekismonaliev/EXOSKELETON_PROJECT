@@ -10,6 +10,7 @@ function R = Hybrid_Simulation_Manager(D,motion,duration,assist,cfg,opts)
 
 if nargin < 6, opts = struct(); end
 ho = Human_Torque_Model('options',opts);
+if strncmpi(char(string(motion)),'ML_',3), Motion_Library('profile',D); end   % M2: kinematik profile göre
 
 dt = cfg.SampleTime;
 t = (0:dt:duration)';
