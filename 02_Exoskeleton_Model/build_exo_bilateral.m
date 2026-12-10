@@ -15,6 +15,9 @@ function mdl = build_exo_bilateral(mode, D, opts)
 %   opts.ExoMass (varsayılan false): dış iskelet segment kütleleri (Exo_Parameters, VARSAYIMSAL) ve görselleri.
 %     Kapalı çevrimde true kullanılır; ters dinamik (tau_serbest) modeli kütlesiz kurulur ki d yükü dış
 %     iskeletin ağırlığını iptal etmesin. İnsan görselleri yarı saydamdır (opaklık 0.35).
+%   opts.HumanMesh (varsayılan true): insan görseli MakeHuman mesh'inden segment STL'leri (Human_Mesh_STL,
+%     File Solid, 1 mg nokta kütle, opak). Kütle/atalet DEĞİŞMEZ. Dış iskelet çubuk/manşet/kemer yerleri
+%     mesh'e göre (manşet = deri zarfı + 4 mm). Üretilemezse eski yuvarlak segmentler (10.12.2026).
 %   opts.Save (varsayılan true): 02_Exoskeleton_Model\<mdl>.slx olarak YENİ adla kaydeder.
 %     Var olan eski .slx dosyalarına dokunmaz; aynı adlı dosya varsa _backup\<tarih>\02_Exoskeleton_Model'e
 %     kopyalandıktan sonra yenisi yazılır.
@@ -39,6 +42,7 @@ if nargin < 2 || isempty(D), D = Human_Parameters(1.75,75); end
 if nargin < 3, opts = struct(); end
 if ~isfield(opts,'Save'), opts.Save = true; end
 if ~isfield(opts,'ExoMass'), opts.ExoMass = false; end
+if ~isfield(opts,'HumanMesh'), opts.HumanMesh = true; end
 mode = lower(mode);
 assert(any(strcmp(mode,{'forward','inverse','closed'})), 'mode: forward | inverse | closed');
 mdl = 'Exo_Bilateral_M3';  if strcmp(mode,'inverse'), mdl = 'Exo_Bilateral_M3_ID'; end
@@ -47,6 +51,14 @@ isFwd = ~strcmp(mode,'inverse');                % forward ve closed: tork giriş
 B = OpenSim_Body_Model(D);
 hz = 0.0855522*B.LengthScale;                 % OpenSim subject01 hip_r z ofseti (m), ölçekli
 X = Exo_Parameters(B);  hOp = 0.35;           % dış iskelet (varsayımsal); insan görsel opaklığı
+HM = [];  hOpM = 1;                           % MakeHuman mesh STL'leri (Karar 10.12.2026: opak, dış iskelet deri dışında)
+if opts.HumanMesh
+    try
+        HM = Human_Mesh_STL(D);
+    catch err
+        warning('build_exo_bilateral:mesh','İnsan mesh STL''leri üretilemedi, basit görsel: %s', err.message);
+    end
+end
 
 if bdIsLoaded(mdl), close_system(mdl,0); end
 new_system(mdl);  load_system('sm_lib');  load_system('nesl_utility');
@@ -82,6 +94,9 @@ conF(mdl,'Pelvis_Tilt','RConn',1,'HAT');
 % Görsel (Karar 10.12.2026; yalnız görünüm, kütleler Inertia bloklarında): insan yarı saydam, yuvarlak hatlı
 sc = D.Height/1.75;  br = B.backRel(:)';  P0 = {'Pelvis_Tilt','RConn',1};
 skin = [0.94 0.78 0.66];  shirt = [0.55 0.66 0.82];  pants = [0.32 0.37 0.52];  shoe = [0.14 0.14 0.17];
+if ~isempty(HM)
+    meshSolids(mdl,P0,HM,'HAT',[860 120],hOpM);
+else
 vshape(mdl,P0,'HAT_pelvis',[860 120],'ell',[0.11 0.10 hz+0.07]*1,[-0.01 0.05 0],false,pants,hOp);
 vshape(mdl,P0,'HAT_torso',[860 160],'cyl',[0.14*sc 0.50*sc],[br(1) br(2)+0.25*sc 0],true,shirt,hOp);
 vshape(mdl,P0,'HAT_head',[860 200],'sph',0.11*sc,[br(1) br(2)+0.63*sc 0],false,skin,hOp);
@@ -89,12 +104,14 @@ for zz = [-1 1]
     vshape(mdl,P0,sprintf('HAT_arm%d',zz+2),[860 240+20*zz],'cyl',[0.04*sc 0.55*sc], ...
         [br(1) br(2)+(0.47-0.275)*sc zz*0.19*sc],true,shirt,hOp);
 end
+end
 if opts.ExoMass                                % dış iskelet pelvis çerçevesi (kinematik sürülür)
     inertia(mdl,'Exo_Pelvis',[860 20],X.pelvis.m,[X.pelvis.c 0],X.pelvis.I);
     conF(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis');
-    wy = hz + X.LateralOffset;                 % kemer (bel) + sırt kutusu (batarya/elektronik)
-    vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'brick',[0.05 0.08 2*wy],[-0.125 0.06 0],false,X.Color,1);
-    vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',[0.07 0.16 0.24],[-0.185 0.08 0],false,[0.20 0.25 0.35],1);
+    wy = hz + X.LateralOffset;  bxc = -0.125;  pxc = -0.185;   % kemer (bel) + sırt kutusu (batarya/elektronik)
+    if ~isempty(HM), wy = HM.exo.wy;  bxc = HM.exo.beltX;  pxc = HM.exo.boxX; end
+    vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'brick',[0.05 0.08 2*wy],[bxc 0.06 0],false,X.Color,1);
+    vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',[0.07 0.16 0.24],[pxc 0.08 0],false,[0.20 0.25 0.35],1);
 end
 % Pelvis girişleri
 blk(mdl,'pelvisIn','simulink/Sources/From Workspace',[150 560],'VariableName','pelvisIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
@@ -176,7 +193,9 @@ for s = 1:2
         inertia(mdl,sn,[xj+60 y0+110],G.m,[G.c(1) G.c(2) 0],G.I);
         conF(mdl,J,'RConn',1,sn);
         PJ = {J,'RConn',1};  rr = [0.075 0.05 0.045]*sc;       % uyluk, baldır yarıçapı; bilek küresi
-        if j < 3                                       % yuvarlak uçlu silindir: gövde + proksimal küre
+        if ~isempty(HM)                                % MakeHuman segment STL'leri
+            meshSolids(mdl,PJ,HM,sn,[xj+60 y0+190],hOpM);
+        elseif j < 3                                   % yuvarlak uçlu silindir: gövde + proksimal küre
             vshape(mdl,PJ,[sn '_vis'],[xj+60 y0+190],'cyl',[rr(j) len(j)],[0 -len(j)/2 0],true,pants,hOp);
             vshape(mdl,PJ,[sn '_cap'],[xj+60 y0+230],'sph',rr(j),[0 0 0],false,pants,hOp);
         else
@@ -186,13 +205,19 @@ for s = 1:2
         end
         if opts.ExoMass                            % dış iskelet segmenti: kütle + çubuk + eklem aktüatörü
             XS = X.(lower(segName{j}));  zo = sign(zs(s))*X.LateralOffset;  en = [sn '_Exo'];
+            zf = 0;                                    % ayak plakası z (mesh ayağının altında)
+            if ~isempty(HM)                            % çubuk deri dışında: mesh'ten (ayak: baldırınki)
+                zo = HM.exo.zo.([lower(segName{min(j,2)}) '_' S]);  zf = sign(zs(s))*HM.exo.dz;
+            end
             inertia(mdl,en,[xj+60 y0+30],XS.m,[XS.c 0],XS.I);
             conF(mdl,J,'RConn',1,en);
             if j < 3, d3 = [0.03 len(j) 0.02];  o3 = [0 -len(j)/2 zo];
-            else,     d3 = [(B.mtpX-B.heelX) 0.012 0.11];  o3 = [(B.mtpX+B.heelX)/2 -0.09 0]; end
+            else,     d3 = [(B.mtpX-B.heelX) 0.012 0.11];  o3 = [(B.mtpX+B.heelX)/2 -0.09 zf]; end
             vshape(mdl,PJ,[en '_vis'],[xj+60 y0-40],'brick',d3,o3,false,X.Color,1);          % dış yan çubuk / ayak plakası
             vshape(mdl,PJ,[en '_mot'],[xj+60 y0-90],'cyl',[0.045 0.05],[0 0 zo],false,X.MotorColor,1);   % motor (eksen z)
-            if j < 3                                   % manşet
+            if j < 3 && ~isempty(HM)                   % manşet: deri zarfı + 4 mm (STL)
+                vshape(mdl,PJ,[en '_cuff'],[xj+60 y0-130],'file',HM.exo.cuffFile.([lower(segName{j}) '_' S]),[0 0 0],false,[0.20 0.50 0.85],0.95);
+            elseif j < 3                               % manşet
                 vshape(mdl,PJ,[en '_cuff'],[xj+60 y0-130],'cyl',[rr(j)+0.012 0.05],[0 -0.45*len(j) 0],true,[0.20 0.50 0.85],0.9);
             end
         end
@@ -319,10 +344,20 @@ switch shape
     case 'cyl',   blk(mdl,name,'sm_lib/Body Elements/Cylindrical Solid',pos,'CylinderRadius',num2str(sz(1),6),'CylinderLength',num2str(sz(2),6),g{:});
     case 'sph',   blk(mdl,name,'sm_lib/Body Elements/Spherical Solid',pos,'SphereRadius',num2str(sz,6),g{:});
     case 'ell',   blk(mdl,name,'sm_lib/Body Elements/Ellipsoidal Solid',pos,'EllipsoidRadii',mat2str(sz,6),g{:});
+    case 'file',  blk(mdl,name,'sm_lib/Body Elements/File Solid',pos,'ExtGeomFileName',sz,'UnitType','Custom', ...
+                      'ExtGeomFileUnits','m',g{:});
 end
 con(mdl,par{1},par{2},par{3},rt,'LConn',1);
 pr = get_param([mdl '/' rt],'PortHandles');
 add_line(mdl, pr.RConn(1), framePort(mdl,name), 'autorouting','on');
+end
+function meshSolids(mdl,par,HM,grp,pos,op)
+% Bir grubun (HAT, R_Thigh, ...) malzeme STL'leri, ilgili çerçeveye (görsel, 1 mg)
+sl = HM.solids(strcmp({HM.solids.group}, grp));
+for i = 1:numel(sl)
+    vshape(mdl,par,sprintf('%s_mesh_%s',grp,sl(i).material),pos+[0 45*(i-1)],'file',sl(i).file,[0 0 0],false, ...
+        round(sl(i).color,3),op);
+end
 end
 function floorVis(mdl)
 % Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (10x4) = [cx cy dx dy] satır başına tuğla.

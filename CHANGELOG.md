@@ -333,3 +333,22 @@
   - Çubuk–deri boşluğu 10 mm; taban–zemin ≥ −1 cm (ölçülen +7.4 mm).
   - Hız (görünmez figure): yürüme 41 fps, çömelme 44 fps. Arayüzde elle doğrulanmalı.
 - Regresyon: smoke 21/21, `test_stairs_geometry` 10/10, checkcode temiz.
+
+## 2026-12-10 – M4-görsel adım 6: Simscape segment STL'leri (MakeHuman mesh)
+- Yeni: `01_Human_Model/Human_Mesh_STL.m`.
+  - Mesh nötr pozda (q = 0, kollar yanda) LBS ile poz veriliyor; her üçgen ağırlık toplamı en büyük segmente atanıyor.
+  - Gruplar: HAT (pelvis + gövde + kollar → Pelvis_Tilt) ve R/L Thigh, Shank, Foot (eklem çerçeveleri).
+  - Her grup malzemeye göre ayrılıyor (ten, saç, göz, tişört, pantolon, ayakkabı), renk medyan. Toplam 19 File Solid (15 insan + 4 manşet).
+  - Çıktı `data/human_male_175/stl/h175_m75/` (+ `manifest.mat`); her boy/kilo için ayrı klasörde bir kez üretiliyor.
+  - Kalça yarı aralığı: Simscape eklemi OpenSim hz'de (0.0836 m, dinamik); bacak görselleri eklem z ekseni boyunca ±0.025 m kaydırılıyor (mesh kalçası 0.109 m). Kayma dönme ekseni boyunca olduğu için her açıda tutarlı.
+- `build_exo_bilateral`: `opts.HumanMesh` (varsayılan true). Mesh STL'leri File Solid, 1 mg nokta kütle; üretilemezse eski görsel. Dış iskelet:
+  - Çubuk/motor z ofseti mesh'ten (deri + 10 mm).
+  - Manşetler STL halka (deri zarfı + 4 mm, kalınlık 4 mm).
+  - Kemer ve sırt kutusu kalçanın arkasında; ayak plakası ayağın altında.
+  - Yedek: `_backup/20261210/asama20_stl/`. Modeller `build_exo_bilateral` ile yeniden kaydedildi (eskileri `_backup/20261210/02_Exoskeleton_Model/`).
+- Karar: Simscape'te mesh insan opak (opaklık 1; eski yuvarlak segmentler 0.35 idi). Dış iskelet deri dışında olduğundan görünür. `hOpM` ile değiştirilebilir.
+- Çapraz doğrulama (kütle/atalet değişmedi):
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11.
+  - `M3_closed_loop` ve `M3_exo_mass` sayıları 20:11 koşusuyla en fazla 1.1e-6 göreli farkla aynı. Fark, görsel 1 mg nokta kütlelerinin sayısının değişmesinden geliyor.
+  - Log: `06_Results/log_20261210_stl_val.txt`. Ön izleme: `06_Results/20261211_m4/simscape_stl_preview.png`.
+  - Mechanics Explorer batch modunda açılmadığı için görünüm elle doğrulanmalı.
