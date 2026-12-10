@@ -1,0 +1,230 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In test_m3_closed_loop (line 24)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_CL" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 24)] 
+ML_Yurume          PID       PASS  ΔE +1.8%, Δinsan +1.6%, RMSE 0.30/0.39 deg, Δq 0.33 deg  (47 s)
+ML_Merdiven_Cikma  PID       PASS  ΔE +0.3%, Δinsan -0.2%, RMSE 0.15/0.14 deg, Δq 0.03 deg  (9 s)
+ML_Merdiven_Inme   PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.07/0.07 deg, Δq 0.05 deg  (8 s)
+ML_Comelme         PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg  (8 s)
+ML_One_Egilme      PID       PASS  ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg  (8 s)
+ML_Yurume          IMPEDANCE PASS  ΔE +2.1%, Δinsan +1.7%, RMSE 0.30/0.39 deg, Δq 0.34 deg  (7 s)
+ML_Yurume          MPC       PASS  ΔE +2.0%, Δinsan +1.9%, RMSE 0.30/0.40 deg, Δq 0.34 deg  (9 s)
+ML_Yurume          HYBRID    PASS  ΔE +2.0%, Δinsan +1.8%, RMSE 0.30/0.39 deg, Δq 0.34 deg  (9 s)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Yurume          PASS  RMSE 0.52 deg, E +1.2%, insan RMS +9.7% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Merdiven_Cikma  PASS  RMSE 0.46 deg, E -0.4%, insan RMS +7.2% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Comelme         PASS  RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)
+           Hareket           RMSE_kutlesiz_deg    RMSE_kutleli_deg    E_kutlesiz_J    E_kutleli_J    DeltaE_pct    InsanRMS_kutlesiz_Nm    InsanRMS_kutleli_Nm    DeltaInsan_pct    Tepe_kutleli_Nm    Kararli
+    _____________________    _________________    ________________    ____________    ___________    __________    ____________________    ___________________    ______________    _______________    _______
+
+    {'ML_Yurume'        }         0.38725             0.52227             334.7         338.88          1.2476            15.808                 17.341               9.6996                70          true  
+    {'ML_Merdiven_Cikma'}         0.14444             0.45813            364.11         362.67        -0.39403            14.218                 15.244               7.2169                70          true  
+    {'ML_Comelme'       }        0.085356             0.18227            339.17         335.99        -0.94008            15.358                 13.307              -13.354             61.26          true  
+
+           Hareket             Kontrolcu      Kararli_Sayisal    Kararli_Simscape    RMSE_Sayisal_deg    RMSE_Simscape_deg    DeltaQ_deg    E_Sayisal_J    E_Simscape_J    DeltaE_pct    InsanRMS_Sayisal_Nm    InsanRMS_Simscape_Nm    DeltaInsan_pct    Tepe_Sayisal_Nm    Tepe_Simscape_Nm    LimitOrani_Simscape    Sure_Simscape_s
+    _____________________    _____________    _______________    ________________    ________________    _________________    __________    ___________    ____________    __________    ___________________    ____________________    ______________    _______________    ________________    ___________________    _______________
+
+    {'ML_Yurume'        }    {'PID'      }         true               true                0.29944             0.38725           0.32667       328.67           334.7         1.8353            15.552                  15.808                 1.6444              70                  70                0.1125              47.408     
+    {'ML_Merdiven_Cikma'}    {'PID'      }         true               true                0.14652             0.14444          0.028951       362.98          364.11         0.3118            14.244                  14.218               -0.18785              70                  70                     0              8.8621     
+    {'ML_Merdiven_Inme' }    {'PID'      }         true               true               0.069832            0.068652          0.046322       266.36          266.74        0.14245            10.857                  10.857             -0.0025815           50.13              50.065                     0              8.1428     
+    {'ML_Comelme'       }    {'PID'      }         true               true               0.084433            0.085356         0.0047146       338.73          339.17        0.13009            15.363                  15.358              -0.030239          61.473              61.464                     0              8.2996     
+    {'ML_One_Egilme'    }    {'PID'      }         true               true               0.060015            0.060703          0.019864       152.88           153.1        0.14544             14.31                  14.317               0.050088          53.223              53.213                     0              7.9509     
+    {'ML_Yurume'        }    {'IMPEDANCE'}         true               true                 0.3001             0.39164           0.33903       327.07          333.82         2.0639            15.592                  15.863                 1.7345              70                  70               0.11165              7.4221     
+    {'ML_Yurume'        }    {'MPC'      }         true               true                0.30426             0.39678           0.34383       327.32          333.71         1.9536            15.594                  15.886                 1.8733              70                  70               0.10992              8.6361     
+    {'ML_Yurume'        }    {'HYBRID'   }         true               true                0.30033             0.39169           0.34399       328.27          334.67         1.9502            15.561                  15.847                 1.8328              70                  70               0.11277              8.8063     
+
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In test_m3_closed_loop (line 62)] 
+                                        Check                                          Status                                Detail                            
+    ______________________________________________________________________________    ________    _____________________________________________________________
+
+    {'ML_Yurume PID: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +1.8%, Δinsan +1.6%, RMSE 0.30/0.39 deg, Δq 0.33 deg'  }
+    {'ML_Merdiven_Cikma PID: Simscape ~ sayısal çekirdek'                        }    {'PASS'}    {'ΔE +0.3%, Δinsan -0.2%, RMSE 0.15/0.14 deg, Δq 0.03 deg'  }
+    {'ML_Merdiven_Inme PID: Simscape ~ sayısal çekirdek'                         }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.07/0.07 deg, Δq 0.05 deg'  }
+    {'ML_Comelme PID: Simscape ~ sayısal çekirdek'                               }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg'  }
+    {'ML_One_Egilme PID: Simscape ~ sayısal çekirdek'                            }    {'PASS'}    {'ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg'  }
+    {'ML_Yurume IMPEDANCE: Simscape ~ sayısal çekirdek'                          }    {'PASS'}    {'ΔE +2.1%, Δinsan +1.7%, RMSE 0.30/0.39 deg, Δq 0.34 deg'  }
+    {'ML_Yurume MPC: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +2.0%, Δinsan +1.9%, RMSE 0.30/0.40 deg, Δq 0.34 deg'  }
+    {'ML_Yurume HYBRID: Simscape ~ sayısal çekirdek'                             }    {'PASS'}    {'ΔE +2.0%, Δinsan +1.8%, RMSE 0.30/0.39 deg, Δq 0.34 deg'  }
+    {'ML_Yurume PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'        }    {'PASS'}    {'RMSE 0.52 deg, E +1.2%, insan RMS +9.7% (kütlesize göre)' }
+    {'ML_Merdiven_Cikma PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'}    {'PASS'}    {'RMSE 0.46 deg, E -0.4%, insan RMS +7.2% (kütlesize göre)' }
+    {'ML_Comelme PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'       }    {'PASS'}    {'RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)'}
+
+11/11 kontrol PASS
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+          Motion           Controller       Status                  Detail              
+    __________________    _____________    ________    _________________________________
+
+    {'Yürüme'        }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+
+SMOKE 21/21
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+     Controller      MeanRMSE_rad    ExoEnergy_J    HumanRMS_Nm    HumanRMS_AnkleR_Nm    HumanPeak_AnkleR_Nm    HumanPosWork_J    HumanAbsWork_J
+    _____________    ____________    ___________    ___________    __________________    ___________________    ______________    ______________
+
+    {'PID'      }      0.12875         238.17         37.606             58.641                133.82               156.28            692.68    
+    {'IMPEDANCE'}      0.17546         149.34         37.613             58.646                133.84               101.46            560.39    
+    {'MPC'      }      0.11148         129.19         37.219             58.634                133.77               135.67            441.42    
+    {'HYBRID'   }      0.12697         211.42         37.493             58.641                133.82               131.05            635.58    
+
+     Controller      MeanRMSE_rad    ExoEnergy_J    ExoPeak_Nm    HumanRMS_Nm    HumanRMS_AnkleR_Nm    HumanPosWork_J    HumanAbsWork_J    ExoSatFrac_AnkleR    MaxLimitHitFrac
+    _____________    ____________    ___________    __________    ___________    __________________    ______________    ______________    _________________    _______________
+
+    {'PID'      }     0.0052262        328.67           70          15.552             24.903              135.09            234.42              0.0945             0.12675    
+    {'IMPEDANCE'}     0.0052378        327.07           70          15.592             24.898              136.32            235.94             0.09525             0.12825    
+    {'MPC'      }     0.0053103        327.32           70          15.594             24.982              135.71            235.25             0.09075             0.12525    
+    {'HYBRID'   }     0.0052418        328.27           70          15.561             24.903              135.33            234.69              0.0945             0.12675    
+
+    KhScale    DhScale                Rank_RMSE                            Rank_Energy                          Rank_HumanRMS               RMSE_Spread_pct    AllStable    SameRMSERankAsNominal
+    _______    _______    __________________________________    __________________________________    __________________________________    _______________    _________    _____________________
+
+      0.5        0.5      {'PID < HYBRID < IMPEDANCE < MPC'}    {'MPC < IMPEDANCE < HYBRID < PID'}    {'PID < HYBRID < IMPEDANCE < MPC'}         4.5824          true               false        
+      0.5          1      {'PID < IMPEDANCE < HYBRID < MPC'}    {'MPC < IMPEDANCE < HYBRID < PID'}    {'PID < HYBRID < IMPEDANCE < MPC'}         4.5703          true               true         
+      0.5          2      {'PID < HYBRID < IMPEDANCE < MPC'}    {'MPC < HYBRID < IMPEDANCE < PID'}    {'PID < HYBRID < IMPEDANCE < MPC'}         4.7908          true               false        
+        1        0.5      {'PID < HYBRID < IMPEDANCE < MPC'}    {'MPC < IMPEDANCE < HYBRID < PID'}    {'PID < HYBRID < IMPEDANCE < MPC'}         1.5514          true               false        
+        1          1      {'PID < IMPEDANCE < HYBRID < MPC'}    {'IMPEDANCE < MPC < HYBRID < PID'}    {'PID < HYBRID < IMPEDANCE < MPC'}         1.6012          true               true         
+        1          2      {'IMPEDANCE < PID < HYBRID < MPC'}    {'IMPEDANCE < HYBRID < MPC < PID'}    {'PID < HYBRID < MPC < IMPEDANCE'}         1.8899          true               false        
+        2        0.5      {'PID < HYBRID < MPC < IMPEDANCE'}    {'MPC < IMPEDANCE < HYBRID < PID'}    {'PID < HYBRID < MPC < IMPEDANCE'}        0.68551          true               false        
+        2          1      {'PID < HYBRID < IMPEDANCE < MPC'}    {'IMPEDANCE < MPC < HYBRID < PID'}    {'PID < HYBRID < MPC < IMPEDANCE'}        0.42669          true               false        
+        2          2      {'IMPEDANCE < PID < HYBRID < MPC'}    {'IMPEDANCE < MPC < HYBRID < PID'}    {'PID < HYBRID < MPC < IMPEDANCE'}        0.63862          true               false        
+
+                                 Check                                   Status                                             Detail                                        
+    ________________________________________________________________    ________    ______________________________________________________________________________________
+
+    {'offline PID: tau_h + tau_exo = tau_bio'                      }    {'PASS'}    {'maks fark 7.11e-15 N·m'                                                            }
+    {'offline PID: plant none ile aynı'                            }    {'PASS'}    {0×0 char                                                                            }
+    {'offline PID: efor metrikleri tutarlı'                        }    {'PASS'}    {'RMS 37.61 N·m, PozİŞ 156.3 J'                                                      }
+    {'offline IMPEDANCE: tau_h + tau_exo = tau_bio'                }    {'PASS'}    {'maks fark 1.42e-14 N·m'                                                            }
+    {'offline IMPEDANCE: plant none ile aynı'                      }    {'PASS'}    {0×0 char                                                                            }
+    {'offline IMPEDANCE: efor metrikleri tutarlı'                  }    {'PASS'}    {'RMS 37.61 N·m, PozİŞ 101.5 J'                                                      }
+    {'offline MPC: tau_h + tau_exo = tau_bio'                      }    {'PASS'}    {'maks fark 1.42e-14 N·m'                                                            }
+    {'offline MPC: plant none ile aynı'                            }    {'PASS'}    {0×0 char                                                                            }
+    {'offline MPC: efor metrikleri tutarlı'                        }    {'PASS'}    {'RMS 37.22 N·m, PozİŞ 135.7 J'                                                      }
+    {'offline HYBRID: tau_h + tau_exo = tau_bio'                   }    {'PASS'}    {'maks fark 7.11e-15 N·m'                                                            }
+    {'offline HYBRID: plant none ile aynı'                         }    {'PASS'}    {0×0 char                                                                            }
+    {'offline HYBRID: efor metrikleri tutarlı'                     }    {'PASS'}    {'RMS 37.49 N·m, PozİŞ 131.1 J'                                                      }
+    {'tau_bio(0.5) kütleye ölçekli'                                }    {'PASS'}    {'[-2.611 47.191 -102.58 -7.813 10.878 1.29]'                                        }
+    {'offline analitik hareket (Yürüme)'                           }    {'PASS'}    {'İndirgenmiş plant ters dinamiği J*ddq_ref + 0.7*dq_ref (yerçekimi/yer tepkisi yok)'}
+    {'ExoOn=false offline'da reddedilir'                           }    {'PASS'}    {0×0 char                                                                            }
+    {'closed_loop PID: kararlı, tork ve açı sınırları içinde'      }    {'PASS'}    {'RMSE 0.0052 rad, E 328.7 J, insan RMS 15.55 N·m'                                   }
+    {'closed_loop IMPEDANCE: kararlı, tork ve açı sınırları içinde'}    {'PASS'}    {'RMSE 0.0052 rad, E 327.1 J, insan RMS 15.59 N·m'                                   }
+    {'closed_loop MPC: kararlı, tork ve açı sınırları içinde'      }    {'PASS'}    {'RMSE 0.0053 rad, E 327.3 J, insan RMS 15.59 N·m'                                   }
+    {'closed_loop HYBRID: kararlı, tork ve açı sınırları içinde'   }    {'PASS'}    {'RMSE 0.0052 rad, E 328.3 J, insan RMS 15.56 N·m'                                   }
+    {'closed_loop enerji alt adım çözünürlüğünde (trapz)'          }    {'PASS'}    {'trapz, alt adım dt = 0.001 s (Motor_Model; verim + bakır kaybı modeli, V·I değil)' }
+    {'ExoOn=false: tau_exo = 0'                                    }    {'PASS'}    {0×0 char                                                                            }
+    {'ExoOn=false: yalnız insan'                                   }    {'INFO'}    {'RMSE 0.0068 rad (0.39 deg), insan RMS 37.56 N·m, pozitif iş 336.4 J'               }
+    {'Alt adım yakınsaması (10 vs 20): RMSE ve enerji farkı < %5'  }    {'PASS'}    {'RMSE fark 0.38%, enerji fark 0.52%'                                                }
+    {'closed_loop analitik hareket (Yürüme) kararlı'               }    {'PASS'}    {'RMSE 0.0001 rad'                                                                   }
+    {'Destek arttıkça insan RMS eforu azalır (PID)'                }    {'PASS'}    {'[37.29 29.83 22.42 15.55 11.95 11.32]'                                             }
+    {'Destek taraması dış iskelet enerjisi (J)'                    }    {'INFO'}    {'[5 96.3 203.2 328.7 462.2 593.2]'                                                  }
+    {'Destek taraması RMSE (rad)'                                  }    {'INFO'}    {'[0.0066 0.006 0.0053 0.0052 0.0085 0.0131]'                                        }
+    {'Hassasiyet taraması: 36 koşunun hepsi kararlı'               }    {'PASS'}    {0×0 char                                                                            }
+    {'Nominal RMSE sıralaması (Kh x1, Dh x1)'                      }    {'INFO'}    {'PID < IMPEDANCE < HYBRID < MPC'                                                    }
+    {'RMSE sıralaması nominal ile aynı kalan kombinasyon'          }    {'INFO'}    {'2/9'                                                                               }
+    {'Kontrolcüler arası RMSE yayılımı (%)'                        }    {'INFO'}    {'min 0.4, nominal 1.6, maks 4.8'                                                    }
+
+25/25 kontrol PASS (6 bilgi satırı)

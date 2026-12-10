@@ -1,0 +1,56 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 47)
+In Simscape_Simulation_Manager (line 51)
+In test_m3_closed_loop (line 22)] 
+ML_Yurume          PID       PASS  ΔE +1.9%, Δinsan +1.0%, RMSE 0.55/0.64 deg, Δq 0.33 deg  (62 s)
+ML_Merdiven_Cikma  PID       PASS  ΔE +0.1%, Δinsan -0.3%, RMSE 0.30/0.30 deg, Δq 0.03 deg  (18 s)
+ML_Merdiven_Inme   PID       PASS  ΔE +0.7%, Δinsan -0.1%, RMSE 0.08/0.08 deg, Δq 0.04 deg  (16 s)
+ML_Comelme         PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg  (10 s)
+ML_One_Egilme      PID       PASS  ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg  (10 s)
+ML_Yurume          IMPEDANCE PASS  ΔE +2.1%, Δinsan +1.0%, RMSE 0.55/0.64 deg, Δq 0.34 deg  (10 s)
+ML_Yurume          MPC       PASS  ΔE +2.0%, Δinsan +1.1%, RMSE 0.56/0.65 deg, Δq 0.34 deg  (11 s)
+ML_Yurume          HYBRID    PASS  ΔE +2.0%, Δinsan +1.1%, RMSE 0.55/0.64 deg, Δq 0.34 deg  (11 s)
+           Hareket             Kontrolcu      Kararli_Sayisal    Kararli_Simscape    RMSE_Sayisal_deg    RMSE_Simscape_deg    DeltaQ_deg    E_Sayisal_J    E_Simscape_J    DeltaE_pct    InsanRMS_Sayisal_Nm    InsanRMS_Simscape_Nm    DeltaInsan_pct    Tepe_Sayisal_Nm    Tepe_Simscape_Nm    LimitOrani_Simscape    Sure_Simscape_s
+    _____________________    _____________    _______________    ________________    ________________    _________________    __________    ___________    ____________    __________    ___________________    ____________________    ______________    _______________    ________________    ___________________    _______________
+
+    {'ML_Yurume'        }    {'PID'      }         true               true                0.55123             0.63798           0.32655       318.29          324.21         1.8599              19.4                   19.59               0.98031               45                  45               0.13545              61.917     
+    {'ML_Merdiven_Cikma'}    {'PID'      }         true               true                0.29996             0.29902           0.03115       361.46          361.86        0.11004            16.346                  16.293              -0.32713               45                  45                     0              17.857     
+    {'ML_Merdiven_Inme' }    {'PID'      }         true               true               0.084721            0.083837          0.037705       165.42          166.59        0.70856            12.298                   12.29             -0.069284               45                  45                     0              15.534     
+    {'ML_Comelme'       }    {'PID'      }         true               true               0.084433            0.085356         0.0047146       338.73          339.17        0.13009            15.363                  15.358             -0.030239           61.473              61.464                     0              10.428     
+    {'ML_One_Egilme'    }    {'PID'      }         true               true               0.060015            0.060703          0.019864       152.88           153.1        0.14544             14.31                  14.317              0.050088           53.223              53.213               0.64303              10.386     
+    {'ML_Yurume'        }    {'IMPEDANCE'}         true               true                0.55102             0.64149           0.33888       318.26          324.84         2.0686            19.414                  19.617                1.0445               45                  45               0.13605              9.5841     
+    {'ML_Yurume'        }    {'MPC'      }         true               true                  0.555             0.64642            0.3437       315.31          321.63         2.0038            19.431                   19.65                1.1251               45                  45               0.13375               10.98     
+    {'ML_Yurume'        }    {'HYBRID'   }         true               true                0.55213             0.64241           0.34385       317.89          324.19         1.9819            19.407                  19.621                1.1018               45                  45               0.13577              10.584     
+
+                            Check                              Status                               Detail                           
+    ______________________________________________________    ________    ___________________________________________________________
+
+    {'ML_Yurume PID: Simscape ~ sayısal çekirdek'        }    {'PASS'}    {'ΔE +1.9%, Δinsan +1.0%, RMSE 0.55/0.64 deg, Δq 0.33 deg'}
+    {'ML_Merdiven_Cikma PID: Simscape ~ sayısal çekirdek'}    {'PASS'}    {'ΔE +0.1%, Δinsan -0.3%, RMSE 0.30/0.30 deg, Δq 0.03 deg'}
+    {'ML_Merdiven_Inme PID: Simscape ~ sayısal çekirdek' }    {'PASS'}    {'ΔE +0.7%, Δinsan -0.1%, RMSE 0.08/0.08 deg, Δq 0.04 deg'}
+    {'ML_Comelme PID: Simscape ~ sayısal çekirdek'       }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg'}
+    {'ML_One_Egilme PID: Simscape ~ sayısal çekirdek'    }    {'PASS'}    {'ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg'}
+    {'ML_Yurume IMPEDANCE: Simscape ~ sayısal çekirdek'  }    {'PASS'}    {'ΔE +2.1%, Δinsan +1.0%, RMSE 0.55/0.64 deg, Δq 0.34 deg'}
+    {'ML_Yurume MPC: Simscape ~ sayısal çekirdek'        }    {'PASS'}    {'ΔE +2.0%, Δinsan +1.1%, RMSE 0.56/0.65 deg, Δq 0.34 deg'}
+    {'ML_Yurume HYBRID: Simscape ~ sayısal çekirdek'     }    {'PASS'}    {'ΔE +2.0%, Δinsan +1.1%, RMSE 0.55/0.64 deg, Δq 0.34 deg'}
+
+8/8 kontrol PASS

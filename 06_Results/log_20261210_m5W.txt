@@ -1,0 +1,33 @@
+{Error: File: C:\Users\W11\Documents\EXOSKELETON_PROJECT\run_m5_results.m Line: 107 Column: 21
+Character vector is not terminated properly.
+} 
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+W eşit (1,1,1)       a 33% g 4.00 E 103 J efor 24.7 N·m
+W efor x2 (1,1,2)    a 39% g 3.01 E 119 J efor 23.0 N·m
+W efor x4 (1,1,4)    a 45% g 2.69 E 140 J efor 21.6 N·m
+W enerji x2 (2,1,1)  a 0% g 1.44 E 4 J efor 37.3 N·m
+           Agirlik             wE        wRMSE      wEfor     Destek_pct    KazancOlcegi     E_J      RMSE_deg    InsanRMS_Nm    DeltaE_pct    DeltaEfor_pct
+    _____________________    _______    _______    _______    __________    ____________    ______    ________    ___________    __________    _____________
+
+    {'eşit (1,1,1)'     }    0.33333    0.33333    0.33333      33.069              4        102.6    0.30896       24.701        -44.968         25.885    
+    {'efor x2 (1,1,2)'  }       0.25       0.25        0.5       38.99          3.012       119.35    0.32994       23.033        -35.987         17.385    
+    {'efor x4 (1,1,4)'  }    0.16667    0.16667    0.66667      45.466         2.6905       139.88    0.38242       21.588        -24.973         10.018    
+    {'enerji x2 (2,1,1)'}        0.5       0.25       0.25     0.12846         1.4363       4.1767    0.37985       37.332         -97.76         90.254    
+

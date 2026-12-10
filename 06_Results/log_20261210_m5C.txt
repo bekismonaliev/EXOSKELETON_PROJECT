@@ -1,0 +1,61 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In run_m5_results (line 97)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_CL" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 97)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 98)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 97)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 98)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 97)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 98)] 
+             Nokta              Destek_pct    KazancOlcegi    J_sayisal    J_Simscape_kutlesiz    J_Simscape_kutleli    E_sayisal_J    E_Simscape_kutleli_J    RMSE_sayisal_deg    RMSE_Simscape_kutleli_deg    InsanRMS_sayisal_Nm    InsanRMS_Simscape_kutleli_Nm
+    ________________________    __________    ____________    _________    ___________________    __________________    ___________    ____________________    ________________    _________________________    ___________________    ____________________________
+
+    {'Taban (PID %60, g=1)'}          60              1              1            1.0735                1.1878            186.44              192.62               0.56044                  0.81079                   19.622                      21.261           
+    {'PSO'                 }      33.109          3.391        0.78672           0.83682               0.93256            101.32              110.91               0.31111                  0.49288                   24.755                      25.967           
+    {'GA'                  }      33.047         3.2249        0.78677           0.83772               0.93444            100.75              110.02               0.31173                  0.49701                   24.796                      26.027           
+
+PSO 8 s (80 değ.), GA 8 s (90 değ.)

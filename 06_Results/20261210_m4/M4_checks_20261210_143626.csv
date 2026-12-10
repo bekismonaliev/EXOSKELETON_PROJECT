@@ -1,0 +1,6 @@
+Check,Status,Detail
+sahne ML_Yurume: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.0 cm, en küçük boşluk R/L 1.0/0.0 cm, zemin treadmill, bant 1.07 m/s"
+sahne ML_Merdiven_Cikma: ayak zemine/basamağa uyumlu,PASS,"en derin batma 0.5 cm, en küçük boşluk R/L -0.5/-0.5 cm, zemin stairs"
+sahne ML_Merdiven_Inme: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.0 cm, en küçük boşluk R/L 0.0/0.0 cm, zemin stairs"
+sahne ML_Comelme: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.9 cm, en küçük boşluk R/L 0.9/0.9 cm, zemin flat"
+sahne ML_One_Egilme: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.8 cm, en küçük boşluk R/L 0.8/0.8 cm, zemin flat"

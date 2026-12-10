@@ -1,0 +1,87 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+      Senaryo            Hareket            Secilen      OrtGuc_W    Enerji_J    EforAzalma_pct    RMSE_deg    EsitJ_Ayar     EsitJ_OrtGuc_W    EsitJ_EforAzalma_pct    EsitJ_RMSE_deg    UygunAdaySayisi
+    ____________    __________________    ___________    ________    ________    ______________    ________    ___________    ______________    ____________________    ______________    _______________
+
+    {'saglikli'}    {'Yürüme'        }    {'PID %40'}     52.797      211.19         38.476         0.52364    {'PID %60'}        84.827               56.311              0.49229              11       
+    {'saglikli'}    {'Merdiven çıkma'}    {'PID %40'}     56.493      225.97         39.239          0.4187    {'PID %50'}         72.88               48.546              0.40662              11       
+    {'saglikli'}    {'Merdiven inme' }    {'PID %40'}     44.399       177.6          38.85         0.37241    {'PID %80'}        92.184               72.814              0.34224              11       
+    {'saglikli'}    {'Çömelme'       }    {'PID %30'}      38.99      155.96         31.831         0.19569    {'PID %70'}        100.54                73.25              0.19627              12       
+    {'saglikli'}    {'Öne eğilme'    }    {'PID %30'}     15.407      61.629         32.054        0.097611    {'PID %60'}        37.923               64.308              0.11639              12       
+    {'zayif'   }    {'Yürüme'        }    {'PID %30'}     40.739      162.96         31.267          1.2718    {'PID %60'}        86.026               59.532                1.081              11       
+    {'zayif'   }    {'Merdiven çıkma'}    {'PID %30'}     42.179      168.72         31.215          1.3713    {'PID %50'}        71.999               50.556               1.2883              11       
+    {'zayif'   }    {'Merdiven inme' }    {'PID %30'}      36.28      145.12         31.079           1.018    {'PID %90'}         106.5               85.804              0.90443              13       
+    {'zayif'   }    {'Çömelme'       }    {'PID %30'}     38.437      153.75         31.782         0.69482    {'PID %60'}        82.489               63.015              0.72202              13       
+    {'zayif'   }    {'Öne eğilme'    }    {'PID %30'}     15.247      60.987         31.442         0.34404    {'PID %60'}         37.48               62.953              0.39428              13       
+
+W eşit (1,1,1)       a 60% g 2.56 E 198 J efor 15.1 N·m
+W efor x2 (1,1,2)    a 66% g 2.47 E 222 J efor 13.3 N·m
+W efor x4 (1,1,4)    a 75% g 1.51 E 255 J efor 11.3 N·m
+W enerji x2 (2,1,1)  a 19% g 4.00 E 60 J efor 29.9 N·m
+           Agirlik             wE        wRMSE      wEfor     Destek_pct    KazancOlcegi     E_J      RMSE_deg    InsanRMS_Nm    DeltaE_pct    DeltaEfor_pct
+    _____________________    _______    _______    _______    __________    ____________    ______    ________    ___________    __________    _____________
+
+    {'eşit (1,1,1)'     }    0.33333    0.33333    0.33333       60.08         2.5573        197.9    0.27237       15.067         1.9612         -1.2581   
+    {'efor x2 (1,1,2)'  }       0.25       0.25        0.5      66.058         2.4727       221.62     0.2876       13.299         14.184         -12.844   
+    {'efor x4 (1,1,4)'  }    0.16667    0.16667    0.66667       74.69         1.5149       255.44    0.33358       11.286         31.611         -26.037   
+    {'enerji x2 (2,1,1)'}        0.5       0.25       0.25      18.919              4        59.72    0.32894       29.889        -69.231          95.873   
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_ID" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 154)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 154)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 154)] 
+             Nokta              Destek_pct    KazancOlcegi    J_sayisal    J_Simscape_kutlesiz    J_Simscape_kutleli    E_sayisal_J    E_Simscape_kutleli_J    RMSE_sayisal_deg    RMSE_Simscape_kutleli_deg    InsanRMS_sayisal_Nm    InsanRMS_Simscape_kutleli_Nm
+    ________________________    __________    ____________    _________    ___________________    __________________    ___________    ____________________    ________________    _________________________    ___________________    ____________________________
+
+    {'Taban (PID %60, g=1)'}          60              1              1           1.1421                 1.3611            194.09              200.31               0.27654                   0.5292                   15.259                      17.359           
+    {'PSO'                 }      59.397         2.0534        0.99854           1.1237                  1.316            194.04              202.32               0.27381                  0.49282                   15.347                      17.145           
+    {'GA'                  }      60.808         1.9635        0.99792           1.1252                 1.3195            199.44              207.63               0.27394                  0.49558                   14.887                      16.733           
+
+PSO 5 s (80 değ.), GA 6 s (90 değ.)

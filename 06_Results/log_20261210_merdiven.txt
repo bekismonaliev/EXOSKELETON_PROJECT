@@ -1,0 +1,268 @@
+LINT 3
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                              Check                                               Status                                         Detail                                    
+    _________________________________________________________________________________________    ________    ______________________________________________________________________________
+
+    {'ID (ölçülen GRF, aşağıdan yukarı) ~ OpenSim ID'                                       }    {'PASS'}    {'r min 0.966, RMSE maks 6.7%'                                               }
+    {'ID (yük paylaşımı, yukarıdan aşağı) ~ OpenSim ID (yürüme)'                            }    {'INFO'}    {'r [0.41 0.75 0.88 0.23 0.67 0.77], RMSE% [24 24 20 31 35 34]'              }
+    {'Yurume: boyut, sonluluk, periyodiklik, destek toplamı'                                }    {'PASS'}    {'T = 1.235 s'                                                               }
+    {'Yurume: analitik dq ~ sayısal türev'                                                  }    {'PASS'}    {'maks fark 0.0010 rad/s'                                                    }
+    {'Yurume: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'              }    {'INFO'}    {'[0 4.5 0]'                                                                 }
+    {'Merdiven_Cikma: boyut, sonluluk, periyodiklik, destek toplamı'                        }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Cikma: analitik dq ~ sayısal türev'                                          }    {'PASS'}    {'maks fark 0.0038 rad/s'                                                    }
+    {'Merdiven_Cikma: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'      }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Merdiven_Inme: boyut, sonluluk, periyodiklik, destek toplamı'                         }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Inme: analitik dq ~ sayısal türev'                                           }    {'PASS'}    {'maks fark 0.0052 rad/s'                                                    }
+    {'Merdiven_Inme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'       }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Comelme: boyut, sonluluk, periyodiklik, destek toplamı'                               }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'Comelme: analitik dq ~ sayısal türev'                                                 }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'Comelme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'             }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'One_Egilme: boyut, sonluluk, periyodiklik, destek toplamı'                            }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'One_Egilme: analitik dq ~ sayısal türev'                                              }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'One_Egilme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'          }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Çömelme en alt nokta kalça/diz/gövde = Endo 2020 [124.6 125.2 33.2] deg'              }    {'PASS'}    {'[124.6 125.2 33.2]'                                                        }
+    {'Çömelme bilek dorsifleksiyonu (dengeden) / Endo 2020 25.9 ± 5.1 deg'                  }    {'INFO'}    {'32.5 deg'                                                                  }
+    {'Çömelme statik denge çözülebildi (tüm örnekler)'                                      }    {'PASS'}    {'dengesiz oran 0.000'                                                       }
+    {'Çömelme CoP ayak içinde'                                                              }    {'PASS'}    {'CoP [-0.026 -0.025] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Çömelme diz ekstansör momenti tepe (N·m/kg)'                                          }    {'INFO'}    {'1.36'                                                                      }
+    {'Öne eğilme pelvis tepe = Tafazzol 2014 53.0 deg'                                      }    {'PASS'}    {'53.0 deg'                                                                  }
+    {'Öne eğilme kalça tepe (dengeden) / Esola 1996 69.4 deg'                               }    {'INFO'}    {'71.7 deg'                                                                  }
+    {'Öne eğilme CoP ayak içinde'                                                           }    {'PASS'}    {'CoP [-0.055 -0.007] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Merdiven_Cikma: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'           }    {'PASS'}    {'[67.5 94.5 25.2 11.5] / hedef [67.5 94.5 25.5 11.5]'                       }
+    {'Merdiven_Cikma: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'         }    {'PASS'}    {'[0.48 0.54 0.86 1.26] / hedef [0.48 0.54 0.86 1.26]'                       }
+    {'Merdiven_Cikma: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)'}    {'PASS'}    {'0.227 / hedef 0.227'                                                       }
+    {'Merdiven_Cikma: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'      }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Cikma: ham (kalibrasyon öncesi) açı / moment tepeleri'                       }    {'INFO'}    {'açı [65.7 103.2 -2.5 69.1] deg, moment [1.51 1.56 3.02 1.45 2.55] N·m/kg'  }
+    {'Merdiven_Cikma: CoP kontrolü'                                                         }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven_Inme: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'            }    {'FAIL'}    {'[49.6 112.8 30.2 19.6] / hedef [41.5 93 30 19.5]'                          }
+    {'Merdiven_Inme: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'          }    {'PASS'}    {'[0.56 0.065 0.875 1.12] / hedef [0.56 0.065 0.875 1.12]'                   }
+    {'Merdiven_Inme: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)' }    {'PASS'}    {'0.228 / hedef 0.227'                                                       }
+    {'Merdiven_Inme: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'       }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Inme: ham (kalibrasyon öncesi) açı / moment tepeleri'                        }    {'INFO'}    {'açı [48.9 106.2 9.3 79.4] deg, moment [0.98 0.86 3.11 1.27 1.72] N·m/kg'   }
+    {'Merdiven_Inme: CoP kontrolü'                                                          }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven çıkma diz E / Riener 17x29 (derleme) 1.093 N·m/kg'                           }    {'INFO'}    {'0.86'                                                                      }
+    {'Merdiven inme diz E / Riener 17x29 (derleme) 1.345 N·m/kg'                            }    {'INFO'}    {'0.87'                                                                      }
+
+23/24 kontrol PASS (15 bilgi satırı)
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                         Check                                          Status                                       Detail                                 
+    _______________________________________________________________________________    _________    ________________________________________________________________________
+
+    {'ML_Merdiven_Cikma: referans, duruşta batma <= 1 cm'                         }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Cikma: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'  }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta taban basamak yüzeyinde (boşluk medyanı <= 1 cm)'}    {'PASS' }    {'0.50 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta ayak eğimi ve topuk yüksekliği (medyan)'         }    {'BILGI'}    {'ayak -36 deg (negatif: parmak aşağı), topuk basamak üstünden 30.0 cm'}
+    {'ML_Merdiven_Cikma: basamaklar yürüme yönünde (yukarı)'                      }    {'PASS' }    {'rise +0.17 m, pelvis dx +1.66, dz +0.96 m'                           }
+    {'ML_Merdiven_Cikma: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm'}    {'PASS' }    {'batma 0.00 cm, salınım çakışma 0.00 cm (RMSE 0.06 deg)'              }
+    {'ML_Merdiven_Inme: referans, duruşta batma <= 1 cm'                          }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Inme: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'   }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta taban basamak yüzeyinde (boşluk medyanı <= 1 cm)' }    {'PASS' }    {'0.25 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta ayak eğimi ve topuk yüksekliği (medyan)'          }    {'BILGI'}    {'ayak -23 deg (negatif: parmak aşağı), topuk basamak üstünden 8.9 cm' }
+    {'ML_Merdiven_Inme: basamaklar yürüme yönünde (aşağı)'                        }    {'PASS' }    {'rise -0.17 m, pelvis dx +1.66, dz -0.99 m'                           }
+    {'ML_Merdiven_Inme: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm' }    {'PASS' }    {'batma 0.00 cm, salınım çakışma 0.00 cm (RMSE 0.07 deg)'              }
+
+10/12 kontrol PASS
+LINT 3 0 0
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                              Check                                               Status                                         Detail                                    
+    _________________________________________________________________________________________    ________    ______________________________________________________________________________
+
+    {'ID (ölçülen GRF, aşağıdan yukarı) ~ OpenSim ID'                                       }    {'PASS'}    {'r min 0.966, RMSE maks 6.7%'                                               }
+    {'ID (yük paylaşımı, yukarıdan aşağı) ~ OpenSim ID (yürüme)'                            }    {'INFO'}    {'r [0.41 0.75 0.88 0.23 0.67 0.77], RMSE% [24 24 20 31 35 34]'              }
+    {'Yurume: boyut, sonluluk, periyodiklik, destek toplamı'                                }    {'PASS'}    {'T = 1.235 s'                                                               }
+    {'Yurume: analitik dq ~ sayısal türev'                                                  }    {'PASS'}    {'maks fark 0.0010 rad/s'                                                    }
+    {'Yurume: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'              }    {'INFO'}    {'[0 4.5 0]'                                                                 }
+    {'Merdiven_Cikma: boyut, sonluluk, periyodiklik, destek toplamı'                        }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Cikma: analitik dq ~ sayısal türev'                                          }    {'PASS'}    {'maks fark 0.0038 rad/s'                                                    }
+    {'Merdiven_Cikma: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'      }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Merdiven_Inme: boyut, sonluluk, periyodiklik, destek toplamı'                         }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Inme: analitik dq ~ sayısal türev'                                           }    {'PASS'}    {'maks fark 0.0148 rad/s'                                                    }
+    {'Merdiven_Inme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'       }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Comelme: boyut, sonluluk, periyodiklik, destek toplamı'                               }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'Comelme: analitik dq ~ sayısal türev'                                                 }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'Comelme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'             }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'One_Egilme: boyut, sonluluk, periyodiklik, destek toplamı'                            }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'One_Egilme: analitik dq ~ sayısal türev'                                              }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'One_Egilme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'          }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Çömelme en alt nokta kalça/diz/gövde = Endo 2020 [124.6 125.2 33.2] deg'              }    {'PASS'}    {'[124.6 125.2 33.2]'                                                        }
+    {'Çömelme bilek dorsifleksiyonu (dengeden) / Endo 2020 25.9 ± 5.1 deg'                  }    {'INFO'}    {'32.5 deg'                                                                  }
+    {'Çömelme statik denge çözülebildi (tüm örnekler)'                                      }    {'PASS'}    {'dengesiz oran 0.000'                                                       }
+    {'Çömelme CoP ayak içinde'                                                              }    {'PASS'}    {'CoP [-0.026 -0.025] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Çömelme diz ekstansör momenti tepe (N·m/kg)'                                          }    {'INFO'}    {'1.36'                                                                      }
+    {'Öne eğilme pelvis tepe = Tafazzol 2014 53.0 deg'                                      }    {'PASS'}    {'53.0 deg'                                                                  }
+    {'Öne eğilme kalça tepe (dengeden) / Esola 1996 69.4 deg'                               }    {'INFO'}    {'71.7 deg'                                                                  }
+    {'Öne eğilme CoP ayak içinde'                                                           }    {'PASS'}    {'CoP [-0.055 -0.007] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Merdiven_Cikma: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'           }    {'PASS'}    {'[67.5 94.5 25.2 11.5] / hedef [67.5 94.5 25.5 11.5]'                       }
+    {'Merdiven_Cikma: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'         }    {'PASS'}    {'[0.48 0.54 0.86 1.26] / hedef [0.48 0.54 0.86 1.26]'                       }
+    {'Merdiven_Cikma: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)'}    {'PASS'}    {'0.227 / hedef 0.227'                                                       }
+    {'Merdiven_Cikma: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'      }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Cikma: ham (kalibrasyon öncesi) açı / moment tepeleri'                       }    {'INFO'}    {'açı [65.7 103.2 -2.5 69.1] deg, moment [1.51 1.56 3.02 1.45 2.55] N·m/kg'  }
+    {'Merdiven_Cikma: CoP kontrolü'                                                         }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven_Inme: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'            }    {'PASS'}    {'[41.7 93.5 30.4 19.7] / hedef [41.5 93 30 19.5]'                           }
+    {'Merdiven_Inme: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'          }    {'PASS'}    {'[0.559 0.067 0.874 1.12] / hedef [0.56 0.065 0.875 1.12]'                  }
+    {'Merdiven_Inme: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)' }    {'PASS'}    {'0.227 / hedef 0.227'                                                       }
+    {'Merdiven_Inme: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'       }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Inme: ham (kalibrasyon öncesi) açı / moment tepeleri'                        }    {'INFO'}    {'açı [48.9 106.2 9.3 79.4] deg, moment [1.48 1.91 15.64 2.7 4.87] N·m/kg'   }
+    {'Merdiven_Inme: CoP kontrolü'                                                          }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven çıkma diz E / Riener 17x29 (derleme) 1.093 N·m/kg'                           }    {'INFO'}    {'0.86'                                                                      }
+    {'Merdiven inme diz E / Riener 17x29 (derleme) 1.345 N·m/kg'                            }    {'INFO'}    {'0.87'                                                                      }
+
+24/24 kontrol PASS (15 bilgi satırı)
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                         Check                                          Status                                       Detail                                 
+    _______________________________________________________________________________    _________    ________________________________________________________________________
+
+    {'ML_Merdiven_Cikma: referans, duruşta batma <= 1 cm'                         }    {'PASS' }    {'0.16 cm'                                                             }
+    {'ML_Merdiven_Cikma: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'  }    {'PASS' }    {'0.04 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)'}    {'PASS' }    {'0.25 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta ayak eğimi ve topuk yüksekliği (medyan)'         }    {'BILGI'}    {'ayak -36 deg (negatif: parmak aşağı), topuk basamak üstünden 29.8 cm'}
+    {'ML_Merdiven_Cikma: basamaklar yürüme yönünde (yukarı)'                      }    {'PASS' }    {'rise +0.17 m, pelvis dx +1.66, dz +0.96 m'                           }
+    {'ML_Merdiven_Cikma: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm'}    {'PASS' }    {'batma 0.13 cm, salınım çakışma 0.02 cm (RMSE 0.06 deg)'              }
+    {'ML_Merdiven_Inme: referans, duruşta batma <= 1 cm'                          }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Inme: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'   }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)' }    {'PASS' }    {'1.63 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta ayak eğimi ve topuk yüksekliği (medyan)'          }    {'BILGI'}    {'ayak -0 deg (negatif: parmak aşağı), topuk basamak üstünden 1.6 cm'  }
+    {'ML_Merdiven_Inme: basamaklar yürüme yönünde (aşağı)'                        }    {'PASS' }    {'rise -0.17 m, pelvis dx +1.66, dz -1.01 m'                           }
+    {'ML_Merdiven_Inme: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm' }    {'PASS' }    {'batma 0.00 cm, salınım çakışma 0.00 cm (RMSE 0.06 deg)'              }
+
+10/12 kontrol PASS
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+A quoted character vector is unterminated.
+Parse error at PASS: usage might be invalid MATLAB syntax.
+Parse error at ')': usage might be invalid MATLAB syntax.
+LINT 6 0 0
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                              Check                                               Status                                         Detail                                    
+    _________________________________________________________________________________________    ________    ______________________________________________________________________________
+
+    {'ID (ölçülen GRF, aşağıdan yukarı) ~ OpenSim ID'                                       }    {'PASS'}    {'r min 0.966, RMSE maks 6.7%'                                               }
+    {'ID (yük paylaşımı, yukarıdan aşağı) ~ OpenSim ID (yürüme)'                            }    {'INFO'}    {'r [0.41 0.75 0.88 0.23 0.67 0.77], RMSE% [24 24 20 31 35 34]'              }
+    {'Yurume: boyut, sonluluk, periyodiklik, destek toplamı'                                }    {'PASS'}    {'T = 1.235 s'                                                               }
+    {'Yurume: analitik dq ~ sayısal türev'                                                  }    {'PASS'}    {'maks fark 0.0010 rad/s'                                                    }
+    {'Yurume: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'              }    {'INFO'}    {'[0 4.5 0]'                                                                 }
+    {'Merdiven_Cikma: boyut, sonluluk, periyodiklik, destek toplamı'                        }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Cikma: analitik dq ~ sayısal türev'                                          }    {'PASS'}    {'maks fark 0.0038 rad/s'                                                    }
+    {'Merdiven_Cikma: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'      }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Merdiven_Inme: boyut, sonluluk, periyodiklik, destek toplamı'                         }    {'PASS'}    {'T = 1.400 s'                                                               }
+    {'Merdiven_Inme: analitik dq ~ sayısal türev'                                           }    {'PASS'}    {'maks fark 0.0105 rad/s'                                                    }
+    {'Merdiven_Inme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'       }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Comelme: boyut, sonluluk, periyodiklik, destek toplamı'                               }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'Comelme: analitik dq ~ sayısal türev'                                                 }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'Comelme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'             }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'One_Egilme: boyut, sonluluk, periyodiklik, destek toplamı'                            }    {'PASS'}    {'T = 3.000 s'                                                               }
+    {'One_Egilme: analitik dq ~ sayısal türev'                                              }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                    }
+    {'One_Egilme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'          }    {'INFO'}    {'[0 0 0]'                                                                   }
+    {'Çömelme en alt nokta kalça/diz/gövde = Endo 2020 [124.6 125.2 33.2] deg'              }    {'PASS'}    {'[124.6 125.2 33.2]'                                                        }
+    {'Çömelme bilek dorsifleksiyonu (dengeden) / Endo 2020 25.9 ± 5.1 deg'                  }    {'INFO'}    {'32.5 deg'                                                                  }
+    {'Çömelme statik denge çözülebildi (tüm örnekler)'                                      }    {'PASS'}    {'dengesiz oran 0.000'                                                       }
+    {'Çömelme CoP ayak içinde'                                                              }    {'PASS'}    {'CoP [-0.026 -0.025] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Çömelme diz ekstansör momenti tepe (N·m/kg)'                                          }    {'INFO'}    {'1.36'                                                                      }
+    {'Öne eğilme pelvis tepe = Tafazzol 2014 53.0 deg'                                      }    {'PASS'}    {'53.0 deg'                                                                  }
+    {'Öne eğilme kalça tepe (dengeden) / Esola 1996 69.4 deg'                               }    {'INFO'}    {'71.7 deg'                                                                  }
+    {'Öne eğilme CoP ayak içinde'                                                           }    {'PASS'}    {'CoP [-0.055 -0.007] m; ayak [-0.053 0.126] m (bileğe göre)'                }
+    {'Merdiven_Cikma: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'           }    {'PASS'}    {'[67.5 94.5 25.2 11.5] / hedef [67.5 94.5 25.5 11.5]'                       }
+    {'Merdiven_Cikma: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'         }    {'PASS'}    {'[0.48 0.54 0.86 1.26] / hedef [0.48 0.54 0.86 1.26]'                       }
+    {'Merdiven_Cikma: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)'}    {'PASS'}    {'0.227 / hedef 0.227'                                                       }
+    {'Merdiven_Cikma: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'      }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Cikma: ham (kalibrasyon öncesi) açı / moment tepeleri'                       }    {'INFO'}    {'açı [65.7 103.2 -2.5 69.1] deg, moment [1.51 1.56 3.02 1.45 2.55] N·m/kg'  }
+    {'Merdiven_Cikma: CoP kontrolü'                                                         }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven_Inme: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'            }    {'PASS'}    {'[41.5 93 30.4 19.7] / hedef [41.5 93 30 19.5]'                             }
+    {'Merdiven_Inme: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'          }    {'PASS'}    {'[0.56 0.065 0.875 1.12] / hedef [0.56 0.065 0.875 1.12]'                   }
+    {'Merdiven_Inme: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)' }    {'PASS'}    {'0.227 / hedef 0.227'                                                       }
+    {'Merdiven_Inme: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'       }    {'PASS'}    {0×0 char                                                                    }
+    {'Merdiven_Inme: ham (kalibrasyon öncesi) açı / moment tepeleri'                        }    {'INFO'}    {'açı [48.9 106.2 9.3 79.4] deg, moment [0.78 0.63 1.95 0.79 2.2] N·m/kg'    }
+    {'Merdiven_Inme: CoP kontrolü'                                                          }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil'}
+    {'Merdiven çıkma diz E / Riener 17x29 (derleme) 1.093 N·m/kg'                           }    {'INFO'}    {'0.86'                                                                      }
+    {'Merdiven inme diz E / Riener 17x29 (derleme) 1.345 N·m/kg'                            }    {'INFO'}    {'0.88'                                                                      }
+
+24/24 kontrol PASS (15 bilgi satırı)
+{Error: File: C:\Users\W11\Documents\EXOSKELETON_PROJECT\test_stairs_geometry.m Line: 50 Column: 9
+Character vector is not terminated properly.
+} 

@@ -1,0 +1,199 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In run_m5_results (line 39)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_CL" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 39)] 
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In run_m5_results (line 39)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In run_m5_results (line 39)] 
+A saglikli Yürüme          PID       RMSE 0.49 E 339 J P 85 W efor azalma 56.3%
+A saglikli Yürüme          Empedans  RMSE 0.51 E 337 J P 84 W efor azalma 55.9%
+A saglikli Yürüme          MPC       RMSE 0.51 E 335 J P 84 W efor azalma 55.8%
+A saglikli Yürüme          Hibrit    RMSE 0.51 E 337 J P 84 W efor azalma 55.9%
+A saglikli Merdiven çıkma  PID       RMSE 0.42 E 362 J P 90 W efor azalma 56.9%
+A saglikli Merdiven çıkma  Empedans  RMSE 0.43 E 361 J P 90 W efor azalma 56.5%
+A saglikli Merdiven çıkma  MPC       RMSE 0.45 E 355 J P 89 W efor azalma 56.2%
+A saglikli Merdiven çıkma  Hibrit    RMSE 0.43 E 358 J P 89 W efor azalma 56.4%
+A saglikli Merdiven inme   PID       RMSE 0.36 E 269 J P 67 W efor azalma 56.8%
+A saglikli Merdiven inme   Empedans  RMSE 0.37 E 266 J P 67 W efor azalma 56.3%
+A saglikli Merdiven inme   MPC       RMSE 0.38 E 264 J P 66 W efor azalma 56.2%
+A saglikli Merdiven inme   Hibrit    RMSE 0.37 E 266 J P 66 W efor azalma 56.3%
+A saglikli Çömelme         PID       RMSE 0.18 E 336 J P 84 W efor azalma 63.1%
+A saglikli Çömelme         Empedans  RMSE 0.19 E 336 J P 84 W efor azalma 63.1%
+A saglikli Çömelme         MPC       RMSE 0.19 E 338 J P 84 W efor azalma 63.2%
+A saglikli Çömelme         Hibrit    RMSE 0.19 E 337 J P 84 W efor azalma 63.2%
+A saglikli Öne eğilme      PID       RMSE 0.12 E 152 J P 38 W efor azalma 64.3%
+A saglikli Öne eğilme      Empedans  RMSE 0.12 E 152 J P 38 W efor azalma 64.4%
+A saglikli Öne eğilme      MPC       RMSE 0.12 E 152 J P 38 W efor azalma 64.5%
+A saglikli Öne eğilme      Hibrit    RMSE 0.12 E 152 J P 38 W efor azalma 64.5%
+A zayif Yürüme          PID       RMSE 1.08 E 344 J P 86 W efor azalma 59.5%
+A zayif Yürüme          Empedans  RMSE 1.16 E 338 J P 85 W efor azalma 59.1%
+A zayif Yürüme          MPC       RMSE 1.26 E 328 J P 82 W efor azalma 58.6%
+A zayif Yürüme          Hibrit    RMSE 1.19 E 332 J P 83 W efor azalma 58.8%
+A zayif Merdiven çıkma  PID       RMSE 1.37 E 365 J P 91 W efor azalma 59.0%
+A zayif Merdiven çıkma  Empedans  RMSE 1.45 E 359 J P 90 W efor azalma 58.8%
+A zayif Merdiven çıkma  MPC       RMSE 1.56 E 344 J P 86 W efor azalma 58.9%
+A zayif Merdiven çıkma  Hibrit    RMSE 1.40 E 359 J P 90 W efor azalma 59.0%
+A zayif Merdiven inme   PID       RMSE 0.95 E 276 J P 69 W efor azalma 60.1%
+A zayif Merdiven inme   Empedans  RMSE 1.03 E 269 J P 67 W efor azalma 59.8%
+A zayif Merdiven inme   MPC       RMSE 1.07 E 268 J P 67 W efor azalma 60.1%
+A zayif Merdiven inme   Hibrit    RMSE 0.98 E 274 J P 68 W efor azalma 59.9%
+A zayif Çömelme         PID       RMSE 0.72 E 330 J P 82 W efor azalma 63.0%
+A zayif Çömelme         Empedans  RMSE 0.77 E 331 J P 83 W efor azalma 63.2%
+A zayif Çömelme         MPC       RMSE 0.89 E 337 J P 84 W efor azalma 63.5%
+A zayif Çömelme         Hibrit    RMSE 0.84 E 336 J P 84 W efor azalma 63.3%
+A zayif Öne eğilme      PID       RMSE 0.39 E 150 J P 37 W efor azalma 63.0%
+A zayif Öne eğilme      Empedans  RMSE 0.42 E 151 J P 38 W efor azalma 63.1%
+A zayif Öne eğilme      MPC       RMSE 0.47 E 152 J P 38 W efor azalma 63.4%
+A zayif Öne eğilme      Hibrit    RMSE 0.43 E 152 J P 38 W efor azalma 63.4%
+A zayif Yürüme          PID-PSO g=0.25 RMSE 1.29 P 83 W efor azalma 58.3%
+A zayif Merdiven çıkma  PID-PSO g=0.25 RMSE 1.54 P 89 W efor azalma 58.7%
+A zayif Merdiven inme   PID-PSO g=0.25 RMSE 1.12 P 65 W efor azalma 59.5%
+A zayif Çömelme         PID-PSO g=0.25 RMSE 0.85 P 83 W efor azalma 63.4%
+A zayif Öne eğilme      PID-PSO g=0.25 RMSE 0.45 P 38 W efor azalma 63.3%
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 24)] 
+ML_Yurume          PID       PASS  ΔE +1.8%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.33 deg  (10 s)
+ML_Merdiven_Cikma  PID       PASS  ΔE +0.4%, Δinsan -0.1%, RMSE 0.10/0.10 deg, Δq 0.03 deg  (9 s)
+ML_Merdiven_Inme   PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.07/0.07 deg, Δq 0.05 deg  (13 s)
+ML_Comelme         PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg  (13 s)
+ML_One_Egilme      PID       PASS  ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg  (15 s)
+ML_Yurume          IMPEDANCE PASS  ΔE +2.1%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.34 deg  (16 s)
+ML_Yurume          MPC       PASS  ΔE +2.0%, Δinsan +2.0%, RMSE 0.27/0.37 deg, Δq 0.34 deg  (18 s)
+ML_Yurume          HYBRID    PASS  ΔE +1.9%, Δinsan +2.0%, RMSE 0.27/0.36 deg, Δq 0.34 deg  (16 s)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Yurume          PASS  RMSE 0.49 deg, E +1.2%, insan RMS +10.2% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Merdiven_Cikma  PASS  RMSE 0.42 deg, E -0.4%, insan RMS +7.6% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 88)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Comelme         PASS  RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)
+           Hareket           RMSE_kutlesiz_deg    RMSE_kutleli_deg    E_kutlesiz_J    E_kutleli_J    DeltaE_pct    InsanRMS_kutlesiz_Nm    InsanRMS_kutleli_Nm    DeltaInsan_pct    Tepe_kutleli_Nm    Kararli
+    _____________________    _________________    ________________    ____________    ___________    __________    ____________________    ___________________    ______________    _______________    _______
+
+    {'ML_Yurume'        }         0.35731             0.49229            335.15         339.31          1.2423            15.415                 16.986               10.194                80          true  
+    {'ML_Merdiven_Cikma'}         0.10354             0.41734            363.07         361.56        -0.41581            13.758                  14.81               7.6466                80          true  
+    {'ML_Comelme'       }        0.085356             0.18227            339.17         335.99        -0.94008            15.358                 13.307              -13.354             61.26          true  
+
+           Hareket             Kontrolcu      Kararli_Sayisal    Kararli_Simscape    RMSE_Sayisal_deg    RMSE_Simscape_deg    DeltaQ_deg    E_Sayisal_J    E_Simscape_J    DeltaE_pct    InsanRMS_Sayisal_Nm    InsanRMS_Simscape_Nm    DeltaInsan_pct    Tepe_Sayisal_Nm    Tepe_Simscape_Nm    LimitOrani_Simscape    Sure_Simscape_s
+    _____________________    _____________    _______________    ________________    ________________    _________________    __________    ___________    ____________    __________    ___________________    ____________________    ______________    _______________    ________________    ___________________    _______________
+
+    {'ML_Yurume'        }    {'PID'      }         true               true                0.26903             0.35731           0.32671       329.11          335.15         1.8346            15.148                  15.415                 1.7583              80                  80                0.1125              9.9674     
+    {'ML_Merdiven_Cikma'}    {'PID'      }         true               true                0.10452             0.10354          0.028717        361.5          363.07        0.43296            13.773                  13.758               -0.10962              80                  80                     0              9.1283     
+    {'ML_Merdiven_Inme' }    {'PID'      }         true               true               0.069832            0.068652          0.046322       266.36          266.74        0.14245            10.857                  10.857             -0.0025815           50.13              50.065                     0              12.597     
+    {'ML_Comelme'       }    {'PID'      }         true               true               0.084433            0.085356         0.0047146       338.73          339.17        0.13009            15.363                  15.358              -0.030239          61.473              61.464                     0              13.032     
+    {'ML_One_Egilme'    }    {'PID'      }         true               true               0.060015            0.060703          0.019864       152.88           153.1        0.14544             14.31                  14.317               0.050088          53.223              53.213                     0              14.888     
+    {'ML_Yurume'        }    {'IMPEDANCE'}         true               true                0.27038             0.36237           0.33907        327.2          333.96         2.0667              15.2                  15.481                 1.8472              80                  80               0.11165              15.776     
+    {'ML_Yurume'        }    {'MPC'      }         true               true                0.27428             0.36731           0.34389       328.14          334.54         1.9502             15.19                  15.494                 2.0059              80                  80                0.1099              18.473     
+    {'ML_Yurume'        }    {'HYBRID'   }         true               true                0.26992             0.36174           0.34404       328.71          335.12         1.9492            15.158                  15.454                 1.9566              80                  80               0.11277              15.975     
+
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In test_m3_closed_loop (line 62)] 
+                                        Check                                          Status                                Detail                            
+    ______________________________________________________________________________    ________    _____________________________________________________________
+
+    {'ML_Yurume PID: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +1.8%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.33 deg'  }
+    {'ML_Merdiven_Cikma PID: Simscape ~ sayısal çekirdek'                        }    {'PASS'}    {'ΔE +0.4%, Δinsan -0.1%, RMSE 0.10/0.10 deg, Δq 0.03 deg'  }
+    {'ML_Merdiven_Inme PID: Simscape ~ sayısal çekirdek'                         }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.07/0.07 deg, Δq 0.05 deg'  }
+    {'ML_Comelme PID: Simscape ~ sayısal çekirdek'                               }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg'  }
+    {'ML_One_Egilme PID: Simscape ~ sayısal çekirdek'                            }    {'PASS'}    {'ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg'  }
+    {'ML_Yurume IMPEDANCE: Simscape ~ sayısal çekirdek'                          }    {'PASS'}    {'ΔE +2.1%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.34 deg'  }
+    {'ML_Yurume MPC: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +2.0%, Δinsan +2.0%, RMSE 0.27/0.37 deg, Δq 0.34 deg'  }
+    {'ML_Yurume HYBRID: Simscape ~ sayısal çekirdek'                             }    {'PASS'}    {'ΔE +1.9%, Δinsan +2.0%, RMSE 0.27/0.36 deg, Δq 0.34 deg'  }
+    {'ML_Yurume PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'        }    {'PASS'}    {'RMSE 0.49 deg, E +1.2%, insan RMS +10.2% (kütlesize göre)'}
+    {'ML_Merdiven_Cikma PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'}    {'PASS'}    {'RMSE 0.42 deg, E -0.4%, insan RMS +7.6% (kütlesize göre)' }
+    {'ML_Comelme PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'       }    {'PASS'}    {'RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)'}
+
+11/11 kontrol PASS
