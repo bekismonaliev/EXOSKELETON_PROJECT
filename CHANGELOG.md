@@ -432,3 +432,7 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Yakın plan: `06_Results/20261211_m4/motor_closeup.png`. Log: `06_Results/log_20261211_motor.txt`.
   - Simscape görünümü ME videolarında doğrulanacak.
 - Yedek: `_backup/20261211/` (Exo_Scene, build_exo_bilateral, Exo_Parameters).
+
+## 2026-12-11 – Test çıktıları düzenlendi
+- Karar (kullanıcı): tekrarlanan, zaman damgalı test çıktıları commit edilmiyor. Her serinin en yeni dosyası yerinde bırakıldı (git dışı, 17 dosya); 57 eski dosya `_to_delete/20261211_eski_test_ciktilari/` altına taşındı (silinmedi).
+- `data/human_male_175/stl/h200_m110/` (200 cm / 110 kg profilin STL'leri, bir test koşusundan) dokunulmadı, commit edilmedi.
