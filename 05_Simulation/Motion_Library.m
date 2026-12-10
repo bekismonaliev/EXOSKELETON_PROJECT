@@ -181,6 +181,16 @@ switch name
         if d.rise < 0                                           % iniş: duruş ortasında ayak basamağa düz
             dfMax = d.cal.ankleDF*pi/180;
             R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
+            % Temas düzeltmesi (Karar 10.12.2026): taban basamağa batmaz (topuk kalkar, çift destekte pelvis
+            % yükselir) ve tepe açılar literatürde kalır: temas düzeltmesi ile kalibrasyon dönüşümlü, 6 tur,
+            % son adım kalibrasyon (tepe açılar tam hedefte; kalan temas hatası docs/M2_Motion_Library.md).
+            pl = zeros(size(g));
+            for ia = 1:6
+                [R, Lg, d.lift, hip] = liftContact(R, Lg, hip, g, d, B);  pl = pl + d.lift.pelvisLift;
+                [R, Lg] = calibrateStairAngles(R, Lg, bP, d.cal);
+                R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
+            end
+            d.lift.pelvisLift = pl;  d.lift.rounds = 6;
         end
         hipx = hip(1,:);  hipz = hip(2,:);                     % sağ bacak çerçevesinde (doğrusal + periyodik)
         vx = 2*d.tread/T;  vz = 2*d.rise/T;
@@ -314,6 +324,66 @@ sm = @(x) x.^2.*(3-2*x);  cl = @(x) min(max(x,0),1);
 w = sm(cl((gl - 0.04)/0.10)) .* (1 - sm(cl((gl - 0.42*st/0.6)/(0.12*st/0.6))));
 bfFlat = Q.bs + min(-Q.bs, dfMax);                 % düz ayak, DF sınırlı
 Q.bf = (1 - w).*Q.bf + w.*bfFlat;
+end
+function [R, L, info, hip] = liftContact(R, L, hip, g, d, B)
+% Merdiven inişi (Karar 10.12.2026, kullanıcı: duruşta batma <= 1 cm, salınımda ayak-kenar çakışması yok).
+% DF sınırlı düz ayak (flattenStance) duruşun ikinci yarısında bilek etrafında döner ve parmak basamağa
+% batar; gerçekte topuk kalkar, ayak parmak ucu etrafında döner. Burada taban noktaları basamak yüzeyinin
+% altına indiği her örnekte bilek gerektiği kadar YUKARI alınır. İki bacağın aynı anda ihtiyaç duyduğu kısım
+% (çift destek: arkadaki ayak duruş sonu + öndeki ayak parmakla temas) pelvisin yükselmesiyle karşılanır;
+% bilek açısı (a = bf - bs) sabit, uyluk/baldır açıları 2 segmentli ters kinematikle yeniden çözülür. Basamak yüzeyi sağ ayağın en düz
+% duruş anından: üst = taban, ön kenar = parmak ucu + 1 cm, basamak (tread, rise) tanımdan.
+Tt = d.tread;  Rs = d.rise;  n = 25;  u = linspace(0,1,n)';
+loc = [B.heelX + u*(B.mtpX + 0.04 - B.heelX), B.soleZ*ones(n,1)]';           % 2 x n, ayak çerçevesi
+[~, ~, PX, PZ] = solePts(R, hip, loc, B);
+st = g > 0.1 & g < d.stance;  [~, i0] = min(abs(R.bf) + 10*~st);
+z0 = min(PZ(:,i0));  edge = max(PX(:,i0)) + 0.01;
+top = @(x) z0 + floor((x - edge)/Tt + 1)*Rs;                                  % [edge-Tt, edge) -> z0
+info = struct('z0',z0,'edge',edge,'maxLift',[0 0],'note', ...
+    'iniş: taban basamağa batmasın diye bilek yükseltildi (topuk kalkışı), çift destekte pelvis yükseldi; bilek açısı sabit');
+LW = 40;  PW = 150;      % yumuşatma (örnek, 1000/çevrim): bilek ±40 maks+ort, pelvis ±150 ort (ID'de ivme sıçraması yok)
+Q = {R, L};
+info.pelvisLift = zeros(1,numel(g));
+for it = 1:8
+    A = cell(1,2);  dz = cell(1,2);  mx = 0;
+    for s = 1:2
+        [ax, az, PX, PZ] = solePts(Q{s}, hip, loc, B);
+        need = max(max(top(PX) - PZ, [], 1), 0);  mx = max(mx, max(need));
+        dz{s} = circSmooth(need, LW);  A{s} = [ax; az + dz{s}];
+    end
+    if mx < 2e-4, break; end
+    p = circMean(min(dz{1}, dz{2}), PW);                    % çift destekte ortak kısım: pelvis yükselir (düzgün)
+    hip(2,:) = hip(2,:) + p;  info.pelvisLift = info.pelvisLift + p;
+    for s = 1:2
+        a = Q{s}.bf - Q{s}.bs;
+        Q{s} = ikLeg(Q{s}, hip, A{s}, B);  Q{s}.bf = Q{s}.bs + a;
+        info.maxLift(s) = info.maxLift(s) + max(dz{s});
+    end
+end
+R = Q{1};  L = Q{2};
+end
+function [ax, az, PX, PZ] = solePts(Q, hip, loc, B)
+kx = hip(1,:) + B.Lt*sin(Q.bt);  kz = hip(2,:) - B.Lt*cos(Q.bt);
+ax = kx + B.Ls*sin(Q.bs);        az = kz - B.Ls*cos(Q.bs);
+PX = ax + cos(Q.bf).*loc(1,:)' - sin(Q.bf).*loc(2,:)';
+PZ = az + sin(Q.bf).*loc(1,:)' + cos(Q.bf).*loc(2,:)';
+end
+function Q = ikLeg(Q, hip, A, B)
+% 2 segmentli ters kinematik (stairLeg ile aynı kol): kalça -> bilek, diz önde
+L1 = B.Lt;  L2 = B.Ls;
+dx = A(1,:) - hip(1,:);  dz = A(2,:) - hip(2,:);
+dd = min(hypot(dx,dz), 0.999*(L1 + L2));
+kk = pi - acos(cl2((L1^2 + L2^2 - dd.^2)/(2*L1*L2)));
+al = acos(cl2((L1^2 + dd.^2 - L2^2)./(2*L1*dd)));
+Q.bt = atan2(dx,-dz) + al;  Q.bs = Q.bt - kk;
+end
+function y = circMean(x, w)
+N = numel(x);  idx = mod((-w:w)' + (0:N-1), N) + 1;  y = mean(x(idx), 1);
+end
+function y = circSmooth(x, w)
+% Periyodik: önce ±w hareketli maksimum, sonra ±w hareketli ortalama (sonuç >= x)
+N = numel(x);  idx = mod((-w:w)' + (0:N-1), N) + 1;
+m = max(x(idx), [], 1);  y = mean(m(idx), 1);
 end
 function Q = rebuild(Q, bP, fh, fk, fa)
 h = fh(Q.bt - bP);  k = fk(Q.bt - Q.bs);  a = fa(Q.bf - Q.bs);

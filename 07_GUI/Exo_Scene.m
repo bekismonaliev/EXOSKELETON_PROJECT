@@ -49,36 +49,49 @@ switch name
         F.Floor = 'stairs';
         M = Motion_Library('build', name, D);
         F.rise = M.Def.rise;  F.tread = M.Def.tread;
-        % Basamak konumu duruş noktalarından uydurulur (bilek hızı < 0.05 m/s): bilek x = x0 + k*tread,
-        % taban z = z0 + k*rise (medyan). Formül yerine veriden: kalibrasyon değişince de tutarlı kalır.
+        % Basamaklar Motion_Library REFERANS ayak temas noktalarından (Karar 10.12.2026): duruş = destek > 0.5.
+        % 1) duruştaki ayak orta noktası ve taban yüksekliğinden kaba konum (dairesel ortalama),
+        % 2) kenar ofseti ve yükseklik taraması: duruşta batma <= 1 cm ve salınımda ayak-kenar çakışması <= 1 mm
+        %    olanlar içinde duruş boşluğu medyanı en küçük (ayak basamak yüzeyinde); yoksa ihlali en küçük olan.
+        [qr,~,~,mi] = Motion_Library('sample', ['ML_' name], t, D);
+        G = F;  G.q = qr;  [hr, tr] = fk(G);
+        stn = mi.Support > 0.5;
         xa = [];  zl = [];
         for s = 1:2
-            r = 2*s-1;
-            v = hypot(gradient(F.ankle(r,:),t), gradient(F.ankle(r+1,:),t));
-            k = v <= max(0.03, prctile(v,25));               % duruş: en yavaş %25 (en az 0.03 m/s eşiği)
-            xa = [xa (F.heel(r,k) + F.toe(r,k))/2];  zl = [zl min(F.heel(r+1,k), F.toe(r+1,k))]; %#ok<AGROW>
-        end                                                  % xa: duruştaki ayağın orta noktası
-        % basamak periyodunda dairesel ortalama: yarım basamak yuvarlama belirsizliğini önler
+            r = 2*s-1;  k = stn(s,:);
+            xa = [xa (hr(r,k) + tr(r,k))/2];  zl = [zl min(hr(r+1,k), tr(r+1,k))]; %#ok<AGROW>
+        end
         x0 = F.tread*angle(mean(exp(1i*2*pi*xa/F.tread)))/(2*pi);
         kk = round((xa - x0)/F.tread);
         x0 = median(xa - kk*F.tread);  z0 = median(zl - kk*F.rise);
-        F.floorZ = z0;                                       % 0. basamak üstü
-        % Kenar ofseti taraması: tüm kareler ve iki ayak için en derin batmayı en aza indiren ofset
-        PX = [F.heel([1 3],:); F.toe([1 3],:)];  PZ = [F.heel([2 4],:); F.toe([2 4],:)];
-        offs = 0:0.005:F.tread;  worst = zeros(size(offs));
-        for m = 1:numel(offs)
-            kq = floor((PX - (x0 - offs(m)))/F.tread);
-            worst(m) = max(z0 + kq(:)*F.rise - PZ(:));
+        [PX, PZ, ST] = solePoints(hr, tr, stn);
+        best = inf;
+        for ox = 0:0.005:F.tread-0.005
+            for oz = -0.05:0.0025:0.05
+                kq = floor((PX - (x0 - ox))/F.tread);  gq = min(PZ - (z0 + oz + kq*F.rise), [], 1);
+                pen = max(0, -min(gq(ST)));  col = max(0, -min(gq(~ST)));  gap = max(0, median(gq(ST)));
+                if pen <= 0.01 && col <= 0.001, J = abs(median(gq(ST)));   % ölçüt sağlanıyor: taban yüzeye en yakın
+                else, J = 1 + max(pen, col) + 0.5*gap; end
+                if J < best, best = J;  F.stairX0 = x0 - ox;  F.floorZ = z0 + oz;  F.stairCheck = [pen col gap]; end
+            end
         end
-        [F.stairPenetration, im] = min(worst);
-        if F.stairPenetration < 0                            % hiç temas yoksa basamakları tabana kadar yükselt
-            F.floorZ = z0 - F.stairPenetration;  F.stairPenetration = 0;
-        end
-        F.stairX0 = x0 - offs(im);                           % k. basamak [stairX0, stairX0+tread] + k*tread
+        F.stairPenetration = F.stairCheck(1);               % [duruş batma, salınım çakışma, duruş boşluk medyanı] m
+        F.stance = stn;
     otherwise
         F.Floor = 'flat';
         F.floorZ = min([F.heel(:); F.toe(:)]);
 end
+end
+
+function [PX, PZ, ST] = solePoints(heel, toe, stn)
+% Her iki ayağın taban çizgisinde 25 nokta (topuk -> parmak); ST: o noktanın ayağı duruşta mı
+u = linspace(0,1,25)';  PX = [];  PZ = [];  ST = [];
+for s = 1:2
+    r = 2*s-1;
+    PX = [PX heel(r,:) + u.*(toe(r,:) - heel(r,:))];  PZ = [PZ heel(r+1,:) + u.*(toe(r+1,:) - heel(r+1,:))]; %#ok<AGROW>
+    ST = [ST stn(s,:)]; %#ok<AGROW>
+end
+ST = logical(ST);
 end
 
 function [heel, toe, ank] = fk(F)
@@ -194,7 +207,9 @@ switch F.Floor
         cx = p(1);
 end
 zl = H.zlim;
-if strcmp(F.Floor,'stairs'), zl = p(2) + H.zlim - max(F.pel(2,:)); end   % merdivende kamera pelvisle iner/çıkar
+if strcmp(F.Floor,'stairs')                             % merdivende kamera pelvisle iner/çıkar; alt sınır ayaktan
+    zl = [min([F.heel([2 4],k); F.toe([2 4],k)]) - 0.40, p(2) + H.zlim(2) - max(F.pel(2,:))];
+end
 set(H.ax,'XLim',cx + [-0.9 0.9],'YLim',[-0.7 0.7],'ZLim',zl);
 end
 

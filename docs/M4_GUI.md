@@ -61,3 +61,11 @@ Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirement
 **Test notu (10.12.2026, kullanıcı kararı):** `test_m4_gui(true)` (gizli uifigure + Simscape) batch modunda "unresponsive graphics client / Graphics timeout" ile takılabiliyor. Bu yüzden toplu koşularda çalıştırılmıyor; arayüz elle test ediliyor. Gerekirse yalnız sahne testi (`test_m4_gui(false)`) çalıştırılabilir; o uifigure açmıyor.
 
 **Görünüm (10.12.2026):** Simscape ile aynı. İnsan segmentlerinin uçları yuvarlak (eklemlerde küre). Dış iskelet çubukları, motorları ve manşetleri bacak çerçevesinde doğru yanal konumda; önceki sürümde `y0` iki kez ekleniyordu ve manşetler bacağın yanında çiziliyordu.
+
+**Merdiven basamakları (10.12.2026, Karar):** Basamaklar `Exo_Scene('prepare')` içinde Motion_Library **referans** ayak temas noktalarından üretiliyor:
+- Duruş = destek > 0.5.
+- Kaba konum, duruştaki ayak orta noktalarının dairesel ortalamasından.
+- Sonra kenar ofseti (0.5 cm adım) ve yükseklik (2.5 mm adım) taranıyor. Duruşta batma ≤ 1 cm ve salınımda çakışma ≤ 1 mm olanlar içinde duruş boşluğu en küçük olan seçiliyor.
+- Simscape zemini (`floorRows`) aynı geometriyi kullanıyor.
+- Kamera alt sınırı artık ayağa göre; inişte öndeki alt basamaklar görünüyor.
+- Test (arayüz açmaz): `test_stairs_geometry`, 10/10 PASS. Yan görünüm PNG'leri `06_Results/20261210_m4/stairs_*.png`.
