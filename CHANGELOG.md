@@ -493,3 +493,21 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Log: `06_Results/log_20261211_scene_view.txt`.
 - Arayüzdeki fare etkileşimi ve düğme batch'te test edilemez (uifigure); elle doğrulanmalı.
 - Yedek: `_backup/20261211/07_GUI/` (`Exo_Scene_B1.m`, `Exo_Platform_App.m`), `_backup/20261211/root/test_m4_scene_lock.m`.
+
+## 2026-12-11 – Arayüz 3B sahnesi fareyle döndürülemiyordu (hata düzeltmesi)
+- Kullanıcı elle testi (7759d2f sonrası): sahne döndürülemiyor. Neden: etkileşimler açıkça tanımlanmamıştı.
+- `Exo_Scene/setupInteraction`, her `build` sonunda kuruluyor:
+  - Etkileşimler: `enableDefaultInteractivity`, ardından `Interactions = [rotateInteraction zoomInteraction]`.
+  - Karar: `panInteraction` diziye eklenemiyor; MATLAB "Conflicting interactions found" hatası veriyor, rotate ve pan ikisi de sürükleme. Kaydırma araç çubuğundaki pan düğmesiyle.
+  - Araç çubuğu: `axtoolbar(ax,{'rotate','pan','zoomin','zoomout','restoreview'})`. restoreview'in geri çağrımı "Görünümü sıfırla" ile aynı (`resetView`); `InteractionOptions.Restored*` aynı başlangıç bakışı.
+  - Denendi: `cla`/`hold` Interactions'ı sıfırlamıyor; `InteractionOptions` bir değer nesnesi, eksene geri yazılması gerekiyor.
+- `Exo_Platform_App`: fare basılıyken (`WindowButtonDown/Up`) zamanlayıcı kare güncellemesini atlıyor; `drawnow limitrate` aynı.
+- Mechanics Explorer'a dokunulmadı (kullanıcı: çalışıyor).
+- Test:
+  - `test_m4_scene_lock` 40/40. Yeni kontroller: Interactions'ta Rotate+Zoom; araç çubuğunda 5 düğme; restoreview geri çağrımı başlangıç bakışına dönüyor (fark 0).
+  - regresyon 32/32 birebir aynı, smoke 21/21, `test_stairs_geometry` 10/10.
+  - `test_m4_mesh` FAIL yok (40.6/43.0 fps), `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11. checkcode temiz.
+  - Log: `06_Results/log_20261211_scene_interact.txt`.
+  - Fare testi elle (kullanıcı).
+- `docs/M4_GUI.md`'de commit edilmemiş değişiklik bulunmadı; son düzenleme 7759d2f'deydi. Bu düzeltme için belge güncellendi.
+- Yedek: `_backup/20261211/07_GUI/*_B2.m`.

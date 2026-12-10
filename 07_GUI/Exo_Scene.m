@@ -287,7 +287,26 @@ set(ax,'XTickLabel',{},'YTickLabel',{},'ZTickLabel',{});      % tick etiketleri 
 xlabel(ax,'');  ylabel(ax,'');  zlabel(ax,'');
 set(findall(ax,'Type','patch','-or','Type','surface','-or','Type','line'),'Clipping','off');
 H.ax = ax;  resetView(H);
+H.tb = setupInteraction(H);
 H.F = F;
+end
+function tb = setupInteraction(H)
+% Fare etkileşimi (Karar 11.12.2026, kullanıcı; düzeltme: 3B sahne arayüzde döndürülemiyordu).
+% Sürükleme = döndürme, tekerlek = yakınlaştırma. rotate ile pan aynı Interactions dizisinde olamaz
+% ("Conflicting interactions found", ikisi de sürükleme), bu yüzden kaydırma araç çubuğundaki pan düğmesiyle.
+% enableDefaultInteractivity Interactions'ı varsayılana sıfırladığı için önce çağrılır. cla/hold bunları
+% sıfırlamıyor (denendi); yine de build her seferinde sonunda yeniden kurar.
+ax = H.ax;  v = H.view0;
+enableDefaultInteractivity(ax);
+ax.Interactions = [rotateInteraction zoomInteraction];
+io = ax.InteractionOptions;                                   % çift tıklama ile geri dönüş aynı başlangıç bakışı
+io.RestoredXLimits = v.XLim;  io.RestoredYLimits = v.YLim;  io.RestoredZLimits = v.ZLim;
+io.ZoomLimitsBounded = 'off';  io.PanLimitsBounded = 'off';
+[az, el] = view(ax);  io.RestoredView = [az el];
+ax.InteractionOptions = io;                                   % değer nesnesi: geri yazılmalı
+tb = axtoolbar(ax, {'rotate','pan','zoomin','zoomout','restoreview'});
+rb = findobj(tb.Children, 'Tag', 'restoreview');             % "Görünümü sıfırla" ile aynı başlangıç bakışı
+rb.ButtonPushedFcn = @(~,~) resetView(H);
 end
 function resetView(H)
 % Başlangıç görünümüne dön ("Görünümü sıfırla"): sınırlar, oran ve kamera
