@@ -74,13 +74,14 @@ cfg.JointNames = {
 
 % Maximum actuator torque (Nm)
 
+% Karar 10.12.2026 (kullanıcı): bilek 45 -> 70 N·m (docs/Exo_Design_Requirements.md; varsayımsal).
 cfg.TorqueLimits = [
     120
     100
-    45
+    70
     120
     100
-    45
+    70
 ];
 
 % Joint angular limits (degrees)

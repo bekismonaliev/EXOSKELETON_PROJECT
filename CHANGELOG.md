@@ -183,3 +183,12 @@
   - PSO ve GA aynı optimuma yakınsadı (a %33, g ≈ 3.3; J 0.79, Simscape kütleli 0.93).
 - Not: İlk grafiklerde renkler siyah çıktı (onaltılı sabitler `uint8`). `double` ile düzeltildi; grafikler CSV'lerden yeniden çizildi.
 - Yedek: `_backup/20261210/asama10_m5/`.
+
+## 2026-12-10 – Bilek tork sınırı 70 N·m
+- Karar (kullanıcı): `cfg.TorqueLimits` bilek 45 → 70 N·m. Gerekçe "biyolojik tepe momentinin %60'ı" (`docs/Exo_Design_Requirements.md` §2).
+  - Projedeki veride 70 N·m: yürüme PF tepesinin %52'si, merdiven çıkmanın %74'ü, merdiven inmenin %83'ü. Oranlar belgede açıkça yazıldı.
+- Etki (sayısal, sağlıklı, PID, %60): yürümede bilek doyması %25 → %9, insan RMS 19.4 → 15.6 N·m, E 318 → 329 J.
+- Bulgu (düzeltilmedi): Merdiven çıkmada DF yönlü bilek momenti 150 N·m (kalibre edilmemiş yön).
+- Test: regresyon 32/32 (none modunda doyma yok, değişmedi); smoke 21/21.
+- Not: M5 tabloları (45 N·m ile üretilmişti) yeniden üretilecek.
+- Yedek: `_backup/20261210/asama11_bilek70/`.
