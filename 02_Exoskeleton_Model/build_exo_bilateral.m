@@ -12,6 +12,9 @@ function mdl = build_exo_bilateral(mode, D, opts)
 %     Girdi: refIn [t, q_ref(6), dq_ref(6), tau_bio(6), d(6)]; değişkenler clKh clDh clFF clC clTc clq0 cldq0 clLim
 %     (base workspace). Açı limitleri yumuşak mekanik durdurucu (clLim, deg, PROJE işareti; varsayımsal rijitlik).
 %     Çıkış: qOut, wOut, teOut.
+%   opts.ExoMass (varsayılan false): dış iskelet segment kütleleri (Exo_Parameters, VARSAYIMSAL) ve görselleri.
+%     Kapalı çevrimde true kullanılır; ters dinamik (tau_serbest) modeli kütlesiz kurulur ki d yükü dış
+%     iskeletin ağırlığını iptal etmesin. İnsan görselleri yarı saydamdır (opaklık 0.35).
 %   opts.Save (varsayılan true): 02_Exoskeleton_Model\<mdl>.slx olarak YENİ adla kaydeder.
 %     Var olan eski .slx dosyalarına dokunmaz; aynı adlı dosya varsa _backup\<tarih>\02_Exoskeleton_Model'e
 %     kopyalandıktan sonra yenisi yazılır.
@@ -35,6 +38,7 @@ if nargin < 1 || isempty(mode), mode = 'forward'; end
 if nargin < 2 || isempty(D), D = Human_Parameters(1.75,75); end
 if nargin < 3, opts = struct(); end
 if ~isfield(opts,'Save'), opts.Save = true; end
+if ~isfield(opts,'ExoMass'), opts.ExoMass = false; end
 mode = lower(mode);
 assert(any(strcmp(mode,{'forward','inverse','closed'})), 'mode: forward | inverse | closed');
 mdl = 'Exo_Bilateral_M3';  if strcmp(mode,'inverse'), mdl = 'Exo_Bilateral_M3_ID'; end
@@ -42,6 +46,7 @@ if strcmp(mode,'closed'), mdl = 'Exo_Bilateral_M3_CL'; end
 isFwd = ~strcmp(mode,'inverse');                % forward ve closed: tork girişli eklemler
 B = OpenSim_Body_Model(D);
 hz = 0.0855522*B.LengthScale;                 % OpenSim subject01 hip_r z ofseti (m), ölçekli
+X = Exo_Parameters(B);  hOp = 0.35;           % dış iskelet (varsayımsal); insan görsel opaklığı
 
 if bdIsLoaded(mdl), close_system(mdl,0); end
 new_system(mdl);  load_system('sm_lib');  load_system('nesl_utility');
@@ -74,7 +79,13 @@ hatM = B.pelvis.m + B.torso.m;
 hatC = (B.pelvis.m*B.pelvis.c + B.torso.m*(B.backRel(:) + B.torso.c))/hatM;
 inertia(mdl,'HAT',[860 200],hatM,[hatC(1) hatC(2) 0],B.pelvis.I + B.torso.I);
 conF(mdl,'Pelvis_Tilt','RConn',1,'HAT');
-visual(mdl,'HAT_vis',[860 120],[0.30 0.08 0.36],[hatC(1) 0.04 0],[0.35 0.35 0.45]);
+visual(mdl,'HAT_vis',[860 120],[0.30 0.08 0.36],[hatC(1) 0.04 0],[0.85 0.70 0.55],hOp);
+if opts.ExoMass                                % dış iskelet pelvis çerçevesi (kinematik sürülür)
+    inertia(mdl,'Exo_Pelvis',[860 20],X.pelvis.m,[X.pelvis.c 0],X.pelvis.I);
+    conF(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis');
+    visual(mdl,'Exo_Pelvis_vis',[1060 20],[0.05 0.06 2*(hz + X.LateralOffset)],[-0.08 0 0],X.Color);
+    con(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis_vis_off','LConn',1);
+end
 con(mdl,'Pelvis_Tilt','RConn',1,'HAT_vis_off','LConn',1);
 % Pelvis girişleri
 blk(mdl,'pelvisIn','simulink/Sources/From Workspace',[150 560],'VariableName','pelvisIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
@@ -156,11 +167,22 @@ for s = 1:2
         inertia(mdl,sn,[xj+60 y0+110],G.m,[G.c(1) G.c(2) 0],G.I);
         conF(mdl,J,'RConn',1,sn);
         if j < 3
-            visual(mdl,[sn '_vis'],[xj+60 y0+190],[0.07 len(j) 0.07],[0 -len(j)/2 0],[0.85 0.70 0.55]);
+            visual(mdl,[sn '_vis'],[xj+60 y0+190],[0.10 len(j) 0.10],[0 -len(j)/2 0],[0.85 0.70 0.55],hOp);
         else
-            visual(mdl,[sn '_vis'],[xj+60 y0+190],[(B.mtpX-B.heelX) 0.05 0.09],[(B.mtpX+B.heelX)/2 -0.06 0],[0.3 0.3 0.3]);
+            visual(mdl,[sn '_vis'],[xj+60 y0+190],[(B.mtpX-B.heelX) 0.05 0.09],[(B.mtpX+B.heelX)/2 -0.06 0],[0.55 0.45 0.40],hOp);
         end
         con(mdl,J,'RConn',1,[sn '_vis_off'],'LConn',1);
+        if opts.ExoMass                            % dış iskelet segmenti: kütle + çubuk + eklem aktüatörü
+            XS = X.(lower(segName{j}));  zo = sign(zs(s))*X.LateralOffset;  en = [sn '_Exo'];
+            inertia(mdl,en,[xj+60 y0+30],XS.m,[XS.c 0],XS.I);
+            conF(mdl,J,'RConn',1,en);
+            if j < 3, d3 = [0.03 len(j) 0.02];  o3 = [0 -len(j)/2 zo];
+            else,     d3 = [(B.mtpX-B.heelX) 0.012 0.11];  o3 = [(B.mtpX+B.heelX)/2 -0.09 0]; end
+            visual(mdl,[en '_vis'],[xj+60 y0-40],d3,o3,X.Color);
+            con(mdl,J,'RConn',1,[en '_vis_off'],'LConn',1);
+            visual(mdl,[en '_mot'],[xj+60 y0-90],[0.08 0.08 0.05],[0 0 zo],X.MotorColor);
+            con(mdl,J,'RConn',1,[en '_mot_off'],'LConn',1);
+        end
         if j < 3
             T = [sn '_to_' jn{j+1}];
             blk(mdl,T,'sm_lib/Frames and Transforms/Rigid Transform',[xj+150 y0],'RotationMethod','None', ...
@@ -266,13 +288,14 @@ blk(mdl,name,'sm_lib/Body Elements/Inertia',pos);
 set_param([mdl '/' name],'InertiaType','Custom','Mass',num2str(m,10),'CenterOfMass',mat2str(c,10), ...
     'MomentsOfInertia',mat2str([I I I],10),'ProductsOfInertia','[0 0 0]');
 end
-function visual(mdl,name,pos,dims,offset,color)
+function visual(mdl,name,pos,dims,offset,color,opacity)
 % Kütlesiz görsel kutu (Mechanics Explorer); kütle ayrı Inertia bloğunda.
+if nargin < 7, opacity = 1; end
 rt = [name '_off'];
 blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','None', ...
     'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
 blk(mdl,name,'sm_lib/Body Elements/Brick Solid',pos,'BrickDimensions',mat2str(dims,6), ...
-    'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color));
+    'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color),'GraphicOpacity',num2str(opacity));
 pr = get_param([mdl '/' rt],'PortHandles');
 add_line(mdl, pr.RConn(1), framePort(mdl,name), 'autorouting','on');
 end

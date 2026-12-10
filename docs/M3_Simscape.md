@@ -81,3 +81,20 @@ Süre: modeller kurulduktan sonra 4 s'lik bir koşu 10–18 s sürüyor. İlk ko
 2. **Dış iskelet segment kütleleri:** henüz modelde yok; varsayımsal değerler belgelenerek eklenecek. Bu, iki plantın ayrıştığı ilk nokta olacak (sayısal çekirdekte karşılığı yok).
 3. **Görsel:** Mechanics Explorer'da insan segmentlerinin daha gerçekçi görünmesi M4 kapsamında.
 4. **M4 arayüzü** `Simscape_Simulation_Manager`'ı çağırabilir (çıktı alanları sayısal çekirdekle aynı).
+
+## Adım 3: dış iskelet segment kütleleri (VARSAYIMSAL)
+
+`02_Exoskeleton_Model/Exo_Parameters.m`: pelvis 4.0 kg, uyluk 2.2 kg, baldır 1.6 kg, ayak 0.6 kg (taraf başına); toplam 12.8 kg. Değerler ölçülmüş veya üretici verisi değil; tipik alt ekstremite dış iskelet mertebesinde seçilmiş varsayımlar. Kütle merkezi segment boyunun oranı olarak (uyluk 0.60, baldır 0.65); atalet ince çubuk yaklaşımıyla.
+
+- Kütleler yalnız kapalı çevrim modeline eklenir (`opts.ExoMass`). Ters dinamik modeli (`tau_serbest`) kütlesiz kalır; aksi halde `d` yükü dış iskeletin ağırlığını iptal ederdi.
+- Böylece dış iskeletin ağırlığı ve ataleti, kontrolcü ile insanın birlikte taşıması gereken ek bir yük olur.
+- İnsan görselleri yarı saydam (opaklık 0.35). Dış iskelet çubukları bacağın 9 cm dışında; aktüatörler turuncu.
+- Çapraz doğrulama `ExoMass = false` ile yapılır, çünkü sayısal çekirdekte bu kütlelerin karşılığı yok.
+
+| Hareket (PID, %60) | RMSE kütlesiz / kütleli (°) | ΔE | Δ insan RMS |
+|---|---|---|---|
+| Yürüme | 0.64 / 0.77 | +%1.3 | +%6.3 |
+| Merdiven çıkma | 0.30 / 0.61 | −%0.4 | +%5.7 |
+| Çömelme | 0.09 / 0.18 | −%0.9 | −%13.4 |
+
+Yorum: Kontrolcünün ileri beslemesi `assist·tau_bio`; dış iskelet kendi ağırlığını bilmiyor. Ek yükü büyük ölçüde insan ve geri besleme taşıyor, motor enerjisi az değişiyor. Çömelmedeki azalma muhtemelen ek kütlenin yerçekimi momentinin o fazda insan momentiyle ters yönde olmasından kaynaklanıyor; bu açıklama ayrıca doğrulanmadı. Olası iyileştirme: kontrolcüye dış iskeletin kendi yerçekimi kompanzasyonu eklemek.

@@ -15,13 +15,22 @@ function R = Simscape_Simulation_Manager(D, motion, controller, duration, assist
 %   Açı limitleri: yumuşak mekanik durdurucu (sayısal çekirdekte sert kırpma + hız sıfırlama).
 %   Hareket: Motion_Library adları (ML_ önekli) veya 'OpenSim_Gait2354' (= ML_Yurume).
 %   opts : Human_Torque_Model('options') alanları (HumanModel her zaman closed_loop).
-%   sopts: .Dt (ince ızgara, varsayılan 1e-4 s), .Rebuild (varsayılan true; D değişirse gerekli)
+%   sopts: .Dt (ince ızgara, varsayılan 1e-4 s)
+%          .ExoMass (varsayılan true): dış iskelet segment kütleleri (Exo_Parameters, varsayımsal) plantta.
+%             Yalnız kapalı çevrim modeline eklenir; tau_serbest kütlesiz insan bacağından hesaplanır, bu yüzden
+%             dış iskeletin ağırlığı ve ataleti kontrolcü + insan tarafından taşınması gereken ek yüktür.
+%             Sayısal çekirdekte karşılığı yoktur (çapraz doğrulama için false).
+%          .Rebuild (varsayılan false): modeli zorla yeniden kur. D veya ExoMass değişince kendiliğinden kurulur.
 %   Simülasyon sonucu; insan, motor ve kazanç değerleri varsayımsaldır.
 
 if nargin < 7 || isempty(opts), opts = struct(); end
 if nargin < 8 || isempty(sopts), sopts = struct(); end
 if ~isfield(sopts,'Dt'), sopts.Dt = 1e-4; end
-if ~isfield(sopts,'Rebuild'), sopts.Rebuild = true; end
+if ~isfield(sopts,'Rebuild'), sopts.Rebuild = false; end
+if ~isfield(sopts,'ExoMass'), sopts.ExoMass = true; end
+persistent builtKey
+if isempty(builtKey), builtKey = struct('ID','','CL',''); end
+key = sprintf('%.6g_', D.Mass, D.ThighR, D.ShankR, D.ThighL, D.ShankL);
 opts.HumanModel = 'closed_loop';
 o = Human_Torque_Model('options', opts);
 here = fileparts(mfilename('fullpath'));  addpath(fullfile(fileparts(here),'02_Exoskeleton_Model'));
@@ -47,8 +56,8 @@ P = Motion_Library('pelvis', mlName, ts, D);
 pelvisIn = [ts' P'];
 
 % Serbest bacak ters dinamiği (Simscape, aynı gövde)
-if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_ID')
-    build_exo_bilateral('inverse', D, struct('Save', false));
+if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_ID') || ~isequal(builtKey.ID, key)
+    build_exo_bilateral('inverse', D, struct('Save', false));  builtKey.ID = key;
 end
 assignin('base','pelvisIn',pelvisIn);  assignin('base','qIn',[ts' qf' dqf' ddqf']);
 so = sim('Exo_Bilateral_M3_ID','StopTime',num2str(duration),'SrcWorkspace','base','ReturnWorkspaceOutputs','on');
@@ -70,8 +79,9 @@ q0 = qf(:,1);  dq0 = dqf(:,1);  out0 = (q0 > hi) | (q0 < lo);
 q0 = min(max(q0,lo),hi);  dq0(out0) = 0;
 
 % Kapalı çevrim modeli
-if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_CL')
-    build_exo_bilateral('closed', D, struct('Save', false));
+keyCL = sprintf('%s%d', key, sopts.ExoMass);
+if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_CL') || ~isequal(builtKey.CL, keyCL)
+    build_exo_bilateral('closed', D, struct('Save', false, 'ExoMass', sopts.ExoMass));  builtKey.CL = keyCL;
 end
 Tc = o.ControlPeriod;
 assignin('base','refIn',[ts' qf' dqf' tbf' dload']);
@@ -123,7 +133,7 @@ tolL = deg2rad(0.1);                                       % Karar: 0.1° altı 
 R.LimitHitFrac = mean((qF > hi + tolL) | (qF < lo - tolL), 2);     % yumuşak durdurucuya > 0.1° giriş oranı
 R.ControlPeriod = Tc;
 R.Fine = struct('Time',ts','Q',qF,'DQ',dqF,'QRef',qf,'TorqueExo',teF,'TorqueHuman',thF,'TorqueBio',tbf);
-R.Simscape = struct('Model','Exo_Bilateral_M3_CL','TauFree',tauFree(:,idx),'Load',dload(:,idx), ...
+R.Simscape = struct('Model','Exo_Bilateral_M3_CL','ExoMass',sopts.ExoMass,'TauFree',tauFree(:,idx),'Load',dload(:,idx), ...
     'SolverSteps',nSolver,'ControllerCalls',st.nCall,'WallTime_s',toc(tic0),'Error',msg);
 R.HumanModelNote = ['Simscape closed_loop: insan plant içinde; tau_bio sanal çevre yükü (tau_serbest Simscape ' ...
     'ters dinamiğinden). Simülasyon sonucu; insan parametreleri (V3) varsayımsaldır.'];
