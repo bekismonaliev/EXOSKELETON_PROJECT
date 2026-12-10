@@ -17,4 +17,7 @@ X.TotalMass = X.pelvis.m + 2*(X.thigh.m + X.shank.m + X.foot.m);
 X.LateralOffset = 0.09;          % m, çubukların bacak ekseninden dışa uzaklığı (görsel)
 X.Color = [0.15 0.17 0.20];      % görsel: koyu metal
 X.MotorColor = [0.85 0.35 0.10];
+% Görsel motor (Karar 11.12.2026, kullanıcı): çap 8 cm, kalınlık 5 cm, eklem ekseni (lateral) boyunca, çubuğun
+% dış yüzünden dışa. Yalnız görsel; kütle/atalet yukarıdaki segment kütlelerinde (değişmedi).
+X.MotorRadius = 0.04;  X.MotorWidth = 0.05;  X.BarHalfThick = 0.01;
 end

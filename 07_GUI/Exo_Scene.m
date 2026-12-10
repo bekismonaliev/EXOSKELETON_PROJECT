@@ -222,7 +222,10 @@ for s = 1:2
     H.human(end+1) = ellip(ft,[0 0 0],[1 1 1]*0.045*sc,skin,aH);
     end
     % dış iskelet: dış yanda çubuklar (yo), manşetler, aktüatörler, ayak plakası
-    H.exo(end+1) = cylY(H.pel,[0 y0+yo 0],0.05,0.05,motor);                 % kalça aktüatörü (pelvis çerçevesi)
+    % aktüatörler (Karar 11.12): çap 8 cm, kalınlık 5 cm, y ekseni boyunca, çubuğun dış yüzünden dışa
+    mR = X.MotorRadius;  mW = X.MotorWidth;  bt = X.BarHalfThick;  sg = sides(s);
+    yK = sg*(max(abs(yo), abs(yoS)) + bt);                                    % diz: en dıştaki çubuğun dışı
+    H.exo(end+1) = cylY(H.pel,[0 y0+yo+sg*bt 0],mR,mW,motor);              % kalça aktüatörü (pelvis çerçevesi)
     if useMesh                                               % kemer yanından kalça aktüatörüne dikey plaka
         ySide = sides(s)*max(sides(s)*yb);
         H.exo(end+1) = box(H.pel,[-0.02 0.02],sort([ySide y0+yo]),[-0.01 bf.z+F.Rig.beltH/2],metal,1);
@@ -230,11 +233,11 @@ for s = 1:2
     H.exo(end+1) = box(th,[-0.015 0.015],yo+[-0.01 0.01],[-B.Lt 0],metal,1);
     H.exo(end+1) = cuffRing(th,cT,0.05,cuff);
     H.exo(end+1) = cuffLink(th,cT,yo,metal);                                % manşet -> çubuk bağlantısı
-    H.exo(end+1) = cylY(sh,[0 yoS 0],0.045,0.05,motor);                     % diz aktüatörü
+    H.exo(end+1) = cylY(sh,[0 yK 0],mR,mW,motor);                           % diz aktüatörü
     H.exo(end+1) = box(sh,[-0.015 0.015],yoS+[-0.01 0.01],[-B.Ls 0],metal,1);
     H.exo(end+1) = cuffRing(sh,cS,0.05,cuff);
     H.exo(end+1) = cuffLink(sh,cS,yoS,metal);
-    H.exo(end+1) = cylY(ft,[0 yoS 0],0.04,0.045,motor);                     % bilek aktüatörü
+    H.exo(end+1) = cylY(ft,[0 yoS+sg*bt 0],mR,mW,motor);                    % bilek aktüatörü
     H.exo(end+1) = box(ft,[B.heelX B.mtpX],[-0.055 0.055],B.soleZ+[-0.012 0],metal,1);
     H.exo(end+1) = box(ft,[-0.015 0.015],yoS+[-0.01 0.01],[B.soleZ 0],metal,1);
 end
@@ -327,9 +330,10 @@ h = patch('Parent', par, 'Vertices', V, 'Faces', Fc, 'FaceColor', col, 'EdgeColo
     'FaceAlpha', alp, 'FaceLighting', 'flat', 'AmbientStrength', 0.5);
 end
 function h = cylY(par, c, r, w, col)
-% Y ekseni boyunca disk biçimli aktüatör
-[xc, yc, zc] = cylinder(r, 20);
-h = surface(c(1) + xc, c(2) + (zc - 0.5)*w*sign(c(2) + eps), c(3) + yc, 'Parent', par, 'FaceColor', col, ...
+% Y ekseni boyunca disk biçimli aktüatör: iç yüzü c'de (çubuğun dış yüzü), w kadar dışa (sign(c(2)) yönünde);
+% iki kapak dahil tek kapalı yüzey (yarıçap profili [0 r r 0])
+[xc, yc] = cylinder([0 r r 0], 24);  zc = repmat([0; 0; 1; 1], 1, size(xc,2));  sg = sign(c(2) + eps);
+h = surface(c(1) + xc, c(2) + zc*w*sg, c(3) + yc, 'Parent', par, 'FaceColor', col, ...
     'EdgeColor', 'none', 'FaceLighting', 'gouraud', 'AmbientStrength', 0.5);
 end
 function cf = circCuff(z, r)

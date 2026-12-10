@@ -419,3 +419,16 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
 - Arayüz sahnesinde (`Exo_Scene`) böyle bir nokta yok (kareler `mesh_Yurume.png`); düzeltme yalnız ME tarafında.
 - Test: checkcode temiz; `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (yalnız görsel). ME'deki görünüm video oturumunda doğrulanacak.
 - Yedek: `_backup/20261211/02_Exoskeleton_Model/`, `_backup/20261211/05_Simulation/`.
+
+## 2026-12-11 – Motor görselleri (madde 3)
+- Karar (kullanıcı): turuncu motorlar çap ~8 cm, kalınlık ~5 cm, eklem ekseni (y) boyunca, çubukların dış tarafında; arayüzde ve Simscape'te.
+- `Exo_Parameters`: yeni görsel alanlar `MotorRadius` 0.04, `MotorWidth` 0.05, `BarHalfThick` 0.01 m. Kütle alanları değişmedi.
+- `Exo_Scene`: motor iki kapağıyla tek kapalı yüzey (`cylY`). Çubuğun dış yüzünden dışa uzanıyor; diz motoru uyluk/baldır çubuklarından dıştakinin dışında. Önceden çubuğa ortalanmış ve farklı boyutlardaydı (r 4–5 cm).
+- `build_exo_bilateral`: aynı yerleşim (z = çubuk + 1 cm + 2.5 cm, r 4 cm, uzunluk 5 cm); yalnız görsel, 1 mg.
+- Test:
+  - checkcode temiz.
+  - `test_m4_mesh`: FAIL yok; şarjda yürüme 40.1, çömelme 44.3 fps. Pildeki 17 fps sonucu böylece doğrulandı: neden güç kısıtıydı.
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11, sayılar öncekiyle aynı.
+  - Yakın plan: `06_Results/20261211_m4/motor_closeup.png`. Log: `06_Results/log_20261211_motor.txt`.
+  - Simscape görünümü ME videolarında doğrulanacak.
+- Yedek: `_backup/20261211/` (Exo_Scene, build_exo_bilateral, Exo_Parameters).

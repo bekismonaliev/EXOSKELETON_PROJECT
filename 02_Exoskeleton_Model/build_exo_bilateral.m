@@ -221,7 +221,12 @@ for s = 1:2
             if j < 3, d3 = [0.03 len(j) 0.02];  o3 = [0 -len(j)/2 zo];
             else,     d3 = [(B.mtpX-B.heelX) 0.012 0.11];  o3 = [(B.mtpX+B.heelX)/2 -0.09 zf]; end
             vshape(mdl,PJ,[en '_vis'],[xj+60 y0-40],'brick',d3,o3,false,X.Color,1);          % dış yan çubuk / ayak plakası
-            vshape(mdl,PJ,[en '_mot'],[xj+60 y0-90],'cyl',[0.045 0.05],[0 0 zo],false,X.MotorColor,1);   % motor (eksen z)
+            % motor (Karar 11.12): çap 8 cm, kalınlık 5 cm, eksen z (eklem ekseni), çubuğun dış yüzünden dışa;
+            % diz motoru uyluk/baldır çubuklarından dıştakinin dışında. Yalnız görsel (1 mg).
+            zm = abs(zo);
+            if j == 2 && ~isempty(HM), zm = max(abs(HM.exo.zo.(['thigh_' S])), abs(HM.exo.zo.(['shank_' S]))); end
+            zm = sign(zs(s))*(zm + X.BarHalfThick + X.MotorWidth/2);
+            vshape(mdl,PJ,[en '_mot'],[xj+60 y0-90],'cyl',[X.MotorRadius X.MotorWidth],[0 0 zm],false,X.MotorColor,1);
             if j < 3 && ~isempty(HM)                   % manşet: deri zarfı + 4 mm (STL)
                 vshape(mdl,PJ,[en '_cuff'],[xj+60 y0-130],'file',HM.exo.cuffFile.([lower(segName{j}) '_' S]),[0 0 0],false,[0.20 0.50 0.85],0.95);
             elseif j < 3                               % manşet
