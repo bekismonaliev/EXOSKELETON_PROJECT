@@ -1,0 +1,12 @@
+Check,Status,Detail
+"ML_Yurume PID: Simscape ~ sayısal çekirdek",PASS,"ΔE +1.8%, Δinsan +1.6%, RMSE 0.30/0.39 deg, Δq 0.33 deg"
+"ML_Merdiven_Cikma PID: Simscape ~ sayısal çekirdek",PASS,"ΔE +0.3%, Δinsan -0.2%, RMSE 0.15/0.14 deg, Δq 0.03 deg"
+"ML_Merdiven_Inme PID: Simscape ~ sayısal çekirdek",PASS,"ΔE +0.1%, Δinsan -0.0%, RMSE 0.07/0.07 deg, Δq 0.05 deg"
+"ML_Comelme PID: Simscape ~ sayısal çekirdek",PASS,"ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg"
+"ML_One_Egilme PID: Simscape ~ sayısal çekirdek",PASS,"ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg"
+"ML_Yurume IMPEDANCE: Simscape ~ sayısal çekirdek",PASS,"ΔE +2.1%, Δinsan +1.7%, RMSE 0.30/0.39 deg, Δq 0.34 deg"
+"ML_Yurume MPC: Simscape ~ sayısal çekirdek",PASS,"ΔE +2.0%, Δinsan +1.9%, RMSE 0.30/0.40 deg, Δq 0.34 deg"
+"ML_Yurume HYBRID: Simscape ~ sayısal çekirdek",PASS,"ΔE +2.0%, Δinsan +1.8%, RMSE 0.30/0.39 deg, Δq 0.34 deg"
+"ML_Yurume PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg",PASS,"RMSE 0.52 deg, E +1.2%, insan RMS +9.7% (kütlesize göre)"
+"ML_Merdiven_Cikma PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg",PASS,"RMSE 0.46 deg, E -0.4%, insan RMS +7.2% (kütlesize göre)"
+"ML_Comelme PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg",PASS,"RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)"

@@ -1,0 +1,5 @@
+Check,Status,Detail
+inverse Comelme: Simscape torku ~ 2B ters dinamik (serbest bacak),PASS,"r min 1.0000, RMSE maks 0.03%"
+forward Comelme: açık çevrim ilk 0.5 s referansı izler,PASS,"RMSE deg [0 0 0 0 0 0]"
+inverse Merdiven_Cikma: Simscape torku ~ 2B ters dinamik (serbest bacak),PASS,"r min 1.0000, RMSE maks 0.00%"
+forward Merdiven_Cikma: açık çevrim ilk 0.5 s referansı izler,PASS,"RMSE deg [0 0 0 0 0 0]"

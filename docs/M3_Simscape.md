@@ -98,3 +98,19 @@ Süre: modeller kurulduktan sonra 4 s'lik bir koşu 10–18 s sürüyor. İlk ko
 | Çömelme | 0.09 / 0.18 | −%0.9 | −%13.4 |
 
 Yorum: Kontrolcünün ileri beslemesi `assist·tau_bio`; dış iskelet kendi ağırlığını bilmiyor. Ek yükü büyük ölçüde insan ve geri besleme taşıyor, motor enerjisi az değişiyor. Çömelmedeki azalma muhtemelen ek kütlenin yerçekimi momentinin o fazda insan momentiyle ters yönde olmasından kaynaklanıyor; bu açıklama ayrıca doğrulanmadı. Olası iyileştirme: kontrolcüye dış iskeletin kendi yerçekimi kompanzasyonu eklemek.
+
+## Görsellik (10.12.2026; yalnız görünüm)
+
+Karar (kullanıcı): Yalnız görsel katılar değişti; kütle ve atalet blokları aynı kaldı.
+- **İnsan** (opaklık 0.35):
+  - Uyluk ve baldır: yuvarlak uçlu silindir (eklemlerde küre); pantolon rengi.
+  - Pelvis: elipsoit. Gövde: silindir (gömlek rengi). Baş: küre (ten rengi). Kollar: silindir.
+  - Ayak: koyu ayakkabı kutusu.
+- **Dış iskelet** (opak):
+  - Bacağın 9 cm dışında metal çubuklar, eklemlerde turuncu silindir motorlar, mavi manşetler, ayak plakası.
+  - Pelviste kemer ve sırt kutusu (batarya/elektronik).
+- **Zemin** (yalnız `Exo_Bilateral_M3_CL`, dünyaya sabit): 10 tuğla. Konumlar koşu başında `clSteps` ile veriliyor (`Simscape_Simulation_Manager > floorRows`).
+  - Geometri arayüz sahnesiyle aynı (`Exo_Scene('prepare')`, referans kinematikten).
+  - Yürüme ve düz zemin: tek zemin plakası. Merdiven: basamaklar.
+- Görsel katılar 1 mg nokta kütle; dinamiğe etkisi ihmal edilebilir. Çapraz doğrulama sayıları değişmedi (`test_m3_closed_loop` 11/11, `test_m3_simscape` 4/4).
+- Mechanics Explorer görüntüsü batch modunda alınamıyor; görünüm arayüzdeki "Mechanics Explorer" düğmesiyle elle kontrol edilmeli.

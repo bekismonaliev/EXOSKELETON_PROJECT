@@ -57,3 +57,7 @@ Durum: 10.12.2026. Başlatma: `run_exo_platform` (veya `Exo_Platform_App`). Sonu
 Çıktılar: `06_Results/20261210_m4/scene_*.png`, `app_1.png`, `app_2.png`, `M4_checks_*.csv`.
 
 Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirements.md` §2).
+
+**Test notu (10.12.2026, kullanıcı kararı):** `test_m4_gui(true)` (gizli uifigure + Simscape) batch modunda "unresponsive graphics client / Graphics timeout" ile takılabiliyor. Bu yüzden toplu koşularda çalıştırılmıyor; arayüz elle test ediliyor. Gerekirse yalnız sahne testi (`test_m4_gui(false)`) çalıştırılabilir; o uifigure açmıyor.
+
+**Görünüm (10.12.2026):** Simscape ile aynı. İnsan segmentlerinin uçları yuvarlak (eklemlerde küre). Dış iskelet çubukları, motorları ve manşetleri bacak çerçevesinde doğru yanal konumda; önceki sürümde `y0` iki kez ekleniyordu ve manşetler bacağın yanında çiziliyordu.

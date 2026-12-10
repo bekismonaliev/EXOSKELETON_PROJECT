@@ -236,3 +236,15 @@
 - Kayıtlı `.slx` dosyaları görsel güncellemesiyle (sonraki adım) yeniden kaydedilecek.
 - Test: çömelme 1 s Simscape koşusu kararlı, ayar CL/ID `off`; checkcode uyarısız.
 - Yedek: `_backup/20261210/asama15_mexp/`.
+
+## 2026-12-10 – Simscape ve arayüz görselliği
+- Karar (kullanıcı): Yalnız görsel katılar değiştirildi; kütle ve atalet aynı.
+  - İnsan: yuvarlak uçlu silindirler, elipsoit pelvis, gövde, baş, kollar; ten/kıyafet rengi; opaklık 0.35.
+  - Dış iskelet: dış yan metal çubuklar, turuncu silindir motorlar, mavi manşetler, kemer ve sırt kutusu.
+  - Zemin ve basamaklar: `clSteps`, `floorRows`; geometri `Exo_Scene` ile aynı.
+- Değişti: `build_exo_bilateral` (`vshape`, `floorVis`; eski `visual` kaldırıldı), `Simscape_Simulation_Manager` (`floorRows`), `07_GUI/Exo_Scene.m` (eklem küreleri).
+- Hata düzeltmesi: `Exo_Scene`'de bacak çerçevesindeki dış iskelet parçalarına `y0` iki kez ekleniyordu; manşetler bacağın yanında çiziliyordu.
+- Yeniden kaydedildi: `Exo_Bilateral_M3.slx`, `Exo_Bilateral_M3_ID.slx`, `Exo_Bilateral_M3_CL.slx` (eskileri `_backup/<tarih>/02_Exoskeleton_Model/` altında; Mechanics Explorer ayarı `off`).
+- Test: `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (sayılar birebir aynı), regresyon 32/32, smoke 21/21, checkcode uyarısız.
+- Karar (kullanıcı): `test_m4_gui(true)` batch modunda grafik zaman aşımına düştüğü için toplu koşularda çalıştırılmıyor; arayüz elle test ediliyor. Sahne PNG'leri ve `app_1.png` bu değişiklikten önceki takılan koşudan; `app_2.png` eski.
+- Yedek: `_backup/20261210/asama16_gorsel/`.

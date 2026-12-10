@@ -124,20 +124,24 @@ for s = 1:2
     th = hgtransform('Parent',H.pel);  sh = hgtransform('Parent',th);  ft = hgtransform('Parent',sh);
     th.UserData = [0 y0 0];  sh.UserData = [0 0 -B.Lt];  ft.UserData = [0 0 -B.Ls];
     H.th(s) = th;  H.sh(s) = sh;  H.ft(s) = ft;
-    % insan bacağı
-    H.human(end+1) = tube(th,[0 0 0],B.Lt,0.085*sc,0.055*sc,pants,aH);
-    H.human(end+1) = tube(sh,[0 0 0],B.Ls,0.055*sc,0.035*sc,pants,aH);
+    % insan bacağı (bacak çerçevesinde: Y = 0 bacak ekseni; çerçeve zaten [0 y0 0] ötelenmiş)
+    H.human(end+1) = tube(th,[0 0 0],B.Lt,0.075*sc,0.075*sc,pants,aH);
+    H.human(end+1) = tube(sh,[0 0 0],B.Ls,0.05*sc,0.05*sc,pants,aH);
     H.human(end+1) = box(ft,[B.heelX B.mtpX+0.04],[-0.045 0.045],[B.soleZ -0.02],shoe,0.6);
-    % dış iskelet: yan çubuklar, manşetler, aktüatörler, ayak plakası
-    H.exo(end+1) = cylY(H.pel,[0 y0+yo 0],0.05,0.05,motor);                 % kalça aktüatörü
-    H.exo(end+1) = box(th,[-0.015 0.015],y0+yo+[-0.01 0.01],[-B.Lt 0],metal,1);
-    H.exo(end+1) = cuffRing(th,[0 y0 -0.45*B.Lt],0.09*sc,0.05,cuff);
-    H.exo(end+1) = cylY(sh,[0 y0+yo 0],0.045,0.05,motor);                   % diz aktüatörü
-    H.exo(end+1) = box(sh,[-0.015 0.015],y0+yo+[-0.01 0.01],[-B.Ls 0],metal,1);
-    H.exo(end+1) = cuffRing(sh,[0 y0 -0.40*B.Ls],0.062*sc,0.05,cuff);
-    H.exo(end+1) = cylY(ft,[0 y0+yo 0],0.04,0.045,motor);                   % bilek aktüatörü
-    H.exo(end+1) = box(ft,[B.heelX B.mtpX],y0+[-0.055 0.055],B.soleZ+[-0.012 0],metal,1);
-    H.exo(end+1) = box(ft,[-0.015 0.015],y0+yo+[-0.01 0.01],[B.soleZ 0],metal,1);
+    % yuvarlak uçlar (Simscape görünümüyle aynı): kalça, diz, bilek küreleri
+    H.human(end+1) = ellip(th,[0 0 0],[1 1 1]*0.075*sc,pants,aH);
+    H.human(end+1) = ellip(sh,[0 0 0],[1 1 1]*0.05*sc,pants,aH);
+    H.human(end+1) = ellip(ft,[0 0 0],[1 1 1]*0.045*sc,skin,aH);
+    % dış iskelet: dış yanda çubuklar (yo), manşetler, aktüatörler, ayak plakası
+    H.exo(end+1) = cylY(H.pel,[0 y0+yo 0],0.05,0.05,motor);                 % kalça aktüatörü (pelvis çerçevesi)
+    H.exo(end+1) = box(th,[-0.015 0.015],yo+[-0.01 0.01],[-B.Lt 0],metal,1);
+    H.exo(end+1) = cuffRing(th,[0 0 -0.45*B.Lt],0.087*sc,0.05,cuff);
+    H.exo(end+1) = cylY(sh,[0 yo 0],0.045,0.05,motor);                      % diz aktüatörü
+    H.exo(end+1) = box(sh,[-0.015 0.015],yo+[-0.01 0.01],[-B.Ls 0],metal,1);
+    H.exo(end+1) = cuffRing(sh,[0 0 -0.40*B.Ls],0.062*sc,0.05,cuff);
+    H.exo(end+1) = cylY(ft,[0 yo 0],0.04,0.045,motor);                      % bilek aktüatörü
+    H.exo(end+1) = box(ft,[B.heelX B.mtpX],[-0.055 0.055],B.soleZ+[-0.012 0],metal,1);
+    H.exo(end+1) = box(ft,[-0.015 0.015],yo+[-0.01 0.01],[B.soleZ 0],metal,1);
 end
 % --- zemin ---
 H.floor = hgtransform('Parent',ax);  H.lines = gobjects(0);
