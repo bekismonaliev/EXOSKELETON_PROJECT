@@ -1,0 +1,248 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_ID" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 64)
+In run_m5_results (line 39)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3_CL" at the command line to find the
+other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 39)] 
+A saglikli Yürüme          PID       RMSE 0.49 E 339 J P 85 W efor azalma 56.3%
+A saglikli Yürüme          Empedans  RMSE 0.51 E 337 J P 84 W efor azalma 55.9%
+A saglikli Yürüme          MPC       RMSE 0.51 E 335 J P 84 W efor azalma 55.8%
+A saglikli Yürüme          Hibrit    RMSE 0.51 E 337 J P 84 W efor azalma 55.9%
+A saglikli Merdiven çıkma  PID       RMSE 0.38 E 302 J P 76 W efor azalma 56.0%
+A saglikli Merdiven çıkma  Empedans  RMSE 0.39 E 301 J P 75 W efor azalma 55.4%
+A saglikli Merdiven çıkma  MPC       RMSE 0.40 E 298 J P 74 W efor azalma 55.1%
+A saglikli Merdiven çıkma  Hibrit    RMSE 0.39 E 298 J P 75 W efor azalma 55.2%
+A saglikli Merdiven inme   PID       RMSE 0.42 E 173 J P 43 W efor azalma 52.3%
+A saglikli Merdiven inme   Empedans  RMSE 0.44 E 171 J P 43 W efor azalma 51.3%
+A saglikli Merdiven inme   MPC       RMSE 0.45 E 170 J P 43 W efor azalma 51.0%
+A saglikli Merdiven inme   Hibrit    RMSE 0.44 E 171 J P 43 W efor azalma 51.1%
+A saglikli Çömelme         PID       RMSE 0.18 E 336 J P 84 W efor azalma 63.1%
+A saglikli Çömelme         Empedans  RMSE 0.19 E 336 J P 84 W efor azalma 63.1%
+A saglikli Çömelme         MPC       RMSE 0.19 E 338 J P 84 W efor azalma 63.2%
+A saglikli Çömelme         Hibrit    RMSE 0.19 E 337 J P 84 W efor azalma 63.2%
+A saglikli Öne eğilme      PID       RMSE 0.12 E 152 J P 38 W efor azalma 64.3%
+A saglikli Öne eğilme      Empedans  RMSE 0.12 E 152 J P 38 W efor azalma 64.4%
+A saglikli Öne eğilme      MPC       RMSE 0.12 E 152 J P 38 W efor azalma 64.5%
+A saglikli Öne eğilme      Hibrit    RMSE 0.12 E 152 J P 38 W efor azalma 64.5%
+A zayif Yürüme          PID       RMSE 1.08 E 344 J P 86 W efor azalma 59.5%
+A zayif Yürüme          Empedans  RMSE 1.16 E 338 J P 85 W efor azalma 59.1%
+A zayif Yürüme          MPC       RMSE 1.26 E 328 J P 82 W efor azalma 58.6%
+A zayif Yürüme          Hibrit    RMSE 1.19 E 332 J P 83 W efor azalma 58.8%
+A zayif Merdiven çıkma  PID       RMSE 1.19 E 301 J P 75 W efor azalma 59.4%
+A zayif Merdiven çıkma  Empedans  RMSE 1.29 E 295 J P 74 W efor azalma 59.0%
+A zayif Merdiven çıkma  MPC       RMSE 1.33 E 289 J P 72 W efor azalma 59.7%
+A zayif Merdiven çıkma  Hibrit    RMSE 1.23 E 295 J P 74 W efor azalma 59.3%
+A zayif Merdiven inme   PID       RMSE 0.95 E 175 J P 44 W efor azalma 58.0%
+A zayif Merdiven inme   Empedans  RMSE 1.02 E 170 J P 43 W efor azalma 57.6%
+A zayif Merdiven inme   MPC       RMSE 1.04 E 170 J P 43 W efor azalma 57.8%
+A zayif Merdiven inme   Hibrit    RMSE 0.99 E 170 J P 43 W efor azalma 57.7%
+A zayif Çömelme         PID       RMSE 0.72 E 330 J P 82 W efor azalma 63.0%
+A zayif Çömelme         Empedans  RMSE 0.77 E 331 J P 83 W efor azalma 63.2%
+A zayif Çömelme         MPC       RMSE 0.89 E 337 J P 84 W efor azalma 63.5%
+A zayif Çömelme         Hibrit    RMSE 0.84 E 336 J P 84 W efor azalma 63.3%
+A zayif Öne eğilme      PID       RMSE 0.39 E 150 J P 37 W efor azalma 63.0%
+A zayif Öne eğilme      Empedans  RMSE 0.42 E 151 J P 38 W efor azalma 63.1%
+A zayif Öne eğilme      MPC       RMSE 0.47 E 152 J P 38 W efor azalma 63.4%
+A zayif Öne eğilme      Hibrit    RMSE 0.43 E 152 J P 38 W efor azalma 63.4%
+A zayif Yürüme          PID-PSO g=0.25 RMSE 1.29 P 83 W efor azalma 58.3%
+A zayif Merdiven çıkma  PID-PSO g=0.25 RMSE 1.38 P 72 W efor azalma 58.7%
+A zayif Merdiven inme   PID-PSO g=0.25 RMSE 1.10 P 42 W efor azalma 57.2%
+A zayif Çömelme         PID-PSO g=0.25 RMSE 0.85 P 83 W efor azalma 63.4%
+A zayif Öne eğilme      PID-PSO g=0.25 RMSE 0.45 P 38 W efor azalma 63.3%
+B saglikli Yürüme          a=  0% RMSE 0.59 P 3 W efor azalma 1.1%
+B saglikli Yürüme          a= 10% RMSE 0.57 P 13 W efor azalma 10.5%
+B saglikli Yürüme          a= 20% RMSE 0.56 P 26 W efor azalma 19.9%
+B saglikli Yürüme          a= 30% RMSE 0.54 P 39 W efor azalma 29.3%
+B saglikli Yürüme          a= 40% RMSE 0.52 P 53 W efor azalma 38.5%
+B saglikli Yürüme          a= 50% RMSE 0.51 P 68 W efor azalma 47.5%
+B saglikli Yürüme          a= 60% RMSE 0.49 P 85 W efor azalma 56.3%
+B saglikli Yürüme          a= 70% RMSE 0.52 P 102 W efor azalma 63.4%
+B saglikli Yürüme          a= 80% RMSE 0.60 P 120 W efor azalma 68.3%
+B saglikli Yürüme          a= 90% RMSE 0.71 P 138 W efor azalma 70.9%
+B saglikli Yürüme          a=100% RMSE 0.84 P 156 W efor azalma 71.8%
+B saglikli Merdiven çıkma  a=  0% RMSE 0.43 P 2 W efor azalma 1.3%
+B saglikli Merdiven çıkma  a= 10% RMSE 0.42 P 12 W efor azalma 10.7%
+B saglikli Merdiven çıkma  a= 20% RMSE 0.41 P 24 W efor azalma 20.1%
+B saglikli Merdiven çıkma  a= 30% RMSE 0.40 P 36 W efor azalma 29.4%
+B saglikli Merdiven çıkma  a= 40% RMSE 0.39 P 48 W efor azalma 38.5%
+B saglikli Merdiven çıkma  a= 50% RMSE 0.38 P 62 W efor azalma 47.4%
+B saglikli Merdiven çıkma  a= 60% RMSE 0.38 P 76 W efor azalma 56.0%
+B saglikli Merdiven çıkma  a= 70% RMSE 0.37 P 90 W efor azalma 63.9%
+B saglikli Merdiven çıkma  a= 80% RMSE 0.36 P 105 W efor azalma 70.8%
+B saglikli Merdiven çıkma  a= 90% RMSE 0.37 P 120 W efor azalma 75.5%
+B saglikli Merdiven çıkma  a=100% RMSE 0.41 P 136 W efor azalma 76.8%
+B saglikli Merdiven inme   a=  0% RMSE 0.46 P 3 W efor azalma 2.1%
+B saglikli Merdiven inme   a= 10% RMSE 0.46 P 8 W efor azalma 10.9%
+B saglikli Merdiven inme   a= 20% RMSE 0.45 P 15 W efor azalma 19.5%
+B saglikli Merdiven inme   a= 30% RMSE 0.44 P 21 W efor azalma 28.0%
+B saglikli Merdiven inme   a= 40% RMSE 0.43 P 28 W efor azalma 36.4%
+B saglikli Merdiven inme   a= 50% RMSE 0.42 P 36 W efor azalma 44.5%
+B saglikli Merdiven inme   a= 60% RMSE 0.42 P 43 W efor azalma 52.3%
+B saglikli Merdiven inme   a= 70% RMSE 0.41 P 51 W efor azalma 59.5%
+B saglikli Merdiven inme   a= 80% RMSE 0.41 P 59 W efor azalma 65.8%
+B saglikli Merdiven inme   a= 90% RMSE 0.41 P 68 W efor azalma 70.5%
+B saglikli Merdiven inme   a=100% RMSE 0.40 P 76 W efor azalma 72.9%
+B saglikli Çömelme         a=  0% RMSE 0.23 P 1 W efor azalma 0.2%
+B saglikli Çömelme         a= 10% RMSE 0.22 P 12 W efor azalma 10.7%
+B saglikli Çömelme         a= 20% RMSE 0.21 P 25 W efor azalma 21.3%
+B saglikli Çömelme         a= 30% RMSE 0.20 P 39 W efor azalma 31.8%
+B saglikli Çömelme         a= 40% RMSE 0.18 P 53 W efor azalma 42.3%
+B saglikli Çömelme         a= 50% RMSE 0.18 P 68 W efor azalma 52.8%
+B saglikli Çömelme         a= 60% RMSE 0.18 P 84 W efor azalma 63.1%
+B saglikli Çömelme         a= 70% RMSE 0.20 P 101 W efor azalma 73.2%
+B saglikli Çömelme         a= 80% RMSE 0.21 P 118 W efor azalma 82.7%
+B saglikli Çömelme         a= 90% RMSE 0.23 P 136 W efor azalma 89.7%
+B saglikli Çömelme         a=100% RMSE 0.24 P 155 W efor azalma 88.2%
+B saglikli Öne eğilme      a=  0% RMSE 0.09 P 0 W efor azalma 0.0%
+B saglikli Öne eğilme      a= 10% RMSE 0.09 P 4 W efor azalma 10.7%
+B saglikli Öne eğilme      a= 20% RMSE 0.09 P 10 W efor azalma 21.4%
+B saglikli Öne eğilme      a= 30% RMSE 0.10 P 15 W efor azalma 32.1%
+B saglikli Öne eğilme      a= 40% RMSE 0.10 P 22 W efor azalma 42.8%
+B saglikli Öne eğilme      a= 50% RMSE 0.11 P 30 W efor azalma 53.6%
+B saglikli Öne eğilme      a= 60% RMSE 0.12 P 38 W efor azalma 64.3%
+B saglikli Öne eğilme      a= 70% RMSE 0.13 P 47 W efor azalma 75.0%
+B saglikli Öne eğilme      a= 80% RMSE 0.14 P 58 W efor azalma 85.7%
+B saglikli Öne eğilme      a= 90% RMSE 0.15 P 69 W efor azalma 95.5%
+B saglikli Öne eğilme      a=100% RMSE 0.16 P 81 W efor azalma 91.8%
+B zayif Yürüme          a=  0% RMSE 1.48 P 7 W efor azalma 2.7%
+B zayif Yürüme          a= 10% RMSE 1.41 P 17 W efor azalma 12.2%
+B zayif Yürüme          a= 20% RMSE 1.34 P 28 W efor azalma 21.8%
+B zayif Yürüme          a= 30% RMSE 1.27 P 41 W efor azalma 31.3%
+B zayif Yürüme          a= 40% RMSE 1.21 P 55 W efor azalma 40.7%
+B zayif Yürüme          a= 50% RMSE 1.14 P 70 W efor azalma 50.2%
+B zayif Yürüme          a= 60% RMSE 1.08 P 86 W efor azalma 59.5%
+B zayif Yürüme          a= 70% RMSE 1.25 P 105 W efor azalma 67.3%
+B zayif Yürüme          a= 80% RMSE 1.66 P 127 W efor azalma 72.9%
+B zayif Yürüme          a= 90% RMSE 2.22 P 150 W efor azalma 76.4%
+B zayif Yürüme          a=100% RMSE 2.77 P 170 W efor azalma 78.7%
+B zayif Merdiven çıkma  a=  0% RMSE 1.35 P 8 W efor azalma 1.5%
+B zayif Merdiven çıkma  a= 10% RMSE 1.32 P 16 W efor azalma 11.3%
+B zayif Merdiven çıkma  a= 20% RMSE 1.29 P 26 W efor azalma 21.1%
+B zayif Merdiven çıkma  a= 30% RMSE 1.27 P 37 W efor azalma 30.8%
+B zayif Merdiven çıkma  a= 40% RMSE 1.24 P 49 W efor azalma 40.5%
+B zayif Merdiven çıkma  a= 50% RMSE 1.21 P 62 W efor azalma 50.1%
+B zayif Merdiven çıkma  a= 60% RMSE 1.19 P 75 W efor azalma 59.4%
+B zayif Merdiven çıkma  a= 70% RMSE 1.17 P 89 W efor azalma 68.4%
+B zayif Merdiven çıkma  a= 80% RMSE 1.15 P 104 W efor azalma 76.5%
+B zayif Merdiven çıkma  a= 90% RMSE 1.19 P 119 W efor azalma 82.3%
+B zayif Merdiven çıkma  a=100% RMSE 1.38 P 137 W efor azalma 83.4%
+B zayif Merdiven inme   a=  0% RMSE 1.09 P 6 W efor azalma 1.7%
+B zayif Merdiven inme   a= 10% RMSE 1.06 P 10 W efor azalma 11.2%
+B zayif Merdiven inme   a= 20% RMSE 1.04 P 16 W efor azalma 20.7%
+B zayif Merdiven inme   a= 30% RMSE 1.01 P 23 W efor azalma 30.2%
+B zayif Merdiven inme   a= 40% RMSE 0.99 P 29 W efor azalma 39.6%
+B zayif Merdiven inme   a= 50% RMSE 0.97 P 36 W efor azalma 48.9%
+B zayif Merdiven inme   a= 60% RMSE 0.95 P 44 W efor azalma 58.0%
+B zayif Merdiven inme   a= 70% RMSE 0.94 P 51 W efor azalma 66.9%
+B zayif Merdiven inme   a= 80% RMSE 0.93 P 59 W efor azalma 75.2%
+B zayif Merdiven inme   a= 90% RMSE 0.93 P 68 W efor azalma 82.1%
+B zayif Merdiven inme   a=100% RMSE 0.94 P 76 W efor azalma 85.4%
+B zayif Çömelme         a=  0% RMSE 0.83 P 3 W efor azalma 0.3%
+B zayif Çömelme         a= 10% RMSE 0.78 P 12 W efor azalma 10.8%
+B zayif Çömelme         a= 20% RMSE 0.74 P 25 W efor azalma 21.3%
+B zayif Çömelme         a= 30% RMSE 0.69 P 38 W efor azalma 31.8%
+B zayif Çömelme         a= 40% RMSE 0.66 P 52 W efor azalma 42.2%
+B zayif Çömelme         a= 50% RMSE 0.67 P 67 W efor azalma 52.7%
+B zayif Çömelme         a= 60% RMSE 0.72 P 82 W efor azalma 63.0%
+B zayif Çömelme         a= 70% RMSE 0.78 P 99 W efor azalma 73.2%
+B zayif Çömelme         a= 80% RMSE 0.85 P 116 W efor azalma 83.1%
+B zayif Çömelme         a= 90% RMSE 0.91 P 133 W efor azalma 91.3%
+B zayif Çömelme         a=100% RMSE 0.96 P 152 W efor azalma 90.6%
+B zayif Öne eğilme      a=  0% RMSE 0.33 P 0 W efor azalma 0.1%
+B zayif Öne eğilme      a= 10% RMSE 0.33 P 4 W efor azalma 10.5%
+B zayif Öne eğilme      a= 20% RMSE 0.34 P 9 W efor azalma 21.0%
+B zayif Öne eğilme      a= 30% RMSE 0.34 P 15 W efor azalma 31.4%
+B zayif Öne eğilme      a= 40% RMSE 0.36 P 22 W efor azalma 41.9%
+B zayif Öne eğilme      a= 50% RMSE 0.37 P 29 W efor azalma 52.4%
+B zayif Öne eğilme      a= 60% RMSE 0.39 P 37 W efor azalma 63.0%
+B zayif Öne eğilme      a= 70% RMSE 0.42 P 47 W efor azalma 73.5%
+B zayif Öne eğilme      a= 80% RMSE 0.46 P 57 W efor azalma 83.9%
+B zayif Öne eğilme      a= 90% RMSE 0.49 P 68 W efor azalma 94.2%
+B zayif Öne eğilme      a=100% RMSE 0.53 P 80 W efor azalma 94.4%
+      Senaryo            Hareket            Secilen      OrtGuc_W    Enerji_J    EforAzalma_pct    RMSE_deg    EsitJ_Ayar     EsitJ_OrtGuc_W    EsitJ_EforAzalma_pct    EsitJ_RMSE_deg    UygunAdaySayisi
+    ____________    __________________    ___________    ________    ________    ______________    ________    ___________    ______________    ____________________    ______________    _______________
+
+    {'saglikli'}    {'Yürüme'        }    {'PID %40'}     52.797      211.19         38.476         0.52364    {'PID %60'}        84.827               56.311              0.49229              11       
+    {'saglikli'}    {'Merdiven çıkma'}    {'PID %40'}     48.379      193.52         38.479         0.39264    {'PID %70'}         89.99                63.93              0.37042              11       
+    {'saglikli'}    {'Merdiven inme' }    {'PID %40'}     28.485      113.94         36.409         0.43159    {'PID %60'}        43.364               52.297              0.41855              11       
+    {'saglikli'}    {'Çömelme'       }    {'PID %30'}      38.99      155.96         31.831         0.19569    {'PID %70'}        100.54                73.25              0.19627              12       
+    {'saglikli'}    {'Öne eğilme'    }    {'PID %30'}     15.407      61.629         32.054        0.097611    {'PID %60'}        37.923               64.308              0.11639              12       
+    {'zayif'   }    {'Yürüme'        }    {'PID %30'}     40.739      162.96         31.267          1.2718    {'PID %60'}        86.026               59.532                1.081              11       
+    {'zayif'   }    {'Merdiven çıkma'}    {'PID %30'}     37.456      149.82         30.844          1.2662    {'PID %80'}        103.91               76.478               1.1515              13       
+    {'zayif'   }    {'Merdiven inme' }    {'PID %30'}     22.675      90.698          30.17          1.0112    {'PID %80'}        59.347               75.204              0.93355              13       
+    {'zayif'   }    {'Çömelme'       }    {'PID %30'}     38.437      153.75         31.782         0.69482    {'PID %60'}        82.489               63.015              0.72202              13       
+    {'zayif'   }    {'Öne eğilme'    }    {'PID %30'}     15.247      60.987         31.442         0.34404    {'PID %60'}         37.48               62.953              0.39428              13       
+
+W eşit (1,1,1)       a 60% g 2.56 E 198 J efor 15.1 N·m
+W efor x2 (1,1,2)    a 66% g 2.47 E 222 J efor 13.3 N·m
+W efor x4 (1,1,4)    a 75% g 1.51 E 255 J efor 11.3 N·m
+W enerji x2 (2,1,1)  a 19% g 4.00 E 60 J efor 29.9 N·m
+           Agirlik             wE        wRMSE      wEfor     Destek_pct    KazancOlcegi     E_J      RMSE_deg    InsanRMS_Nm    DeltaE_pct    DeltaEfor_pct
+    _____________________    _______    _______    _______    __________    ____________    ______    ________    ___________    __________    _____________
+
+    {'eşit (1,1,1)'     }    0.33333    0.33333    0.33333       60.08         2.5573        197.9    0.27237       15.067         1.9612         -1.2581   
+    {'efor x2 (1,1,2)'  }       0.25       0.25        0.5      66.058         2.4727       221.62     0.2876       13.299         14.184         -12.844   
+    {'efor x4 (1,1,4)'  }    0.16667    0.16667    0.66667       74.69         1.5149       255.44    0.33358       11.286         31.611         -26.037   
+    {'enerji x2 (2,1,1)'}        0.5       0.25       0.25      18.919              4        59.72    0.32894       29.889        -69.231          95.873   
+
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 154)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 154)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 153)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 89)
+In run_m5_results (line 154)] 
+             Nokta              Destek_pct    KazancOlcegi    J_sayisal    J_Simscape_kutlesiz    J_Simscape_kutleli    E_sayisal_J    E_Simscape_kutleli_J    RMSE_sayisal_deg    RMSE_Simscape_kutleli_deg    InsanRMS_sayisal_Nm    InsanRMS_Simscape_kutleli_Nm
+    ________________________    __________    ____________    _________    ___________________    __________________    ___________    ____________________    ________________    _________________________    ___________________    ____________________________
+
+    {'Taban (PID %60, g=1)'}          60              1              1           1.1421                 1.3611            194.09              200.31               0.27654                   0.5292                   15.259                      17.359           
+    {'PSO'                 }      59.397         2.0534        0.99854           1.1237                  1.316            194.04              202.32               0.27381                  0.49282                   15.347                      17.145           
+    {'GA'                  }      60.808         1.9635        0.99792           1.1252                 1.3195            199.44              207.63               0.27394                  0.49558                   14.887                      16.733           
+
+PSO 5 s (80 değ.), GA 6 s (90 değ.)
+M5 BITTI 1191 s

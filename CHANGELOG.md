@@ -278,3 +278,13 @@
 - Karar (kullanıcı): Mechanics Explorer açılışta yan görünüm (`Front`) + Fit (`meSideView`, iç fonksiyonlar). Batch'te ME açılmadığından elle doğrulanmalı.
 - Karar (kullanıcı): 3B başlık ayrı etiket satırında; araç çubuğuyla çakışmıyor.
 - Test: checkcode uyarısız; `Visualize` koşusu batch'te kararlı, ME ayarı sonra `off`; smoke 21/21. Arayüz elle test edilecek (kullanıcı).
+
+## 2026-12-10 – M5 yeniden üretildi (v4: yeni merdiven DF kalibrasyonu + basamak/iniş düzeltmesi)
+- Koşu: `run_m5_results`, tek MATLAB oturumu, 1191 s, hata yok. Log: `06_Results/log_20261210_m5_v4.txt`. Çıktılar `06_Results/20261210_m5/` (A, B, C, S, W, Pareto) üzerine yazıldı; eski sürümler git geçmişinde.
+- Merdiven, PID %60 (simülasyon sonucu, önceki → yeni):
+  - Sağlıklı çıkma: E 362 → 302 J, tepe tork 80 (doyma %2.1) → 57 N·m (doyma yok), RMSE 0.42 → 0.38°.
+  - Sağlıklı iniş: E 269 → 173 J, RMSE 0.36 → 0.42°.
+  - Zayıf çıkma/iniş: E 365/276 → 301/175 J.
+- Seçim (M5_S, en düşük güçle uygun aday): sağlıklı yürüme/merdiven %40, çömelme/eğilme %30; zayıf tümü %30 (PID). Eşit ağırlıklı J: yürüme %60, merdiven çıkma %70 (zayıf %80), iniş %60 (zayıf %80).
+- M5_C: taban J_Simscape_kütleli 1.361; PSO 1.316 (destek %59.4, g=2.05); GA 1.320 (%60.8, g=1.96).
+- Kod değişikliği yok; checkcode/smoke yeniden koşulmadı (son durum 21/21).
