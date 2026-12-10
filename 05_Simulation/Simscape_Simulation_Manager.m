@@ -175,10 +175,10 @@ F = Exo_Scene('prepare', struct('Time',t(:),'Q',q,'Motion',motion), D);
 S = repmat([0 -50 0.01 0.01], 10, 1);
 switch F.Floor
     case 'stairs'
-        k = -2:7;  top = F.floorZ + k*F.rise;  zb = min(top) - 0.3;
+        k = -2:7;  top = F.floorZ + F.floorVisDz + k*F.rise;  zb = min(top) - 0.3;   % görsel taban kayması (Exo_Scene)
         S = [F.stairX0 + k'*F.tread + F.tread/2, (top' + zb)/2, F.tread*ones(10,1), top' - zb];
     otherwise                                              % yürüme (koşu bandı) ve düz zemin
-        S(1,:) = [mean(F.pel(1,:)), F.floorZ - 0.03, 2.4, 0.06];
+        S(1,:) = [mean(F.pel(1,:)), F.floorZ + F.floorVisDz - 0.03, 2.4, 0.06];
 end
 end
 

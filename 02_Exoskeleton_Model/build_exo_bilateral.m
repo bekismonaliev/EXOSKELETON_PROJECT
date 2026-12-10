@@ -108,10 +108,17 @@ end
 if opts.ExoMass                                % dış iskelet pelvis çerçevesi (kinematik sürülür)
     inertia(mdl,'Exo_Pelvis',[860 20],X.pelvis.m,[X.pelvis.c 0],X.pelvis.I);
     conF(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis');
-    wy = hz + X.LateralOffset;  bxc = -0.125;  pxc = -0.185;   % kemer (bel) + sırt kutusu (batarya/elektronik)
-    if ~isempty(HM), wy = HM.exo.wy;  bxc = HM.exo.beltX;  pxc = HM.exo.boxX; end
-    vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'brick',[0.05 0.08 2*wy],[bxc 0.06 0],false,X.Color,1);
-    vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',[0.07 0.16 0.24],[pxc 0.08 0],false,[0.20 0.25 0.35],1);
+    if ~isempty(HM)                            % kemer: bel kesiti (tişört dahil) + 6 mm halka; kutu kemere bağlı
+        vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'file',HM.exo.beltFile,[0 0 0],false,X.Color,1);
+        vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',HM.exo.box.dims,HM.exo.box.center,false,[0.20 0.25 0.35],1);
+        for k = 1:2                            % kemer yanından kalça motoruna plaka
+            vshape(mdl,P0,sprintf('Exo_Pelvis_link%d',k),[1060 60+40*k],'brick',HM.exo.link(k).dims,HM.exo.link(k).center,false,X.Color,1);
+        end
+    else
+        wy = hz + X.LateralOffset;             % kemer (bel) + sırt kutusu (batarya/elektronik)
+        vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'brick',[0.05 0.08 2*wy],[-0.125 0.06 0],false,X.Color,1);
+        vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',[0.07 0.16 0.24],[-0.185 0.08 0],false,[0.20 0.25 0.35],1);
+    end
 end
 % Pelvis girişleri
 blk(mdl,'pelvisIn','simulink/Sources/From Workspace',[150 560],'VariableName','pelvisIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
@@ -353,10 +360,16 @@ add_line(mdl, pr.RConn(1), framePort(mdl,name), 'autorouting','on');
 end
 function meshSolids(mdl,par,HM,grp,pos,op)
 % Bir grubun (HAT, R_Thigh, ...) malzeme STL'leri, ilgili çerçeveye (görsel, 1 mg)
+% Renk (Karar 10.12.2026, kullanıcı: Mechanics Explorer'da arayüzle aynı ton): gelişmiş görsel özellikler;
+% ortam = dağınık renk, öz ışıma = 0.30*renk (ME'nin koyu ışığını telafi eder), düşük parlaklık.
 sl = HM.solids(strcmp({HM.solids.group}, grp));
 for i = 1:numel(sl)
-    vshape(mdl,par,sprintf('%s_mesh_%s',grp,sl(i).material),pos+[0 45*(i-1)],'file',sl(i).file,[0 0 0],false, ...
-        round(sl(i).color,3),op);
+    nm = sprintf('%s_mesh_%s',grp,sl(i).material);  c = round(sl(i).color,3);
+    vshape(mdl,par,nm,pos+[0 45*(i-1)],'file',sl(i).file,[0 0 0],false,c,op);
+    set_param([mdl '/' nm],'GraphicVisPropType','AdvancedVisualProperties', ...
+        'GraphicDiffuseColor',mat2str([c op],3),'GraphicAmbientColor',mat2str([c 1],3), ...
+        'GraphicEmissiveColor',mat2str([0.30*c 1],3),'GraphicSpecularColor','[0.12 0.12 0.12 1]', ...
+        'GraphicShininess','12');
 end
 end
 function floorVis(mdl)

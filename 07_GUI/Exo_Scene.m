@@ -42,7 +42,7 @@ if ~isempty(F.Rig), F.hz = F.Rig.hz; end                    % görsel: mesh kal�
 switch name
     case 'Yurume'
         F.Floor = 'treadmill';
-        F.floorZ = min([F.heel(:); F.toe(:)]);
+        F.floorZ = min([F.heel([2 4],:) F.toe([2 4],:)],[],'all');   % yalnız düşey satırlar (hata düzeltmesi 10.12)
         % bant hızı: duruştaki ayağın (zemine 1.5 cm'den yakın) geriye doğru hızı
         v = [];
         for s = 1:2
@@ -85,8 +85,39 @@ switch name
         F.stance = stn;
     otherwise
         F.Floor = 'flat';
-        F.floorZ = min([F.heel(:); F.toe(:)]);
+        F.floorZ = min([F.heel([2 4],:) F.toe([2 4],:)],[],'all');   % yalnız düşey satırlar (hata düzeltmesi 10.12)
 end
+% kol modu (yalnız görsel, Human_Mesh_Rig)
+switch name
+    case 'Yurume',                          F.armMode = 'walk';
+    case {'Merdiven_Cikma','Merdiven_Inme'}, F.armMode = 'stairs';
+    case 'Comelme',                         F.armMode = 'squat';
+    case 'One_Egilme',                      F.armMode = 'bend';
+    otherwise,                              F.armMode = 'walk';
+end
+% Görsel zemin düzeltmesi (yalnız çizim; F.floorZ ve basamak uydurması DEĞİŞMEZ): mesh ayakkabısının
+% tabanı burun kalkıklığı nedeniyle simülasyon taban noktalarından (topuk/parmak) birkaç mm yukarıda kalır.
+% Zemin, duruştaki ayağın mesh tabanı ile simülasyon tabanı arasındaki medyan fark kadar (-1 mm) kaydırılır;
+% itme/topuk vuruşu anlarında taban birkaç mm zemine girebilir (yalnız görsel).
+F.floorVisDz = 0;
+if ~isempty(F.Rig), F.floorVisDz = soleVisOffset(F); end
+end
+
+function dz = soleVisOffset(F)
+Rg = F.Rig;  idx = find(strcmp(Rg.partNames(Rg.part), 'shoes02'));
+mm = zeros(2,F.N);  sm = mm;
+for k = 1:F.N
+    T = Human_Mesh_Rig('frames', Rg, F.pel(:,k), F.q(:,k), F.trunkRel(k), F.trunkWorld(k), F.armMode);
+    V = Human_Mesh_Rig('pose', Rg, T, idx);
+    mm(1,k) = min(V(V(:,2) < 0, 3));  mm(2,k) = min(V(V(:,2) >= 0, 3));
+    sm(1,k) = min(F.heel(2,k), F.toe(2,k));  sm(2,k) = min(F.heel(4,k), F.toe(4,k));
+end
+if strcmp(F.Floor,'stairs')
+    con = F.stance;
+else
+    con = sm < F.floorZ + 0.005;                                % simülasyonda yer temasındaki ayak
+end
+dz = median(mm(con) - sm(con)) - 0.001;
 end
 
 function Rg = meshRig(B, D, X)
@@ -157,13 +188,18 @@ for yy = [-1 1]
 end
 end
 % --- dış iskelet: pelvis kemeri + kalça aktüatörleri + bel kutusu ---
-wy = F.hz + X.LateralOffset;  bx = -0.10;
-if useMesh                                                   % kemer derinin arkasında (4 mm boşluk)
-    bx = F.Rig.pelvisBackX - 0.004;
-    wy = F.hz + max(abs([F.Rig.barY.thigh_R F.Rig.barY.thigh_L]));
+battery = [0.20 0.25 0.35];
+if useMesh
+    % kemer: bel kesiti (tişört dahil) zarfı + 6 mm halka; sırt kutusu kemerin arka yüzüne bağlı
+    bf = F.Rig.belt;  xb = bf.c(1) + bf.r.*cos(bf.th);  yb = bf.c(2) + bf.r.*sin(bf.th);
+    H.exo(end+1) = cuffRing(H.pel,bf,F.Rig.beltH,metal);
+    xbk = min(xb);
+    H.exo(end+1) = box(H.pel,[xbk-0.07 xbk],[-0.12 0.12],bf.z+[-0.07 0.07],battery,1);   % batarya/elektronik
+else
+    wy = F.hz + X.LateralOffset;  bx = -0.10;
+    H.exo(end+1) = box(H.pel,[bx-0.05 bx],[-wy wy],[0.02 0.10],metal,1);
+    H.exo(end+1) = box(H.pel,[bx-0.12 bx-0.05],[-0.12 0.12],[0.00 0.16],battery,1);   % batarya/elektronik
 end
-H.exo(end+1) = box(H.pel,[bx-0.05 bx],[-wy wy],[0.02 0.10],metal,1);
-H.exo(end+1) = box(H.pel,[bx-0.12 bx-0.05],[-0.12 0.12],[0.00 0.16],[0.20 0.25 0.35],1);   % batarya/elektronik
 sides = [-1 1];  sdn = 'RL';                                 % R: -Y, L: +Y
 for s = 1:2
     y0 = sides(s)*F.hz;  yo = sides(s)*X.LateralOffset;  yoS = yo;
@@ -187,6 +223,10 @@ for s = 1:2
     end
     % dış iskelet: dış yanda çubuklar (yo), manşetler, aktüatörler, ayak plakası
     H.exo(end+1) = cylY(H.pel,[0 y0+yo 0],0.05,0.05,motor);                 % kalça aktüatörü (pelvis çerçevesi)
+    if useMesh                                               % kemer yanından kalça aktüatörüne dikey plaka
+        ySide = sides(s)*max(sides(s)*yb);
+        H.exo(end+1) = box(H.pel,[-0.02 0.02],sort([ySide y0+yo]),[-0.01 bf.z+F.Rig.beltH/2],metal,1);
+    end
     H.exo(end+1) = box(th,[-0.015 0.015],yo+[-0.01 0.01],[-B.Lt 0],metal,1);
     H.exo(end+1) = cuffRing(th,cT,0.05,cuff);
     H.exo(end+1) = cuffLink(th,cT,yo,metal);                                % manşet -> çubuk bağlantısı
@@ -200,7 +240,7 @@ for s = 1:2
 end
 % --- zemin ---
 H.floor = hgtransform('Parent',ax);  H.lines = gobjects(0);
-fz = F.floorZ;
+fz = F.floorZ + F.floorVisDz;                                % görsel zemin (taban boşluğu kapatılır)
 switch F.Floor
     case 'treadmill'
         box(H.floor,[-1.0 1.0],[-0.45 0.45],[fz-0.06 fz-0.002],[0.18 0.18 0.20],1);
@@ -233,7 +273,7 @@ p = F.pel(:,k);
 H.pel.Matrix = makehgtform('translate',[p(1) 0 p(2)],'yrotate',-p(3));
 if ~isempty(H.tor), H.tor.Matrix = makehgtform('translate',H.tor.UserData,'yrotate',-F.trunkRel(k)); end
 if ~isempty(H.mesh)
-    T = Human_Mesh_Rig('frames', F.Rig, p, F.q(:,k), F.trunkRel(k), F.trunkWorld(k));
+    T = Human_Mesh_Rig('frames', F.Rig, p, F.q(:,k), F.trunkRel(k), F.trunkWorld(k), F.armMode);
     [V, VN] = Human_Mesh_Rig('pose', F.Rig, T);              % normaller elle: otomatik hesap ~3 kat yavaş
     set(H.mesh,'Vertices',V,'VertexNormals',VN);
 end
