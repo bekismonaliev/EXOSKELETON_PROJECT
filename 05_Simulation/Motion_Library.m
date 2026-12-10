@@ -250,6 +250,7 @@ if isfield(d,'cal')
 end
 M.c.tau = A \ tauG';                                         % (2H+1) x 6
 M.Body = B;
+M.Def = d;                                                   % hareket tanımı (M4 sahnesi: rise/tread)
 end
 
 function [Lq, hip] = stairLeg(gl, d, B, D)

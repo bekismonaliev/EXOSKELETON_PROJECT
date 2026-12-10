@@ -20,6 +20,7 @@ function R = Simscape_Simulation_Manager(D, motion, controller, duration, assist
 %             Yalnız kapalı çevrim modeline eklenir; tau_serbest kütlesiz insan bacağından hesaplanır, bu yüzden
 %             dış iskeletin ağırlığı ve ataleti kontrolcü + insan tarafından taşınması gereken ek yüktür.
 %             Sayısal çekirdekte karşılığı yoktur (çapraz doğrulama için false).
+%          .Visualize (varsayılan false): true ise koşu Mechanics Explorer'da açılır (M4 arayüz düğmesi).
 %          .Rebuild (varsayılan false): modeli zorla yeniden kur. D veya ExoMass değişince kendiliğinden kurulur.
 %   Simülasyon sonucu; insan, motor ve kazanç değerleri varsayımsaldır.
 
@@ -28,6 +29,7 @@ if nargin < 8 || isempty(sopts), sopts = struct(); end
 if ~isfield(sopts,'Dt'), sopts.Dt = 1e-4; end
 if ~isfield(sopts,'Rebuild'), sopts.Rebuild = false; end
 if ~isfield(sopts,'ExoMass'), sopts.ExoMass = true; end
+if ~isfield(sopts,'Visualize'), sopts.Visualize = false; end
 persistent builtKey
 if isempty(builtKey), builtKey = struct('ID','','CL',''); end
 key = sprintf('%.6g_', D.Mass, D.ThighR, D.ShankR, D.ThighL, D.ShankL);
@@ -84,6 +86,7 @@ if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_CL') || ~isequal(builtKey.CL, 
     build_exo_bilateral('closed', D, struct('Save', false, 'ExoMass', sopts.ExoMass));  builtKey.CL = keyCL;
 end
 Tc = o.ControlPeriod;
+vis = {'off','on'};  set_param('Exo_Bilateral_M3_CL','SimMechanicsOpenEditorOnUpdate',vis{1 + logical(sopts.Visualize)});
 assignin('base','refIn',[ts' qf' dqf' tbf' dload']);
 vars = struct('clKh',Kh,'clDh',Dh,'clFF',ffH,'clC',c,'clTc',Tc,'clq0',q0,'cldq0',dq0,'clLim',cfg.AngleLimitsDeg);
 fn = fieldnames(vars);

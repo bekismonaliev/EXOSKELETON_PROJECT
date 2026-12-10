@@ -1,0 +1,8 @@
+Check,Status,Detail
+sahne ML_Yurume: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.0 cm, en küçük boşluk R/L 1.5/0.0 cm, zemin treadmill, bant 1.06 m/s"
+sahne ML_Merdiven_Cikma: ayak zemine/basamağa uyumlu,PASS,"en derin batma 0.4 cm, en küçük boşluk R/L -0.4/-0.4 cm, zemin stairs"
+sahne ML_Merdiven_Inme: ayak zemine/basamağa uyumlu,BILGI,"bilinen sınırlama (M2 iniş kinematiği): en derin batma 6.5 cm"
+sahne ML_Comelme: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.9 cm, en küçük boşluk R/L 0.9/0.9 cm, zemin flat"
+sahne ML_One_Egilme: ayak zemine/basamağa uyumlu,PASS,"en derin batma -0.8 cm, en küçük boşluk R/L 0.8/0.8 cm, zemin flat"
+arayüz yürüme / PID: Simscape koşusu ve metrikler,PASS,"RMSE 0.77 deg, E 238.0 J, insan RMS 20.7 N·m, 88 s"
+arayüz merdiven çıkma / MPC: Simscape koşusu ve metrikler,PASS,"RMSE 0.65 deg, E 263.1 J, insan RMS 17.8 N·m, 20 s"
