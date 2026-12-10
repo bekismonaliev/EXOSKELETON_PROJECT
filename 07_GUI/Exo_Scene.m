@@ -2,7 +2,8 @@ function varargout = Exo_Scene(op, varargin)
 %EXO_SCENE  M4 arayüzünün 3B sahnesi: yarı saydam insan + dış iskelet (pelvis + iki bacak) (10.12.2026).
 %   F = Exo_Scene('prepare', R, D)        simülasyon sonucundan animasyon kareleri (simüle edilen q kullanılır)
 %   H = Exo_Scene('build', ax, F)          sahneyi kurar (hgtransform hiyerarşisi: pelvis -> uyluk -> baldır -> ayak)
-%   Exo_Scene('frame', H, F, k)            k. kareyi çizer (zemin/koşu bandı); kamera ve eksen sınırları build'de sabit
+%   Exo_Scene('frame', H, F, k)            k. kareyi çizer (zemin/koşu bandı); kamera/sınırlara dokunmaz
+%   Exo_Scene('reset', H)                  başlangıç görünümüne döner ("Görünümü sıfırla")
 %   Exo_Scene('visible', H, showHuman, showExo)
 %   Çizim eksenleri: X ileri, Y sola, Z yukarı (Simscape: x ileri, y yukarı, z sağa).
 %   Yürüme: koşu bandı görünümü (pelvis veride neredeyse yerinde; zemin çizgileri bant hızıyla kayar,
@@ -16,6 +17,7 @@ switch lower(op)
     case 'prepare', varargout{1} = prepare(varargin{:});
     case 'build',   varargout{1} = build(varargin{:});
     case 'frame',   frame(varargin{:});
+    case 'reset',   resetView(varargin{:});
     case 'visible'
         [H, sh, se] = varargin{1:3};
         set(H.human, 'Visible', onoff(sh));  set(H.exo, 'Visible', onoff(se));
@@ -263,39 +265,36 @@ switch F.Floor
         box(H.floor,[-1.2 1.2],[-0.7 0.7],[fz-0.05 fz],[0.72 0.72 0.70],1);
 end
 light(ax,'Position',[1 -2 3]);  light(ax,'Position',[-2 2 2]);  lighting(ax,'gouraud');
-% --- sabit kamera (Karar 11.12.2026, kullanıcı) ---
-% Eksen sınırları bir kez, insanın tüm yolunu (ve merdivende o yolun altındaki basamakları) kapsayacak şekilde;
-% DataAspectRatio [1 1 1], limit modları manual, kamera konumu/hedefi/yukarı vektörü/görüş açısı sabit,
-% eksen çizgileri ve tick'ler gizli. frame() eksene dokunmaz. (Önceden merdivende kamera pelvisi izliyor,
-% sınırlar her karede değişiyordu: basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m oynuyordu.)
-zTop = max(F.pel(2,:)) + 0.95*sc;                            % baş üstü
-switch F.Floor
-    case 'treadmill'
-        xl = [-1.15 1.15];  zl = [fz-0.15, zTop];
-    case 'stairs'
-        fx = [F.heel([1 3],:) F.toe([1 3],:)];  fzz = [F.heel([2 4],:) F.toe([2 4],:)];
-        xl = [min([fx(:); F.pel(1,:)' - 0.35]) - 0.15, max([fx(:); F.pel(1,:)' + 0.35]) + 0.15];
-        zl = [min(fzz(:)) - 0.25, zTop];
-    otherwise
-        xl = median(F.pel(1,:)) + [-0.9 0.9];  zl = [fz-0.15, zTop];
-end
-set(ax,'XLim',xl,'YLim',[-0.7 0.7],'ZLim',zl,'XLimMode','manual','YLimMode','manual','ZLimMode','manual', ...
-    'DataAspectRatio',[1 1 1],'DataAspectRatioMode','manual');
-view(ax,[-38 16]);
-if strcmp(F.Name,'Merdiven_Inme'), view(ax,[40 16]); end    % inişte arkadaki sahanlık bacakları kapatmasın: önden-yandan
+% --- başlangıç görünümü (Karar 11.12.2026, kullanıcı; düzeltme: kamera kilitli DEĞİL) ---
+% Kamera ve eksen sınırları yalnız burada (animasyon başı) ve Exo_Scene('reset', H) ile ("Görünümü sıfırla")
+% ayarlanır; frame() kamera/limit özelliklerine hiç dokunmaz, böylece kullanıcının döndürme/yakınlaştırma/
+% kaydırma ile seçtiği bakış oynatma sırasında korunur. Önceden merdivende kamera pelvisi izliyor, sınırlar
+% her karede değişiyordu (basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m oynuyordu).
+% Sınırlar geniş: x ve z'de insanın tüm yolu (pelvis, baş üstü, ayaklar) + 0.5 m, y en az ±1 m;
+% DataAspectRatio [1 1 1]. Tüm çizim nesnelerinde Clipping 'off' (kaydırınca/döndürünce kaybolmasın).
+X = [F.pel(1,:), F.heel(1,:), F.heel(3,:), F.toe(1,:), F.toe(3,:)];
+Z = [F.pel(2,:), F.pel(2,:) + 0.95*sc, F.heel(2,:), F.heel(4,:), F.toe(2,:), F.toe(4,:)];
+xl = [min(X(:)) - 0.5, max(X(:)) + 0.5];  zl = [min([Z(:); fz]) - 0.5, max(Z(:)) + 0.5];
+if strcmp(F.Floor,'treadmill'), xl = [min(xl(1),-1.15), max(xl(2),1.15)]; end
+az = [-38 16];  if strcmp(F.Name,'Merdiven_Inme'), az = [40 16]; end  % inişte önden-yandan (sahanlık bacakları kapatmasın)
+set(ax,'XLim',xl,'YLim',[-1 1],'ZLim',zl,'DataAspectRatio',[1 1 1]);
+view(ax,az);
 cam = {'CameraPosition','CameraTarget','CameraUpVector','CameraViewAngle'};
-for i = 1:numel(cam), set(ax, cam{i}, get(ax, cam{i})); end   % değer atamak modu manual yapar (dondurulur)
-axis(ax,'off');                                              % eksen çizgileri, tick'ler ve etiketler gizli
-H.lock = lockState(ax);                                      % test için kurulumdaki durum
+H.view0 = struct('XLim',xl,'YLim',[-1 1],'ZLim',zl);
+for i = 1:numel(cam), H.view0.(cam{i}) = get(ax, cam{i}); end
+grid(ax,'on');  ax.Box = 'on';  ax.Visible = 'on';            % ızgara ve eksen kutusu görünür
+set(ax,'XTickLabel',{},'YTickLabel',{},'ZTickLabel',{});      % tick etiketleri gizli
+xlabel(ax,'');  ylabel(ax,'');  zlabel(ax,'');
+set(findall(ax,'Type','patch','-or','Type','surface','-or','Type','line'),'Clipping','off');
+H.ax = ax;  resetView(H);
 H.F = F;
 end
-function L = lockState(ax)
-% Sabit kalması gereken eksen ve kamera özellikleri (test_m4_scene_lock)
-p = {'XLim','YLim','ZLim','DataAspectRatio','CameraPosition','CameraTarget','CameraUpVector','CameraViewAngle', ...
-     'XLimMode','YLimMode','ZLimMode','DataAspectRatioMode','CameraPositionMode','CameraTargetMode', ...
-     'CameraUpVectorMode','CameraViewAngleMode','Visible'};
-L = struct();
-for i = 1:numel(p), L.(p{i}) = get(ax, p{i}); end
+function resetView(H)
+% Başlangıç görünümüne dön ("Görünümü sıfırla"): sınırlar, oran ve kamera
+v = H.view0;
+set(H.ax,'XLim',v.XLim,'YLim',v.YLim,'ZLim',v.ZLim,'DataAspectRatio',[1 1 1], ...
+    'CameraPosition',v.CameraPosition,'CameraTarget',v.CameraTarget, ...
+    'CameraUpVector',v.CameraUpVector,'CameraViewAngle',v.CameraViewAngle);
 end
 
 function frame(H, F, k)
@@ -322,7 +321,7 @@ switch F.Floor
             set(H.lines(i),'XData',[x x]);
         end
 end
-% Kamera ve eksen sınırları build'de sabitlendi; burada değiştirilmez (11.12.2026).
+% Kamera ve eksen sınırlarına dokunulmaz: kullanıcının bakışı korunur (11.12.2026).
 end
 
 % =============================================================================================

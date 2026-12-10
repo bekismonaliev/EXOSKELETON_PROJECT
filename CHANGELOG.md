@@ -475,3 +475,21 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Arayüzün açılışı (`run_project`) ve "Mechanics Explorer" düğmesi: otomatik oturumlarda ME açılmadı.
   - ME görünümü elle ayarlanıyor (`docs/M4_GUI.md`).
 - Tekrarlanan zaman damgalı test çıktılarının eskileri `_to_delete/20261211_eski_test_ciktilari/` altına taşındı; en yenileri yerinde, commit edilmedi.
+
+## 2026-12-11 – Arayüz sahnesi: serbest bakış, "Görünümü sıfırla" (B düzeltmesi; görsel hata düzeltmesi, dondurmaya uygun)
+- Kullanıcı: önceki kilit fazla katıydı. Başlangıç açısı sabit olmalı, döndürme/yakınlaştırma/kaydırma her zaman serbest kalmalı.
+- `Exo_Scene`:
+  - Kamera ve sınırlar yalnız `build`'de (animasyon başı) ve yeni `Exo_Scene('reset', H)` ile ayarlanıyor; `frame` bunlara hiç dokunmuyor (kullanıcı bakışı korunuyor).
+  - Izgara ve eksen kutusu geri geldi; tick etiketleri gizli.
+  - Tüm patch/surface/line nesnelerinde Clipping 'off'.
+  - Sınırlar: x/z insanın yolu + 0.5 m, y ±1 m (önce ±0.7), DataAspectRatio [1 1 1].
+- `Exo_Platform_App`: başlık satırına "Görünümü sıfırla" düğmesi.
+- `test_m4_scene_lock` yeniden yazıldı: 30/30. Kontroller: frame kamera/sınırları değiştirmiyor; camorbit/camzoom/campan + sınır değişikliği oynatmada korunuyor; reset başlangıca dönüyor; ızgara/kutu/tick; Clipping off; sınır payları.
+- Hesaplar değişmedi:
+  - regresyon 32/32 birebir aynı, smoke 21/21.
+  - `test_motion_library` 24/24, `test_stairs_geometry` 10/10.
+  - `test_m4_mesh` FAIL yok (41/43 fps).
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11. checkcode temiz.
+  - Log: `06_Results/log_20261211_scene_view.txt`.
+- Arayüzdeki fare etkileşimi ve düğme batch'te test edilemez (uifigure); elle doğrulanmalı.
+- Yedek: `_backup/20261211/07_GUI/` (`Exo_Scene_B1.m`, `Exo_Platform_App.m`), `_backup/20261211/root/test_m4_scene_lock.m`.

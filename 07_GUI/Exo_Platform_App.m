@@ -60,8 +60,12 @@ place(st,18,[1 2]);
 
 Rt = uigridlayout(g,[3 1]);  Rt.RowHeight = {24,'2.1x','1x'};  Rt.Padding = [0 0 0 0];  Rt.RowSpacing = 2;
 % Başlık eksenin İÇİNDE değil, üstte ayrı satırda: eksen araç çubuğuyla çakışmaz (Karar 10.12.2026)
-ttl = uilabel(Rt,'Text','3B görünüm (simüle edilen eklem açıları)','FontWeight','bold', ...
-    'HorizontalAlignment','center');  ttl.Layout.Row = 1;
+Hd = uigridlayout(Rt,[1 2]);  Hd.Layout.Row = 1;  Hd.ColumnWidth = {'1x',130};  Hd.Padding = [0 0 0 0];
+ttl = uilabel(Hd,'Text','3B görünüm (simüle edilen eklem açıları)','FontWeight','bold', ...
+    'HorizontalAlignment','center');  ttl.Layout.Column = 1;
+% Başlangıç bakışına dön (Karar 11.12.2026): döndürme/yakınlaştırma/kaydırma serbest, oynatma bakışı değiştirmez
+bReset = uibutton(Hd,'Text','Görünümü sıfırla','ButtonPushedFcn',@(~,~) safe(@onResetView));
+bReset.Layout.Column = 2;
 ax = uiaxes(Rt);  ax.Layout.Row = 2;
 Bt = uigridlayout(Rt,[1 3]);  Bt.Layout.Row = 3;  Bt.ColumnWidth = {'1.4x','1x','1x'};  Bt.Padding = [0 0 0 0];
 axP = uiaxes(Bt);  axP.Layout.Column = 1;
@@ -126,6 +130,9 @@ app = struct('fig',fig,'simulate',@() onSimulate(),'close',@() onClose(), ...
     function onScrub(v)
         if isempty(F), return; end
         stopPlay();  showFrame(1 + round(v*(F.N-1)));
+    end
+    function onResetView()
+        if ~isempty(H), Exo_Scene('reset',H); end
     end
     function onVis()
         if ~isempty(H), Exo_Scene('visible',H,cH.Value,cE.Value); end
