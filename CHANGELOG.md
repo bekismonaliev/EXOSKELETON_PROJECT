@@ -412,3 +412,10 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
 - Kökteki `Human_exoskeleton_hil.m` da `Main_App` çağırıyordu; artık `Exo_Platform_App` açıyor.
 - Test: checkcode temiz; `which Main_App` boş; `run_project('Motion','Yürüme','Controller','PID','Duration',2)` çalıştı; `validate_project` FAIL 0. Arayüzün açılışı batch'te test edilmedi (uifigure); elle doğrulanmalı.
 - Yedek: `_backup/20261211/root/`, `_backup/20261211/07_GUI/`.
+
+## 2026-12-11 – Yürüme sahnesinde asılı gri nokta (madde 4)
+- Hata: Mechanics Explorer zemini 10 tuğla (`clSteps`). Yürüme ve düz zeminde kullanılmayan 9 satır `[0 -50 0.01 0.01]`, yani 1x1 cm kesitli, 1.2 m derinlikli gri tuğlalar olarak 50 m aşağıda duruyordu. Bunlar asılı gri nokta gibi görünüyor ve Fit görünümünü uzaklaştırıyordu.
+- Düzeltme: `clSteps` 10x5 oldu (5. sütun opaklık, `build_exo_bilateral/floorVis` → `GraphicOpacity`). Kullanılmayan satırlar opaklık 0 ve zemin tuğlasının içinde (`Simscape_Simulation_Manager/floorRows`).
+- Arayüz sahnesinde (`Exo_Scene`) böyle bir nokta yok (kareler `mesh_Yurume.png`); düzeltme yalnız ME tarafında.
+- Test: checkcode temiz; `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (yalnız görsel). ME'deki görünüm video oturumunda doğrulanacak.
+- Yedek: `_backup/20261211/02_Exoskeleton_Model/`, `_backup/20261211/05_Simulation/`.
