@@ -44,6 +44,19 @@ Günlük plan:
 - 18–27 Ara: tez metni; kod değişikliği yalnızca hata için.
 Kapsam dışı (zaman yoksa): STL/gerçek kemik geometrisi, temas dinamiği, kapsamlı PSO/GA, fiziksel HIL.
 
+## M4-görsel planı (Karar 10.12.2026, kullanıcı: Plan A — MakeHuman CC0 mesh + iskelete bağlama)
+Girdi: kullanıcı MakeHuman 1.2'den Collada dışa aktarır → `data/human_mesh/*.dae` ("Default no toes" iskeleti, birim metre, "feet on ground"). Lisans: MakeHuman çıktısı CC0 → `docs/Data_Sources.md`'ye yaz.
+Mesh gelmeden (10.12 akşamı): merdiven basamakları Motion_Library ayak temas noktalarından (duruşta batma ≤ 1 cm, salınımda ayak–kenar çakışması yok, inişte basamaklar yürüme yönünde aşağı; arayüz açmayan geometri testi); yürüme tork grafiği hatası; Mechanics Explorer açılışta yan görünüm + Fit; arayüz başlığı araç çubuğuyla çakışmasın; M5'in tamamı yeni merdiven DF kalibrasyonuyla sırayla yeniden.
+Mesh gelince (11.12):
+1. Collada'yı MATLAB'da ayrıştır: mesh, kıyafetler, iskelet, deri ağırlıkları (skin weights).
+2. ~20k üçgene indir (`reducepatch` vb.).
+3. MakeHuman kemiklerini simülasyon eklemlerine eşle (pelvis, uyluk, baldır, ayak; gövde, kollar yalnız görsel).
+4. Segment uzunluklarını `Human_Parameters`/`OpenSim_Body_Model`'e göre ölçekle.
+5. `Exo_Scene`'de linear blend skinning ile ≥ 20 fps oynat; kol salınımı ve gövde eğimi yalnız görsel.
+6. Dış iskelet manşetlerini mesh kesitine göre deriye temas edecek şekilde yerleştir.
+7. Simscape için mesh'i baskın kemiğe göre segment STL'lerine böl (File Solid); kütle ve atalet DEĞİŞMEZ, çapraz doğrulama aynı kalmalı.
+8. Doğrulama: `figure` + `exportgraphics` ile görüntü üret ve görüntülere bak (uifigure/`test_m4_gui(true)` batch'te KULLANILMAZ).
+
 ## MATLAB'ı çalıştırma
 ```bat
 matlab -sd "C:\Users\W11\Documents\EXOSKELETON_PROJECT" -batch "setup_project; validate_project; run_smoke_tests"
