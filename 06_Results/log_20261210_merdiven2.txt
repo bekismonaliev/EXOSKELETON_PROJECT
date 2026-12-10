@@ -1,0 +1,39 @@
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+Variable appears to change size on every loop iteration. Consider preallocating for speed.
+LINT 3
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                         Check                                          Status                                       Detail                                 
+    _______________________________________________________________________________    _________    ________________________________________________________________________
+
+    {'ML_Merdiven_Cikma: referans, duruşta batma <= 1 cm'                         }    {'PASS' }    {'0.16 cm'                                                             }
+    {'ML_Merdiven_Cikma: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'  }    {'PASS' }    {'0.04 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)'}    {'PASS' }    {'0.25 cm'                                                             }
+    {'ML_Merdiven_Cikma: duruşta ayak eğimi ve topuk yüksekliği (medyan)'         }    {'BILGI'}    {'ayak -36 deg (negatif: parmak aşağı), topuk basamak üstünden 29.8 cm'}
+    {'ML_Merdiven_Cikma: basamaklar yürüme yönünde (yukarı)'                      }    {'PASS' }    {'rise +0.17 m, pelvis dx +1.66, dz +0.96 m'                           }
+    {'ML_Merdiven_Cikma: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm'}    {'PASS' }    {'batma 0.13 cm, salınım çakışma 0.02 cm (RMSE 0.06 deg)'              }
+    {'ML_Merdiven_Inme: referans, duruşta batma <= 1 cm'                          }    {'PASS' }    {'0.43 cm'                                                             }
+    {'ML_Merdiven_Inme: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'   }    {'PASS' }    {'0.00 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)' }    {'PASS' }    {'0.10 cm'                                                             }
+    {'ML_Merdiven_Inme: duruşta ayak eğimi ve topuk yüksekliği (medyan)'          }    {'BILGI'}    {'ayak -0 deg (negatif: parmak aşağı), topuk basamak üstünden 0.1 cm'  }
+    {'ML_Merdiven_Inme: basamaklar yürüme yönünde (aşağı)'                        }    {'PASS' }    {'rise -0.17 m, pelvis dx +1.66, dz -0.97 m'                           }
+    {'ML_Merdiven_Inme: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm' }    {'PASS' }    {'batma 0.41 cm, salınım çakışma 0.00 cm (RMSE 0.06 deg)'              }
+
+10/10 kontrol PASS (2 bilgi)

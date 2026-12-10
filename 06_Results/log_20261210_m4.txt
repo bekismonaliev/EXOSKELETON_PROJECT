@@ -1,0 +1,72 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_ID" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 62)
+In Exo_Platform_App/onSimulate (line 87)
+In Exo_Platform_App>@()onSimulate() (line 72)
+In test_m4_gui (line 53)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 52)
+In Simscape_Simulation_Manager (line 86)
+In Exo_Platform_App/onSimulate (line 87)
+In Exo_Platform_App>@()onSimulate() (line 72)
+In test_m4_gui (line 53)] 
+[Warning: Graphics timeout occurred. To share details of this issue with MathWorks technical support, please include that this is an
+unresponsive graphics client with your service request.] 
+[> In Exo_Platform_App/onSimulate (line 86)
+In Exo_Platform_App>@()onSimulate() (line 72)
+In test_m4_gui (line 53)] 
+[Warning: Graphics timeout occurred. To share details of this issue with MathWorks technical support, please include that this is an
+unresponsive graphics client with your service request.] 
+[> In Exo_Platform_App/onSimulate (line 86)
+In Exo_Platform_App>@()onSimulate() (line 72)
+In test_m4_gui (line 53)] 
+                                Check                                 Status                                                Detail                                          
+    _____________________________________________________________    _________    __________________________________________________________________________________________
+
+    {'sahne ML_Yurume: ayak zemine/basamağa uyumlu'             }    {'PASS' }    {'en derin batma -0.0 cm, en küçük boşluk R/L 1.5/0.0 cm, zemin treadmill, bant 1.06 m/s'}
+    {'sahne ML_Merdiven_Cikma: ayak zemine/basamağa uyumlu'     }    {'PASS' }    {'en derin batma 0.4 cm, en küçük boşluk R/L -0.4/-0.4 cm, zemin stairs'                 }
+    {'sahne ML_Merdiven_Inme: ayak zemine/basamağa uyumlu'      }    {'BILGI'}    {'bilinen sınırlama (M2 iniş kinematiği): en derin batma 6.5 cm'                         }
+    {'sahne ML_Comelme: ayak zemine/basamağa uyumlu'            }    {'PASS' }    {'en derin batma -0.9 cm, en küçük boşluk R/L 0.9/0.9 cm, zemin flat'                    }
+    {'sahne ML_One_Egilme: ayak zemine/basamağa uyumlu'         }    {'PASS' }    {'en derin batma -0.8 cm, en küçük boşluk R/L 0.8/0.8 cm, zemin flat'                    }
+    {'arayüz yürüme / PID: Simscape koşusu ve metrikler'        }    {'PASS' }    {'RMSE 0.77 deg, E 238.0 J, insan RMS 20.7 N·m, 88 s'                                    }
+    {'arayüz merdiven çıkma / MPC: Simscape koşusu ve metrikler'}    {'PASS' }    {'RMSE 0.65 deg, E 263.1 J, insan RMS 17.8 N·m, 20 s'                                    }
+
+6/7 kontrol PASS

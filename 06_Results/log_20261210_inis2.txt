@@ -1,0 +1,28 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                             Check                               Status                                               Detail                                          
+    ________________________________________________________    ________    __________________________________________________________________________________________
+
+    {'sahne ML_Yurume: ayak zemine/basamağa uyumlu'        }    {'PASS'}    {'en derin batma -0.0 cm, en küçük boşluk R/L 1.0/0.0 cm, zemin treadmill, bant 1.07 m/s'}
+    {'sahne ML_Merdiven_Cikma: ayak zemine/basamağa uyumlu'}    {'PASS'}    {'en derin batma 0.5 cm, en küçük boşluk R/L -0.5/-0.5 cm, zemin stairs'                 }
+    {'sahne ML_Merdiven_Inme: ayak zemine/basamağa uyumlu' }    {'PASS'}    {'en derin batma -0.0 cm, en küçük boşluk R/L 0.0/0.0 cm, zemin stairs'                  }
+    {'sahne ML_Comelme: ayak zemine/basamağa uyumlu'       }    {'PASS'}    {'en derin batma -0.9 cm, en küçük boşluk R/L 0.9/0.9 cm, zemin flat'                    }
+    {'sahne ML_One_Egilme: ayak zemine/basamağa uyumlu'    }    {'PASS'}    {'en derin batma -0.8 cm, en küçük boşluk R/L 0.8/0.8 cm, zemin flat'                    }
+
+5/5 kontrol PASS (0 BILGI)

@@ -288,3 +288,9 @@
 - Seçim (M5_S, en düşük güçle uygun aday): sağlıklı yürüme/merdiven %40, çömelme/eğilme %30; zayıf tümü %30 (PID). Eşit ağırlıklı J: yürüme %60, merdiven çıkma %70 (zayıf %80), iniş %60 (zayıf %80).
 - M5_C: taban J_Simscape_kütleli 1.361; PSO 1.316 (destek %59.4, g=2.05); GA 1.320 (%60.8, g=1.96).
 - Kod değişikliği yok; checkcode/smoke yeniden koşulmadı (son durum 21/21).
+
+## 2026-12-10 – Test çıktıları düzenlendi
+- Karar (kullanıcı): Tekrarlanan test çıktılarının yalnız son sürümü commit edildi; eskileri `_to_delete/20261210_eski_test_ciktilari/` altına taşındı (50 dosya, git dışı, silinmedi).
+  - `20261210_m2`: son koşu `200856` (MotionLibrary_checks 24/24 PASS); 6 eski koşu taşındı.
+  - `20261210_m4`: son `M4_checks_20261210_143626.csv` (5/5 PASS); 8 eski dosya taşındı.
+- Commit edildi: `20261210_opensim/HumanTorque_*_143955` (tek koşu) ve 10.12 günlük logları (`log_20261210_*.txt`).
