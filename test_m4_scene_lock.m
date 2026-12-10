@@ -44,6 +44,21 @@ for m = 1:numel(mots)
     Exo_Scene('reset', H);  drawnow;  Lr = state(ax, props);  d3 = 0;
     for i = 1:numel(props), d3 = max(d3, max(abs(Lr.(props{i}) - L0.(props{i})))); end
     add([mot ': "Görünümü sıfırla" başlangıç görünümüne dönüyor'], d3 < 1e-9, sprintf('fark %.3g', d3));
+    % 3b) etkileşimler ve araç çubuğu (fare testi elle; burada tanımlı oldukları test edilir)
+    ic = arrayfun(@class, ax.Interactions, 'UniformOutput', false);
+    okI = any(contains(ic,'RotateInteraction')) && any(contains(ic,'ZoomInteraction'));
+    tags = {};  if ~isempty(ax.Toolbar), tags = get(ax.Toolbar.Children,'Tag'); end
+    need = {'rotate','pan','zoomin','zoomout','restoreview'};
+    okT = all(ismember(need, tags)) && strcmp(ax.Toolbar.Visible,'on');
+    add([mot ': etkileşimler (döndürme, tekerlek yakınlaştırma) ve araç çubuğu (rotate, pan, zoomin, zoomout, restoreview)'], ...
+        okI && okT, sprintf('Interactions: %s | araç çubuğu: %s', strjoin(regexprep(ic,'.*\.',''),', '), strjoin(tags(:)',', ')));
+    camorbit(ax, -50, 15);  camzoom(ax, 0.5);  drawnow;
+    rb = findobj(ax.Toolbar.Children,'Tag','restoreview');  rb.ButtonPushedFcn(rb, []);  drawnow;
+    Lb = state(ax, props);  d4 = 0;
+    for i = 1:numel(props), d4 = max(d4, max(abs(Lb.(props{i}) - L0.(props{i})))); end
+    io = ax.InteractionOptions;
+    okR = d4 < 1e-9 && isequal(io.RestoredXLimits, L0.XLim) && isequal(io.RestoredZLimits, L0.ZLim);
+    add([mot ': araç çubuğu restoreview = "Görünümü sıfırla" (aynı başlangıç bakışı)'], okR, sprintf('fark %.3g', d4));
     % 4) görünüm
     ok4 = strcmp(ax.XGrid,'on') && strcmp(ax.YGrid,'on') && strcmp(ax.ZGrid,'on') && strcmp(ax.Box,'on') && ...
         strcmp(ax.Visible,'on') && isempty(ax.XTickLabel) && isempty(ax.YTickLabel) && isempty(ax.ZTickLabel) && ...

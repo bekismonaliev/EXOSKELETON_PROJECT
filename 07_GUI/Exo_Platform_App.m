@@ -20,6 +20,7 @@ scnNames = {'Sağlıklı','Zayıf (Kh x0.2)'};  scnKeys = {'saglikli','zayif'};
 jn = {'Kalça R','Diz R','Bilek R','Kalça L','Diz L','Bilek L'};
 
 R = [];  F = [];  H = [];  last = struct();  playing = false;  tm = [];  t0 = tic;  cursor = gobjects(0);
+mouseDown = false;   % fare basılıyken (döndürme/kaydırma) oynatma kare güncellemesi duraklar (Karar 11.12.2026)
 
 % ---------------------------------------------------------------- düzen
 fig = uifigure('Name','Dış İskelet Sanal Test Platformu (SIL, Simscape Multibody)', ...
@@ -73,6 +74,7 @@ tbl = uitable(Bt,'ColumnName',{'Parametre','İnsan','Dış iskelet'},'RowName',{
 txt = uitextarea(Bt,'Editable','off','FontName','Consolas');  txt.Layout.Column = 3;
 fBoy.ValueChangedFcn = @(~,~) safe(@updateTable);  fKilo.ValueChangedFcn = @(~,~) safe(@updateTable);
 updateTable();
+fig.WindowButtonDownFcn = @(~,~) setMouse(true);  fig.WindowButtonUpFcn = @(~,~) setMouse(false);
 tm = timer('ExecutionMode','fixedSpacing','Period',0.04,'BusyMode','drop','TimerFcn',@(~,~) tick());
 start(tm);
 
@@ -137,8 +139,11 @@ app = struct('fig',fig,'simulate',@() onSimulate(),'close',@() onClose(), ...
     function onVis()
         if ~isempty(H), Exo_Scene('visible',H,cH.Value,cE.Value); end
     end
+    function setMouse(v), mouseDown = v; end
     function tick()
-        if ~playing || isempty(F) || ~isvalid(fig), return; end
+        % Oynatma: kare güncellemesi yalnız sahne nesnelerini (hgtransform matrisleri, deri köşeleri) değiştirir;
+        % kamera/sınırlara dokunmaz. Fare basılıyken atlanır, sürükleme kesilmez.
+        if ~playing || isempty(F) || ~isvalid(fig) || mouseDown, return; end
         try
             tt = mod(toc(t0), F.t(end));
             showFrame(1 + floor(tt/(F.t(2)-F.t(1))));

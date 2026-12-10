@@ -100,12 +100,18 @@ Not: Otomatik oturumlarda Explorer hiç açılmadı. Arayüzdeki "Mechanics Expl
 
 Karar (kullanıcı): başlangıç kamera açısı sabit; fareyle döndürme, yakınlaştırma ve kaydırma her zaman serbest.
 - Kamera ve eksen sınırları yalnız `Exo_Scene('build')` (her simülasyonun animasyon başı) ve `Exo_Scene('reset')` ile ayarlanıyor. `reset`, başlık satırındaki **"Görünümü sıfırla"** düğmesine bağlı.
-- `frame` kamera ve sınır özelliklerine dokunmuyor; kullanıcının bakışı oynatma sırasında korunuyor. rotate3d, zoom, pan ve eksen araç çubuğu çalışıyor.
+- `frame` kamera ve sınır özelliklerine dokunmuyor; kullanıcının bakışı oynatma sırasında korunuyor.
+- Fare etkileşimi (`Exo_Scene/setupInteraction`, her `build` sonunda kuruluyor):
+  - Sürükleme döndürür, tekerlek yakınlaştırır (`ax.Interactions = [rotateInteraction zoomInteraction]`).
+  - Kaydırma araç çubuğundaki **pan** düğmesiyle yapılıyor. rotate ile pan aynı Interactions dizisinde olamıyor (MATLAB: "Conflicting interactions found"; ikisi de sürükleme).
+  - Eksen araç çubuğunda rotate, pan, zoomin, zoomout ve restoreview var. **restoreview** "Görünümü sıfırla" ile aynı başlangıç bakışına dönüyor; çift tıklama da aynı bakışa döner (`InteractionOptions.Restored*`).
+  - Oynatma sırasında fare basılıyken (`WindowButtonDown/Up`) kare güncellemesi duraklıyor, sürükleme kesilmiyor. Kare güncellemesi yalnız sahne nesnelerini değiştiriyor: hgtransform matrisleri, deri köşeleri, koşu bandı çizgileri.
+  - Fare davranışı otomatik test edilemiyor; elle doğrulanmalı.
 - Önceden merdivende kamera pelvisi izliyor, sınırlar her karede değişiyordu: basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m arasında oynuyordu.
 - Başlangıç sınırları geniş: x ve z'de insanın tüm yolu (pelvis, baş üstü, ayaklar) + 0.5 m; koşu bandında bandın tamamı; y ±1 m. DataAspectRatio [1 1 1].
 - Görünüm: ızgara ve eksen kutusu açık, tick etiketleri gizli.
 - Tüm patch/surface/line nesnelerinde Clipping `off`: kaydırınca ya da döndürünce nesneler kaybolmuyor.
-- Test: `test_m4_scene_lock` 30/30 (5 hareket). Kontroller:
+- Test: `test_m4_scene_lock` 40/40 (5 hareket). Etkileşimlerin ve araç çubuğu düğmelerinin tanımlı olduğu ve restoreview'in başlangıca döndüğü de kontrol ediliyor. Diğer kontroller:
   - kare güncellemesi kamera/sınırları değiştirmiyor;
   - kullanıcı bakışı oynatmada korunuyor;
   - sıfırlama başlangıca dönüyor;
