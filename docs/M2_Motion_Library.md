@@ -27,7 +27,7 @@ Motion_Library('list')                                     % hareketler, periyot
 | Hareket | Kinematik | tau_bio |
 |---|---|---|
 | Yürüme | OpenSim gait2354 subject01 IK (`OpenSim_Reference_Loader`) | OpenSim Inverse Dynamics, kütleye ölçekli |
-| Merdiven çıkma/inme | `legacy/Human_exoskeleton_hil.m` geometrik ters kinematiği (`stairAngles`, `ik2`, salt okunur kaynaktan taşındı), basamak 17 × 29 cm | `Sagittal_Inverse_Dynamics` |
+| Merdiven çıkma/inme | **Kalibre edilmiş profil** (aşağıda): `legacy/Human_exoskeleton_hil.m` geometrik ters kinematiğinin (`stairAngles`, `ik2`) dalga biçimi, tepe açılar literatüre kalibre; basamak 17 × 29 cm | **Kalibre edilmiş profil**: `Sagittal_Inverse_Dynamics` dalga biçimi, tepe momentler literatüre ölçekli |
 | Çömelme | Kalça, diz ve gövde eğimi en alt noktada Endo 2020'den alındı. Bilek açısı, kütle merkezi ayakta duruştaki konumunda kalacak şekilde **statik dengeden** çözüldü. Ayaklar düz. | `Sagittal_Inverse_Dynamics` (iki ayak eşit yük) |
 | Öne eğilme | Dizler düz (stoop). Pelvis ve lomber açılar Tafazzol 2014'ten alındı. Uyluk açısı **statik dengeden** çözüldü. | `Sagittal_Inverse_Dynamics` (iki ayak eşit yük) |
 
@@ -60,7 +60,8 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
 | Tafazzol A ve ark. *Clin Biomech* 2014;29:7–13. DOI 10.1016/j.clinbiomech.2013.10.021 | istemli en fazla öne eğilmede göğüs kafesi 121°, pelvis 53.0 ± 5.2°, lomber 60.2 ± 8.6° | Öne eğilme girdisi (pelvis, lomber) |
 | Esola MA ve ark. *Spine* 1996;21:71–78. DOI 10.1097/00007632-199601010-00017 | toplam öne eğilme 111°: lomber 41.6°, kalça 69.4° | Öne eğilmede kalça karşılaştırması |
 | Riener R, Rabuffetti M, Frigo C. *Gait Posture* 2002;15:32–44. DOI 10.1016/S0966-6362(01)00162-X; değerler derlemeden: *Appl Bionics Biomech* 2020, DOI 10.1155/2020/7451683, Tablo 7–8 | 17.0 × 29.0 cm basamakta diz en fazla 95° (çıkış) ve 93° (iniş); diz momenti tepeleri 1.093 N·m/kg (çıkış, E) ve 1.345 N·m/kg (iniş, G) | Merdiven geometrisi ve karşılaştırma |
-| Protopapadaki A ve ark. *Clin Biomech* 2007;22:203–210. DOI 10.1016/j.clinbiomech.2006.09.010 | 18 × 28.5 cm basamak; çıkışta kalça açısı inişe göre +28.1°, diz +3.4°; kalça momenti +0.25, diz momenti +0.17 N·m/kg | Bağlam |
+| Protopapadaki A ve ark. *Clin Biomech* 2007;22:203–210. DOI 10.1016/j.clinbiomech.2006.09.010 | 18 × 28.5 cm basamak; çıkışta kalça açısı inişe göre +28.1°, diz +3.4°; kalça momenti +0.25, diz momenti +0.17 N·m/kg | Merdiven kalibrasyonu (tepe değerler Böhme 2022'den) |
+| Böhme M ve ark. *Wearable Technologies* 2022;3:e5. DOI 10.1017/wtc.2022.1, Ek Tablo A1 (çıkış) ve A2 (iniş) | Riener 2002 ve Protopapadaki 2007 dahil çalışmaların kalça, diz ve bilek tepe açı ve momentleri (aşağıdaki tablo) | Merdiven kalibrasyon hedefleri |
 
 Özetler Europe PMC REST API'den alındı (PMID 16514664, 24246115, 9122766, 17126461, 11809579). Derleme tablosu ve Endo 2020 tablosu Europe PMC'deki açık erişimli tam metinden alındı.
 
@@ -80,19 +81,63 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
 | Çömelme: denge çözümü ve CoP ayak içinde | **PASS** |
 | Öne eğilme: kalça açısı dengeden 71.7°; Esola 1996'da 69.4° | Bilgi: bağımsız karşılaştırmada iyi uyum |
 | Öne eğilme: CoP ayak içinde | **PASS** |
-| Merdiven: diz tepe açısı ±10° içinde (çıkış 103.2°, iniş 83.4°) | **PASS** |
-| Merdiven: diz momenti (çıkış 2.97, iniş 2.23 N·m/kg; literatür 1.09 / 1.35) ve CoP ayak içinde | **FAIL** (bilinen sorun, aşağıda) |
+| Merdiven (kalibre): tepe açılar hedef ±2° (çıkış [67.5 94.5 25.2 11.5], iniş [41.5 93.0 30.0 19.3]) | **PASS** |
+| Merdiven (kalibre): tepe momentler hedef ±max(0.05 N·m/kg, %5) (çıkış [0.48 0.54 0.86 1.26], iniş [0.56 0.065 0.875 1.12]) | **PASS** |
+| Merdiven: CoP ayak içinde | Uygulanmaz (ölçeklenmiş tau dinamik olarak tutarlı değil) |
+| Merdiven diz ekstansör momenti, bağımsız karşılaştırma (derleme Tablo 8, Riener 17 × 29 cm: 1.093 / 1.345 N·m/kg) | Bilgi: 0.86 / 0.86. Hedef iki çalışmanın ortalaması, Protopapadaki değerleri düşük (0.58 / 0.40) |
 
 ## Bilinen sorunlar ve sonraki adım
 
-1. **Merdiven kinematiği dinamik olarak tutarsız.**
-   - Legacy demonun geometrik eğrilerinde kalça sabit hızla ilerliyor. Bu yüzden kütle merkezi destek ayağının ±30–60 cm dışına çıkıyor.
-   - Sonuçta diz momenti literatürün 2–3 katı, bilek dorsifleksiyonu en fazla 69° (gerçekçi değil).
-   - Merdiven `tau_bio` değerleri şu an **kullanılmamalı**.
-   - Önerilen çözüm: açık bir veri setinden merdiven kinematiği ve momentleri almak. Adaylar: Camargo ve ark. 2021, *J Biomech* (stairs/ramps/level-ground) ve Reznick ve ark. 2021, *Sci Data*. Yürümede olduğu gibi Fourier uyumu ve aynı arayüz kullanılır.
+1. **Merdiven: kalibre edilmiş profil kullanılıyor.**
+   - Ham legacy eğrileri dinamik olarak tutarsızdı: kütle merkezi ayak dışına çıkıyor, diz momenti literatürün 2–3 katı, bilek dorsifleksiyonu en fazla 69°.
+   - 10.12.2026'dan itibaren tepe değerler literatüre kalibre ediliyor; ayrıntılar aşağıda.
+   - Profil literatür **tepe değerlerine** uyar, ama zamanlama ve dalga biçimi ölçülmüş değildir. Dinamik tutarlılık (CoP) garanti edilmez.
+   - Reznick 2021 kullanılmadı (kullanıcı kararı); bu veri merdivende yalnız kinematik içeriyor.
 2. **Dış iskelet açı limitleri (çözüldü).**
    - İlk sürümdeki limitler (kalça −35…65°) çömelmenin %48.6'sını, eğilmenin %23.1'ini kırpıyordu. Kapalı çevrim çömelmede (PID) insan RMS torku 205 N·m'ye çıkıyordu.
    - Yeni aralık kalça −30…130°, diz 0…140°, bilek ±35° (`docs/Exo_Design_Requirements.md`).
    - Yeni aralıkla kapalı çevrim çömelme: RMSE 0.08°, insan RMS torku 15.4 N·m, limite takılma yok.
-   - Merdivende bilek (legacy, güvenilir değil) hâlâ %25 (çıkış) ve %52 (iniş) oranında limit dışında.
+   - Kalibrasyondan sonra merdiven de limitlerin içinde (%0).
 3. **Yukarıdan aşağı ters dinamik** dinamik hareketlerde (yürüme, merdiven) yaklaşık kalıyor. Hatanın kaynağı HAT ivmesi tahmini ve çift destekte moment paylaşımı. Statik ve simetrik hareketlerde (çömelme, eğilme) neredeyse kesin.
+
+## Kalibre edilmiş profil (merdiven çıkma ve inme)
+
+**Tanım.** Dalga biçimi (zamanlama, eğri şekli) legacy geometrik ters kinematikten ve 2B ters dinamikten gelir. Tepe değerler literatüre eşlenir. Profil ölçülmüş bir zaman serisi **değildir**; tez metninde "kalibre edilmiş profil" olarak anılmalıdır.
+
+**Hedefler.** Riener 2002 ve Protopapadaki 2007 tepe değerlerinin ortalaması; yalnız biri değer veriyorsa o değer. Kaynak: Böhme ve ark. 2022, Ek Tablo A1 ve A2.
+
+| | Kalça F (°) | Diz F (°) | Bilek PF (°) | Bilek DF (°) | Kalça F (N·m/kg) | Kalça E (N·m/kg) | Diz E (N·m/kg) | Bilek PF (N·m/kg) |
+|---|---|---|---|---|---|---|---|---|
+| Çıkış, Riener | 70 | 95 | 20 | 12 | 0.20 | 0.54 | 1.14 | 1.26 |
+| Çıkış, Protopapadaki | 65 | 94 | 31 | 11 | 0.76 | – | 0.58 | – |
+| **Çıkış hedefi** | **67.5** | **94.5** | **25.5** | **11.5** | **0.48** | **0.54** | **0.86** | **1.26** |
+| İniş, Riener | 43 | 95 | 20 | 18 | 0.60 | 0.00 | 1.35 | 1.12 |
+| İniş, Protopapadaki | 40 | 91 | 40 | 21 | 0.52 | 0.13 | 0.40 | – |
+| **İniş hedefi** | **41.5** | **93** | **30** | **19.5** | **0.56** | **0.065** | **0.875** | **1.12** |
+
+**Yöntem** (`Motion_Library.m`: `calibrateStairAngles`, `calibrateStairMoments`):
+
+1. **Açılar.** Doğrusal eşleme kullanılır; dalga biçimi korunur.
+   - Kalça ve diz: minimum korunur, maksimum hedefe getirilir (kaynakta yalnız fleksiyon tepesi var).
+   - Bilek: minimum −PF'ye, maksimum +DF'ye eşlenir.
+   - Eşleme sağ bacaktan türetilir ve iki bacağa birden uygulanır.
+   - Segment açıları kalibre açılardan yeniden kurulur. Böylece ters dinamik ve Simscape kinematiği tutarlı kalır. Kalça yolu legacy'den değişmeden gelir.
+2. **Momentler.** Kalibre kinematikle 2B ters dinamik hesaplanır, sonuç ölçeklenir. Hedef N·m/kg × D.Mass'tir.
+   - Kalça: pozitif (fleksiyon) ve negatif (ekstansiyon) kısımlar ayrı katsayılarla ölçeklenir.
+   - Diz: ekstansiyon tepesine göre tek katsayı.
+   - Bilek: plantar fleksiyon tepesine göre tek katsayı.
+   - Fourier uyumu (20 harmonik) dar tepeleri yumuşattığı için ölçekleme, uyumlanmış sinyal üzerinde 8 kez tekrarlanır.
+3. **Ham değerler** (kalibrasyon öncesi, bilgi için):
+   - Çıkış: açı [65.7 103.2 −2.5 69.1]°, moment [1.51 1.56 3.02 1.45] N·m/kg.
+   - İniş: açı [36.7 83.4 9.3 60.2]°, moment [2.31 2.20 2.54 1.33] N·m/kg.
+
+**Sınırlar.**
+- Ölçeklenmiş `tau_bio` dinamik olarak tutarlı değildir; CoP ve yer tepkisi bu profilden yorumlanmamalı (`info.CoPrel` = NaN).
+- Kaynağı olmayan taraflar aynı katsayıyla ölçeklenir: diz fleksiyon ve bilek dorsifleksiyon momentleri.
+- İki çalışmanın diz momentleri çok farklı: Riener 1.14 ve 1.35, Protopapadaki 0.58 ve 0.40 N·m/kg. Ortalama bu belirsizliği gizler.
+- Derleme tablosundaki Riener 17 × 29 cm değerleri (1.093 / 1.345) Böhme tablosuyla küçük farklar gösteriyor (1.14 / 1.35).
+
+**Kapalı çevrim** (PID, sağlıklı, %60 destek, 4 s, simülasyon sonucu):
+- Çıkış: RMSE 0.30°, dış iskelet enerjisi 361.5 J, insan RMS torku 16.3 N·m.
+- İniş: RMSE 0.08°, dış iskelet enerjisi 165.4 J, insan RMS torku 12.3 N·m.
+- Gerilim aşımı yok.

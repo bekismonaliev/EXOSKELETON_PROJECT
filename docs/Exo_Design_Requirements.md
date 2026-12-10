@@ -9,22 +9,22 @@ Gereksinim, beş hareketin gerektirdiği sagittal açı aralıklarından türeti
 | Hareket | Kalça (°) | Diz (°) | Bilek (°) | Kaynak / güvenilirlik |
 |---|---|---|---|---|
 | Yürüme | −23.9 … 21.4 | −3.2 … 69.6 | −8.9 … 13.7 | OpenSim gait2354 IK (ölçülmüş) |
-| Merdiven çıkma | 4.6 … 65.7 | 17.7 … 103.2 | 3.0 … **69.0** | Legacy geometrik IK. **Bilek değeri güvenilir değil** (bkz. not 2) |
-| Merdiven inme | 18.6 … 36.7 | 5.3 … 83.4 | −9.3 … **60.0** | Legacy geometrik IK. **Bilek değeri güvenilir değil** |
+| Merdiven çıkma | 4.6 … 67.5 | 17.7 … 94.5 | −25.5 … 11.5 | Kalibre edilmiş profil (Riener 2002 + Protopapadaki 2007 tepe değerleri) |
+| Merdiven inme | 18.6 … 41.5 | 5.3 … 93.0 | −30.0 … 19.5 | Kalibre edilmiş profil |
 | Çömelme (derin) | 0 … 124.6 | 0 … 125.2 | 0 … 33.0 | Endo 2020: kalça ve diz ölçülmüş, bilek statik dengeden |
 | Öne eğilme (stoop) | 0 … 71.7 | 0 … 0 | −18.8 … 0 | Tafazzol 2014 (pelvis ve lomber) + statik denge |
-| **Zarf (5 hareket)** | **−23.9 … 124.6** | **−3.2 … 125.2** | **−18.8 … 33.0** (merdiven hariç) | |
+| **Zarf (5 hareket)** | **−23.9 … 124.6** | **−3.2 … 125.2** | **−30.0 … 33.0** | |
 | **Seçilen dış iskelet aralığı** | **−30 … 130** | **0 … 140** | **−35 … 35** | Karar 10.12.2026 (`cfg.AngleLimitsDeg`) |
 
 Önceki değerler kalça −35…65°, diz 0…130°, bilek ±35° idi. Bu aralıkla çömelmenin %48.6'sı ve öne eğilmenin %23.1'i kalça limitine takılıyordu.
 
 **Notlar**
 1. Diz 0° alt sınırı bilinçli seçildi. OpenSim yürümede diz en fazla 3.2° hiperekstansiyona gidiyor; bu kırpılır ve küçük bir RMSE katkısı yapar. Dış iskelet hiperekstansiyonu desteklemez.
-2. Merdivende eski demo eğrileri 60–69° bilek dorsifleksiyonu veriyor. Bu sonuç dinamik olarak tutarsız: CoP ayak dışına düşüyor, diz momenti literatürün 2–3 katı (`docs/M2_Motion_Library.md`). Merdiven verisi ölçülmüş kinematikle değiştirilince (Reznick 2021, bkz. `docs/Data_Sources.md`) bilek gereksinimi yeniden kontrol edilmeli.
+2. Merdiven aralıkları kalibre edilmiş profilden alındı (`docs/M2_Motion_Library.md`). Kalça ve dizin minimum değerleri legacy eğriden geliyor; literatürde yalnız tepe değerleri kaynaklı. Ham legacy eğrileri 60–69° bilek dorsifleksiyonu veriyordu; bu değer kalibrasyonla düzeltildi.
 3. Seçilen aralıkta en az 5° pay var:
    - Kalça: zarfa göre alt sınırda 6°, üst sınırda 5° pay.
    - Diz: 15° pay.
-   - Bilek: merdiven hariç zarfa göre +2° / −16° pay.
+   - Bilek: zarfa göre +2° / −5° pay.
 
 ## 2. Tork sınırı (değişmedi)
 

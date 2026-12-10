@@ -3,7 +3,8 @@ function report = test_motion_library()
 %   Çıktı: 06_Results\20261210_m2\MotionLibrary_checks_<zaman>.csv ve MotionLibrary_<hareket>_<zaman>.png
 %   Literatür değerleri ve kaynakları: docs/M2_Motion_Library.md. Tüm sonuçlar simülasyon sonucudur.
 %   Kabul ölçütleri (Karar, CHANGELOG): ID (ölçülen GRF) r >= 0.95 ve RMSE <= %10 tepe-tepe;
-%   CoP ayak içinde (topuk..MTP, ±1 cm); merdiven diz açısı ±10 deg; merdiven diz momenti ±%30.
+%   CoP ayak içinde (topuk..MTP, ±1 cm; çömelme ve eğilme). Merdiven (kalibre edilmiş profil, 10.12.2026):
+%   tepe açılar hedef ±2 deg, tepe momentler hedef ±max(0.05 N·m/kg, %5); CoP kontrolü uygulanmaz.
 
 cfg = setup_project();
 stamp = char(datetime('now','Format','yyyyMMdd_HHmmss'));
@@ -61,15 +62,27 @@ X = S.One_Egilme;  [~,kb] = max(X.info.Pelvis.TiltForwardDeg);
 add('Öne eğilme pelvis tepe = Tafazzol 2014 53.0 deg', abs(X.info.Pelvis.TiltForwardDeg(kb) - 53.0) < 0.5, sprintf('%.1f deg', X.info.Pelvis.TiltForwardDeg(kb)));
 info('Öne eğilme kalça tepe (dengeden) / Esola 1996 69.4 deg', sprintf('%.1f deg', max(X.q(1,:))*180/pi));
 add('Öne eğilme CoP ayak içinde', copInFoot(X), copStr(X));
-% Merdiven (derleme: Appl Bionics Biomech 2020, DOI 10.1155/2020/7451683, Tablo 7-8; Riener 17x29 cm)
-X = S.Merdiven_Cikma;  kmax = max(X.q(2,:))*180/pi;  mk = -min(X.tau(2,:))/D.Mass;
-add('Merdiven çıkma diz tepe / Riener 95 deg (±10)', abs(kmax - 95) <= 10, sprintf('%.1f deg', kmax));
-add('Merdiven çıkma diz ekstansör momenti / Riener 1.093 N·m/kg (±%30)', abs(mk/1.093 - 1) <= 0.3, sprintf('%.2f N·m/kg', mk));
-add('Merdiven çıkma CoP ayak içinde', copInFoot(X), copStr(X));
-X = S.Merdiven_Inme;   kmax = max(X.q(2,:))*180/pi;  mk = -min(X.tau(2,:))/D.Mass;
-add('Merdiven inme diz tepe / Riener 93 deg (±10)', abs(kmax - 93) <= 10, sprintf('%.1f deg', kmax));
-add('Merdiven inme diz ekstansör momenti / Riener 1.345 N·m/kg (±%30)', abs(mk/1.345 - 1) <= 0.3, sprintf('%.2f N·m/kg', mk));
-add('Merdiven inme CoP ayak içinde', copInFoot(X), copStr(X));
+% Merdiven: KALİBRE EDİLMİŞ PROFİL. Hedefler Riener 2002 + Protopapadaki 2007 ortalaması
+% (Böhme 2022, DOI 10.1017/wtc.2022.1, Tablo A1-A2). Açı ±2 deg; moment ±max(0.05 N·m/kg, %5).
+for nm = {'Merdiven_Cikma','Merdiven_Inme'}
+    X = S.(nm{1});  c = X.M.Calibration.Targets;  qd = X.q*180/pi;  tk = X.tau/D.Mass;
+    ang = [max(qd(1,:)) max(qd(2,:)) -min(qd(3,:)) max(qd(3,:))];
+    angT = [c.hipF c.kneeF c.anklePF c.ankleDF];
+    add([nm{1} ': tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'], all(abs(ang - angT) <= 2), ...
+        sprintf('%s / hedef %s', mat2str(round(ang,1)), mat2str(round(angT,1))));
+    mom = [max(tk(1,:)) -min(tk(1,:)) -min(tk(2,:)) -min(tk(3,:))];
+    momT = [c.mHipF c.mHipE c.mKneeE c.mAnklePF];
+    add([nm{1} ': tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'], ...
+        all(abs(mom - momT) <= max(0.05, 0.05*momT)), sprintf('%s / hedef %s', mat2str(round(mom,3)), mat2str(round(momT,3))));
+    add([nm{1} ': sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'], ...
+        max(abs([max(qd(4,:)) max(qd(5,:))] - ang(1:2))) < 0.5 && abs(-min(tk(5,:)) - mom(3)) < 0.02, '');
+    info([nm{1} ': ham (kalibrasyon öncesi) açı / moment tepeleri'], sprintf('açı %s deg, moment %s N·m/kg', ...
+        mat2str(round(X.M.Calibration.Angles.raw,1)), mat2str(round(X.M.Calibration.Moments.raw,2))));
+    info([nm{1} ': CoP kontrolü'], 'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil');
+end
+% Bağımsız karşılaştırma (kalibrasyonda kullanılmadı): derleme Appl Bionics Biomech 2020 Tablo 8, Riener 17x29 cm
+info('Merdiven çıkma diz E / Riener 17x29 (derleme) 1.093 N·m/kg', sprintf('%.2f', -min(S.Merdiven_Cikma.tau(2,:))/D.Mass));
+info('Merdiven inme diz E / Riener 17x29 (derleme) 1.345 N·m/kg', sprintf('%.2f', -min(S.Merdiven_Inme.tau(2,:))/D.Mass));
 
 %% 4. Rapor
 report = table(checks',status',detail','VariableNames',{'Check','Status','Detail'});

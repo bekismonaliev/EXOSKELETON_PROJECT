@@ -11,7 +11,7 @@
 |---|---|---|
 | `R01_Dataset_README.pdf` (figshare 28998039) | 1.3 MB | İndirildi |
 | `exampleUseScript.m` (figshare 28998135) | 2.5 kB | İndirildi; `exampleUseScript.m.txt` adıyla kaydedildi, böylece MATLAB yolunda çalışmaz |
-| `Normalized.mat` (figshare 28998063) | 1533 MB | **İndirilmedi**: 1 GB sınırını aşıyor, kullanıcı onayı bekleniyor |
+| `Normalized.mat` (figshare 28998063) | 1533 MB | **İndirilmedi** (kullanıcı kararı 10.12.2026; merdiven için kalibre edilmiş profil kullanılıyor) |
 | `Streaming.mat` (figshare 28998048) | 2195 MB | İndirilmedi |
 
 **İçerik (README'den):**

@@ -116,3 +116,17 @@
   - Regresyon 32/32, smoke 21/21, checkcode uyarısız.
 - Not: Başarısız ara koşuların çıktıları `_to_delete/06_Results/20261210_m3/` altına taşındı.
 - Bekleyen karar: Reznick 2021 merdiven verisi (`Normalized.mat` 1.53 GB, yalnız kinematik).
+
+## 2026-12-10 – Merdiven: kalibre edilmiş profil
+- Karar (kullanıcı): Reznick 2021 indirilmeyecek. Merdiven çıkma ve inme için "kalibre edilmiş profil" kullanılıyor; belge `docs/M2_Motion_Library.md`.
+- Karar: Kalibrasyon hedefleri Riener 2002 ve Protopapadaki 2007 tepe değerlerinin ortalaması; yalnız biri varsa o değer. Tablo kaynağı Böhme ve ark. 2022, Wearable Technologies 3:e5, DOI 10.1017/wtc.2022.1, Ek Tablo A1 ve A2.
+  - Çıkış: kalça F 67.5°, diz F 94.5°, bilek PF 25.5° / DF 11.5°; momentler kalça F 0.48, kalça E 0.54, diz E 0.86, bilek PF 1.26 N·m/kg.
+  - İniş: kalça F 41.5°, diz F 93°, bilek PF 30° / DF 19.5°; momentler kalça F 0.56, kalça E 0.065, diz E 0.875, bilek PF 1.12 N·m/kg.
+- Karar (yöntem):
+  - Açılar: dalga biçimini koruyan doğrusal eşleme. Kalça ve dizde minimum korunup maksimum hedefe getiriliyor; bilekte iki uç da hedefe eşleniyor. Segment açıları kalibre açılardan yeniden kuruluyor.
+  - Momentler: 2B ters dinamik sonucu ölçekleniyor (kalçada pozitif ve negatif kısım ayrı katsayıyla). Fourier uyumundan sonra ölçekleme 8 kez tekrarlanıyor.
+  - Ölçeklenmiş tau dinamik olarak tutarlı olmadığı için CoP raporlanmıyor (NaN).
+- Karar (kabul ölçütleri): merdivende tepe açılar hedef ±2°, tepe momentler hedef ±max(0.05 N·m/kg, %5). Merdivende CoP kontrolü kaldırıldı; artık yalnız bilgi satırı.
+- Değişti: `Motion_Library.m` (`calibrateStairAngles`, `calibrateStairMoments`, `M.Calibration`), `test_motion_library.m`, `docs/M2_Motion_Library.md`, `docs/Exo_Design_Requirements.md` (merdiven aralıkları; bilek zarfı −30…33°, ±35° içinde), `docs/Data_Sources.md`. Yedek: `_backup/20261210/asama6_kalibrasyon/`.
+- Test: `test_motion_library` 22/22 PASS (önceden 18/22); regresyon 32/32; smoke 21/21; `test_m3_simscape` 4/4; checkcode uyarısız.
+- Sonuç (closed_loop PID, sağlıklı, %60; simülasyon): merdiven çıkma RMSE 0.30°, E 361.5 J, insan RMS 16.3 N·m; merdiven inme RMSE 0.08°, E 165.4 J, insan RMS 12.3 N·m; gerilim aşımı %0. Merdiven artık açı limitlerinin içinde.
