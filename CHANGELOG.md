@@ -248,3 +248,13 @@
 - Test: `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (sayılar birebir aynı), regresyon 32/32, smoke 21/21, checkcode uyarısız.
 - Karar (kullanıcı): `test_m4_gui(true)` batch modunda grafik zaman aşımına düştüğü için toplu koşularda çalıştırılmıyor; arayüz elle test ediliyor. Sahne PNG'leri ve `app_1.png` bu değişiklikten önceki takılan koşudan; `app_2.png` eski.
 - Yedek: `_backup/20261210/asama16_gorsel/`.
+
+## 2026-12-10 – Merdiven bilek DF momenti kalibre edildi
+- Karar (kullanıcı): Merdivendeki bilek DF momenti hata sayıldı. DF yönü, ölçülmüş yürüme verisindeki DF tepesine sınırlanıyor: OpenSim gait2354 subject01 ID, sağ/sol tepe ortalaması, kütleye ölçekli = 0.227 N·m/kg.
+- Karar: Aynı kural merdiven inişine de uygulandı (önce 0.96 N·m/kg).
+- `Motion_Library` `calibrateStairMoments`: bilek PF/DF ayrı katsayılar (`kA`, `kD`); `cal.mAnkleDF`. `test_motion_library`: DF tepe kontrolü eklendi.
+- Sonuç: çıkış DF 150 → 17 N·m, iniş 72 → 17 N·m (75 kg). Diğer hedefler değişmedi.
+- Test: `test_motion_library` 24/24, `test_m3_closed_loop` 11/11, regresyon 32/32, smoke 21/21, checkcode uyarısız.
+- Düzeltme (önceki kayıt): "Sahne PNG'leri ... takılan koşudan" ifadesi yanlıştı. `scene_*.png` ve `app_1.png`, `Exo_Scene` düzeltmesinden sonra üretildi; yalnız `app_2.png` eski.
+- Not: M5 tabloları merdiven hareketleri için bu değişiklikten önce üretildi; yeniden üretilmeli.
+- Yedek: `_backup/20261210/asama17_bilekDF/`.
