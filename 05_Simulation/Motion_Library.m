@@ -178,6 +178,10 @@ switch name
         Lg = stairLeg(mod(g+0.5,1), d, B, D);
         bP = -d.trunkDeg*pi/180 + z;  bT = bP;
         [R, Lg, calA] = calibrateStairAngles(R, Lg, bP, d.cal);
+        if d.rise < 0                                           % iniş: duruş ortasında ayak basamağa düz
+            dfMax = d.cal.ankleDF*pi/180;
+            R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
+        end
         hipx = hip(1,:);  hipz = hip(2,:);                     % sağ bacak çerçevesinde (doğrusal + periyodik)
         vx = 2*d.tread/T;  vz = 2*d.rise/T;
         wR = double(g < d.stance);  wL = double(mod(g+0.5,1) < d.stance);
@@ -264,6 +268,9 @@ cl = @(x) min(max(x,0),1);  sm = @(x) x.^2.*(3-2*x);
 u   = cl((gl-st)/(1-st));
 xf  = xs + 2*Tt*sm(cl((u-0.2)/0.8));
 zr  = 2*Rs*sm(min(u/0.7,1)) + 0.05*(H/1.75)*sin(pi*u);
+if Rs < 0                                % iniş (Karar 10.12.2026): ayak önce kenarı aşar, sonra iner
+    zr = 2*Rs*sm(cl((u-0.45)/0.5)) + 0.05*(H/1.75)*sin(pi*u);
+end
 bob = 0.012*(H/1.75)*cos(4*pi*gl);
 Pa  = P0 + 2*Rs*gl + bob;
 dx  = xf - 2*Tt*gl;  dz = zr - Pa;
@@ -290,6 +297,17 @@ fk = @(x) min(k) + (x - min(k))*(cal.kneeF*d2r - min(k))/(max(k) - min(k));
 fa = @(x) -cal.anklePF*d2r + (x - min(a))*((cal.ankleDF + cal.anklePF)*d2r)/(max(a) - min(a));
 R = rebuild(R, bP, fh, fk, fa);  L = rebuild(L, bP, fh, fk, fa);
 C.target = [cal.hipF cal.kneeF cal.anklePF cal.ankleDF];
+end
+function Q = flattenStance(Q, gl, st, dfMax)
+% Merdiven inişi (Karar 10.12.2026): duruş ortasında ayak segment açısı bf -> 0 ("ayak basamağa düz");
+% ancak bilek dorsifleksiyonu kalibrasyon hedefini (dfMax) aşmaz: baldır çok öne eğikken topuk hafif kalkar.
+% (Tam düz ayak bu kalça/diz kinematiğinde bilek DF 47.6 deg verirdi; hedef 19.5 deg.)
+% burun önde basış yalnız ilk temasta (gl < 0.04) kalır, itme fazında (gl > 0.54) kalibre profile döner.
+% Bilek açısı a = bf - bs bu koşuldan hesaplanır; kalça yolu ve bilek konumu değişmez (ayak bilek etrafında döner).
+sm = @(x) x.^2.*(3-2*x);  cl = @(x) min(max(x,0),1);
+w = sm(cl((gl - 0.04)/0.10)) .* (1 - sm(cl((gl - 0.42*st/0.6)/(0.12*st/0.6))));
+bfFlat = Q.bs + min(-Q.bs, dfMax);                 % düz ayak, DF sınırlı
+Q.bf = (1 - w).*Q.bf + w.*bfFlat;
 end
 function Q = rebuild(Q, bP, fh, fk, fa)
 h = fh(Q.bt - bP);  k = fk(Q.bt - Q.bs);  a = fa(Q.bf - Q.bs);
