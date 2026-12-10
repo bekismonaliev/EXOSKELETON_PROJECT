@@ -3,6 +3,15 @@ function mdl = build_exo_bilateral(mode, D, opts)
 %
 %   mdl = build_exo_bilateral('forward', D)   eklemler tork girişli (tauIn), q/w çıkışı (qOut, wOut)
 %   mdl = build_exo_bilateral('inverse', D)   eklemler hareket girişli (qIn), tork çıkışı (tauOut)
+%   mdl = build_exo_bilateral('closed', D)    kapalı çevrim (M3 adım 2, 10.12.2026): Exo_Bilateral_M3_CL
+%     eklem torku = tau_exo + tau_h - d - c*dq   (Human_Torque_Model closed_loop ile aynı yapı)
+%       tau_exo : MATLAB Function bloğu 'Controller' (ZOH, clTc periyodu) -> Simscape_Controller_Step (extrinsic;
+%                 Controller_Manager / Hybrid_Controller_Manager kodunun AYNISI)
+%       tau_h   = clFF*tau_bio - clKh.*(q - q_ref) - clDh.*(dq - dq_ref)   (sürekli, Simulink blokları)
+%       d       = refIn'deki yük (Simscape_Simulation_Manager hesaplar), c = clC
+%     Girdi: refIn [t, q_ref(6), dq_ref(6), tau_bio(6), d(6)]; değişkenler clKh clDh clFF clC clTc clq0 cldq0 clLim
+%     (base workspace). Açı limitleri yumuşak mekanik durdurucu (clLim, deg, PROJE işareti; varsayımsal rijitlik).
+%     Çıkış: qOut, wOut, teOut.
 %   opts.Save (varsayılan true): 02_Exoskeleton_Model\<mdl>.slx olarak YENİ adla kaydeder.
 %     Var olan eski .slx dosyalarına dokunmaz; aynı adlı dosya varsa _backup\<tarih>\02_Exoskeleton_Model'e
 %     kopyalandıktan sonra yenisi yazılır.
@@ -27,8 +36,10 @@ if nargin < 2 || isempty(D), D = Human_Parameters(1.75,75); end
 if nargin < 3, opts = struct(); end
 if ~isfield(opts,'Save'), opts.Save = true; end
 mode = lower(mode);
-assert(any(strcmp(mode,{'forward','inverse'})), 'mode: forward | inverse');
+assert(any(strcmp(mode,{'forward','inverse','closed'})), 'mode: forward | inverse | closed');
 mdl = 'Exo_Bilateral_M3';  if strcmp(mode,'inverse'), mdl = 'Exo_Bilateral_M3_ID'; end
+if strcmp(mode,'closed'), mdl = 'Exo_Bilateral_M3_CL'; end
+isFwd = ~strcmp(mode,'inverse');                % forward ve closed: tork girişli eklemler
 B = OpenSim_Body_Model(D);
 hz = 0.0855522*B.LengthScale;                 % OpenSim subject01 hip_r z ofseti (m), ölçekli
 
@@ -79,15 +90,18 @@ con(mdl,'SPS_py','RConn',1,'Pelvis_Y','LConn',2);
 con(mdl,'SPS_pt','RConn',1,'Pelvis_Tilt','LConn',2);
 
 % ---- Bacaklar ----
-if strcmp(mode,'forward')
-    blk(mdl,'tauIn','simulink/Sources/From Workspace',[150 760],'VariableName','tauIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+if isFwd
     blk(mdl,'tauDemux','simulink/Signal Routing/Demux',[250 760],'Outputs','6');
-    add_line(mdl,'tauIn/1','tauDemux/1');
+    if strcmp(mode,'forward')
+        blk(mdl,'tauIn','simulink/Sources/From Workspace',[150 760],'VariableName','tauIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+        add_line(mdl,'tauIn/1','tauDemux/1');
+    end
     blk(mdl,'qMux','simulink/Signal Routing/Mux',[1600 700],'Inputs','6');
     blk(mdl,'wMux','simulink/Signal Routing/Mux',[1600 820],'Inputs','6');
     blk(mdl,'qOut','simulink/Sinks/To Workspace',[1700 700],'VariableName','qOut','SaveFormat','Timeseries');
     blk(mdl,'wOut','simulink/Sinks/To Workspace',[1700 820],'VariableName','wOut','SaveFormat','Timeseries');
     add_line(mdl,'qMux/1','qOut/1');  add_line(mdl,'wMux/1','wOut/1');
+    if strcmp(mode,'closed'), closedLoop(mdl); end
 else
     blk(mdl,'qIn','simulink/Sources/From Workspace',[150 760],'VariableName','qIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
     blk(mdl,'qSign','simulink/Math Operations/Gain',[200 760],'Gain',mat2str(repmat([1 -1 1 1 -1 1],1,3)), ...
@@ -108,11 +122,25 @@ for s = 1:2
     seg = {B.thigh, B.shank, B.foot};  len = [B.Lt B.Ls 0];  segName = {'Thigh','Shank','Foot'};
     for j = 1:3
         J = [S '_' jn{j}];  xj = x0 + 120 + (j-1)*230;
-        if strcmp(mode,'forward')
+        if isFwd
             blk(mdl,J,'sm_lib/Joints/Revolute Joint',[xj y0],'TorqueActuationMode','InputTorque','MotionActuationMode','ComputedMotion', ...
                 'SensePosition','on','SenseVelocity','on');
-            if isfield(opts,'q0')                              % başlangıç durumu (proje işareti, rad)
-                idx0 = (s-1)*3 + j;  sg0 = 1 - 2*(j == 2);
+            idx0 = (s-1)*3 + j;  sg0 = 1 - 2*(j == 2);
+            if strcmp(mode,'closed')                           % başlangıç ve limitler workspace değişkenlerinden
+                set_param([mdl '/' J],'PositionTargetSpecify','on','PositionTargetPriority','High', ...
+                    'PositionTargetValue',sprintf('%d*clq0(%d)',sg0,idx0),'PositionTargetValueUnits','rad', ...
+                    'VelocityTargetSpecify','on','VelocityTargetPriority','High', ...
+                    'VelocityTargetValue',sprintf('%d*cldq0(%d)',sg0,idx0),'VelocityTargetValueUnits','rad/s');
+                if sg0 > 0, lb = sprintf('clLim(%d,1)',idx0);  ub = sprintf('clLim(%d,2)',idx0);
+                else,       lb = sprintf('-clLim(%d,2)',idx0); ub = sprintf('-clLim(%d,1)',idx0); end
+                % Yumuşak mekanik durdurucu (Karar, varsayımsal): 1e4 N·m/rad, 50 N·m·s/rad
+                set_param([mdl '/' J],'LowerLimitSpecify','on','LowerLimitBound',lb,'LowerLimitBoundUnits','deg', ...
+                    'LowerLimitStiffness','1e4','LowerLimitStiffnessUnits','N*m/rad', ...
+                    'LowerLimitDamping','50','LowerLimitDampingUnits','N*m/(rad/s)', ...
+                    'UpperLimitSpecify','on','UpperLimitBound',ub,'UpperLimitBoundUnits','deg', ...
+                    'UpperLimitStiffness','1e4','UpperLimitStiffnessUnits','N*m/rad', ...
+                    'UpperLimitDamping','50','UpperLimitDampingUnits','N*m/(rad/s)');
+            elseif isfield(opts,'q0')                              % başlangıç durumu (proje işareti, rad)
                 set_param([mdl '/' J],'PositionTargetSpecify','on','PositionTargetPriority','High', ...
                     'PositionTargetValue',num2str(sg0*opts.q0(idx0),12),'PositionTargetValueUnits','rad', ...
                     'VelocityTargetSpecify','on','VelocityTargetPriority','High', ...
@@ -143,7 +171,7 @@ for s = 1:2
         % sinyaller (proje işareti; diz -1)
         idx = (s-1)*3 + j;  sg = 1 - 2*(j == 2);
         gn = [J '_sgn'];
-        if strcmp(mode,'forward')
+        if isFwd
             blk(mdl,gn,'simulink/Math Operations/Gain',[xj-60 y0+260],'Gain',num2str(sg));
             add_line(mdl,sprintf('tauDemux/%d',idx),[gn '/1']);
             blk(mdl,[J '_tau'],'nesl_utility/Simulink-PS Converter',[xj y0+260],'Unit','N*m','FilteringAndDerivatives','zero');
@@ -180,6 +208,51 @@ end
 end
 
 % ---------------------------------------------------------------------------------------------
+function closedLoop(mdl)
+% Kapalı çevrim: kontrolcü (ZOH, MATLAB Function + extrinsic), insan torku, yük ve sönüm -> tauDemux
+blk(mdl,'refIn','simulink/Sources/From Workspace',[150 900],'VariableName','refIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+blk(mdl,'refDemux','simulink/Signal Routing/Demux',[250 900],'Outputs','[6 6 6 6]');   % q_ref dq_ref tau_bio d
+add_line(mdl,'refIn/1','refDemux/1');
+src = {'qMux/1','wMux/1','refDemux/1','refDemux/2','refDemux/3'};
+for i = 1:5
+    z = sprintf('ZOH%d',i);
+    blk(mdl,z,'simulink/Discrete/Zero-Order Hold',[1800 1000+60*i],'SampleTime','clTc');
+    add_line(mdl,src{i},[z '/1'],'autorouting','on');
+end
+blk(mdl,'Controller','simulink/User-Defined Functions/MATLAB Function',[1900 1100]);
+ch = find(sfroot,'-isa','Stateflow.EMChart','Path',[mdl '/Controller']);
+ch.Script = sprintf(['function te = ctrl(q, dq, qr, dqr, tb)\n' ...
+    '%%#codegen\n' ...
+    '%% Dış iskelet kontrolcüsü: Simscape_Controller_Step (Controller_Manager / Hybrid_Controller_Manager)\n' ...
+    'coder.extrinsic(''Simscape_Controller_Step'');\n' ...
+    'te = zeros(6,1);\n' ...
+    'te = Simscape_Controller_Step(''step'', q, dq, qr, dqr, tb);\n' ...
+    'end\n']);
+for i = 1:5, add_line(mdl,sprintf('ZOH%d/1',i),sprintf('Controller/%d',i)); end
+blk(mdl,'teOut','simulink/Sinks/To Workspace',[2050 1050],'VariableName','teOut','SaveFormat','Timeseries');
+add_line(mdl,'Controller/1','teOut/1');
+% insan torku tau_h = clFF*tau_bio - clKh.*(q - q_ref) - clDh.*(dq - dq_ref)
+blk(mdl,'eq','simulink/Math Operations/Sum',[1800 1500],'Inputs','+-');
+blk(mdl,'edq','simulink/Math Operations/Sum',[1800 1580],'Inputs','+-');
+add_line(mdl,'qMux/1','eq/1','autorouting','on');  add_line(mdl,'refDemux/1','eq/2','autorouting','on');
+add_line(mdl,'wMux/1','edq/1','autorouting','on');  add_line(mdl,'refDemux/2','edq/2','autorouting','on');
+blk(mdl,'Kh','simulink/Math Operations/Gain',[1900 1500],'Gain','clKh','Multiplication','Element-wise(K.*u)');
+blk(mdl,'Dh','simulink/Math Operations/Gain',[1900 1580],'Gain','clDh','Multiplication','Element-wise(K.*u)');
+blk(mdl,'FF','simulink/Math Operations/Gain',[1900 1420],'Gain','clFF');
+add_line(mdl,'eq/1','Kh/1');  add_line(mdl,'edq/1','Dh/1');  add_line(mdl,'refDemux/3','FF/1','autorouting','on');
+blk(mdl,'tauH','simulink/Math Operations/Sum',[2000 1500],'Inputs','+--');
+add_line(mdl,'FF/1','tauH/1');  add_line(mdl,'Kh/1','tauH/2');  add_line(mdl,'Dh/1','tauH/3');
+blk(mdl,'thOut','simulink/Sinks/To Workspace',[2100 1420],'VariableName','thOut','SaveFormat','Timeseries');
+add_line(mdl,'tauH/1','thOut/1');
+% viskoz sönüm c*dq ve toplam
+blk(mdl,'C','simulink/Math Operations/Gain',[1900 1660],'Gain','clC');
+add_line(mdl,'wMux/1','C/1','autorouting','on');
+blk(mdl,'tauSum','simulink/Math Operations/Sum',[2150 1300],'Inputs','++--');
+add_line(mdl,'Controller/1','tauSum/1','autorouting','on');  add_line(mdl,'tauH/1','tauSum/2','autorouting','on');
+add_line(mdl,'refDemux/4','tauSum/3','autorouting','on');    add_line(mdl,'C/1','tauSum/4','autorouting','on');
+add_line(mdl,'tauSum/1','tauDemux/1','autorouting','on');
+end
+
 function blk(mdl,name,lib,pos,varargin)
 add_block(lib,[mdl '/' name],'Position',[pos pos+[60 40]]);
 if ~isempty(varargin), set_param([mdl '/' name],varargin{:}); end

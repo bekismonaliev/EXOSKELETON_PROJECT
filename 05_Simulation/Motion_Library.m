@@ -6,6 +6,7 @@ function varargout = Motion_Library(op, varargin)
 %   Motion_Library('profile', D)      geçerli profili ayarlar (Motion_Generator 'ML_' hareketleri bunu kullanır)
 %   T = Motion_Library('list')        hareket listesi, periyot ve kaynaklar
 %   M = Motion_Library('build', ad, D) iç model (önbellekli)
+%   P = Motion_Library('pelvis', ad, t, D) kalça merkezi yolu + pelvis eğimi ve türevleri (9xN, M3 Simscape)
 %   Motion_Library('clear')
 %
 %   Hareket adları (Türkçe karakterli, boşluklu ya da 'ML_' önekli yazılabilir):
@@ -62,6 +63,30 @@ switch lower(op)
                interp1([M.tGrid M.T], [M.wGrid(2,:) M.wGrid(2,1)], ph)];
         K.Body = M.Body;
         varargout{1} = K;
+    case 'pelvis'
+        % P = Motion_Library('pelvis', ad, t, D): kalça merkezi yolu ve pelvis eğimi, analitik türevlerle
+        % (M3 Simscape pelvis sürücüsü). P 9xN = [x; y; β_p; dx; dy; dβ_p; ddx; ddy; ddβ_p] (m, rad; β_p CCW +).
+        % Yürüme: OpenSim pelvis_tx/ty/tilt (Fourier) + R(β_p)·hipOff, profile ölçekli. 10.12.2026.
+        name = canon(varargin{1});  t = varargin{2}(:)';
+        if nargin >= 4 && ~isempty(varargin{3}), D = varargin{3}; else, D = PROF; end
+        [M, CACHE] = getModel(CACHE, name, D);
+        if strcmp(M.Kind,'opensim')
+            B = OpenSim_Body_Model(D);  s = B.LengthScale;  h = B.hipOff(1:2);
+            [th,dth,ddth] = fev(M.cTilt, t, M.T, M.H);
+            [ox,dox,ddox] = fev(M.cTx, t, M.T, M.H);  [oy,doy,ddoy] = fev(M.cTy, t, M.T, M.H);
+            ox = s*(ox + M.vx*t);  dox = s*(dox + M.vx);  ddox = s*ddox;
+            oy = s*oy;  doy = s*doy;  ddoy = s*ddoy;
+            c = cos(th);  sn = sin(th);
+            Rh  = [c*h(1) - sn*h(2); sn*h(1) + c*h(2)];      % R(θ)h
+            RSh = [-sn*h(1) - c*h(2); c*h(1) - sn*h(2)];     % R(θ)·S·h = dR/dθ·h
+            P = [ox + Rh(1,:); oy + Rh(2,:); th; ...
+                 dox + dth.*RSh(1,:); doy + dth.*RSh(2,:); dth; ...
+                 ddox + ddth.*RSh(1,:) - dth.^2.*Rh(1,:); ddoy + ddth.*RSh(2,:) - dth.^2.*Rh(2,:); ddth];
+        else
+            K = kinFromCoef(M, t);
+            P = [K.hip; K.bP; K.dhip; K.dbP; K.ddhip; K.ddbP];
+        end
+        varargout{1} = P;
     otherwise
         error('Motion_Library:op','Bilinmeyen işlem: %s',op);
 end
