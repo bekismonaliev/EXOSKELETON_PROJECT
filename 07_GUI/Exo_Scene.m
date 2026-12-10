@@ -8,6 +8,9 @@ function varargout = Exo_Scene(op, varargin)
 %   Yürüme: koşu bandı görünümü (pelvis veride neredeyse yerinde; zemin çizgileri bant hızıyla kayar,
 %   bant hızı duruş fazındaki ayak hızından tahmin edilir). Merdiven: pelvis Motion_Library yolundan ilerler,
 %   basamaklar Motion_Library tanımından (rise/tread). Dış iskelet ölçüleri Exo_Parameters (VARSAYIMSAL).
+%   İnsan: MakeHuman mesh'i (CC0) Human_Mesh_Rig ile simülasyon iskeletine bağlı, linear blend skinning
+%   (10.12.2026). Mesh yüklenemezse eski yuvarlak segmentler çizilir. Mesh varken kalça yarı aralığı
+%   (yalnız görsel) mesh'ten alınır; manşetler deri kesitine göre (elips, +4 mm), çubuklar deri dışında.
 
 switch lower(op)
     case 'prepare', varargout{1} = prepare(varargin{:});
@@ -30,7 +33,10 @@ P = Motion_Library('pelvis', ['ML_' name], t, D);
 [~,~,~,info] = Motion_Library('sample', ['ML_' name], t, D);
 F = struct('Name',name,'t',t,'N',N,'B',B,'X',X,'D',D,'q',R.Q,'pel',P([1 2 3],:));
 F.trunkRel = -info.TrunkForwardDeg*pi/180 - P(3,:);         % gövde, pelvise göre (CCW +)
+F.trunkWorld = info.TrunkForwardDeg*pi/180;                 % gövde öne eğimi, dünyaya göre (kollar için)
 F.hz = 0.0855522*B.LengthScale;                             % kalça yarı aralığı (Simscape modeliyle aynı)
+F.Rig = meshRig(B, D, X);
+if ~isempty(F.Rig), F.hz = F.Rig.hz; end                    % görsel: mesh kalça merkezleri
 % Ayak tabanı noktaları (dünya, Simscape düzlemi x-y)
 [F.heel, F.toe, F.ankle] = fk(F);
 switch name
@@ -83,6 +89,18 @@ switch name
 end
 end
 
+function Rg = meshRig(B, D, X)
+% MakeHuman mesh'i yükle ve bağla; hata olursa boş (eski görünüm). Mesh önbelleği oturum boyunca tutulur.
+persistent M
+Rg = [];
+try
+    if isempty(M), M = Human_Mesh_Import(); end
+    Rg = Human_Mesh_Rig('rig', M, B, D, X);
+catch err
+    warning('Exo_Scene:mesh','İnsan mesh''i yüklenemedi, basit görünüm: %s', err.message);
+end
+end
+
 function [PX, PZ, ST] = solePoints(heel, toe, stn)
 % Her iki ayağın taban çizgisinde 25 nokta (topuk -> parmak); ST: o noktanın ayağı duruşta mı
 u = linspace(0,1,25)';  PX = [];  PZ = [];  ST = [];
@@ -115,8 +133,18 @@ cla(ax);  hold(ax,'on');
 B = F.B;  X = F.X;  sc = F.D.Height/1.75;
 skin = [0.94 0.78 0.66];  pants = [0.32 0.37 0.52];  shirt = [0.55 0.66 0.82];  shoe = [0.14 0.14 0.17];
 metal = X.Color;  motor = X.MotorColor;  cuff = [0.20 0.50 0.85];  aH = 0.35;
-H = struct('human',gobjects(0),'exo',gobjects(0),'ax',ax);
+H = struct('human',gobjects(0),'exo',gobjects(0),'ax',ax,'mesh',[]);
 H.pel = hgtransform('Parent',ax);
+useMesh = isfield(F,'Rig') && ~isempty(F.Rig);
+if useMesh
+    % --- insan: MakeHuman mesh'i (tek patch, köşe renkleri; köşeler her karede LBS ile) ---
+    Rg = F.Rig;
+    H.mesh = patch('Parent',ax,'Faces',Rg.F,'Vertices',Rg.V0(:,1:3),'FaceVertexCData',Rg.C, ...
+        'FaceColor','interp','EdgeColor','none','FaceLighting','gouraud','BackFaceLighting','reverselit', ...
+        'AmbientStrength',0.45,'DiffuseStrength',0.75,'SpecularStrength',0.12,'SpecularExponent',20);
+    H.human(end+1) = H.mesh;
+    H.tor = [];
+else
 % --- insan: pelvis, gövde, baş, kollar ---
 H.human(end+1) = ellip(H.pel,[-0.01 0 0.05],[0.11 F.hz+0.07 0.10]*[sc 0 0;0 1 0;0 0 sc],pants,aH);
 H.tor = hgtransform('Parent',H.pel);
@@ -127,17 +155,28 @@ H.human(end+1) = ellip(H.tor,[0 0 Lto+0.13*sc],[0.10 0.085 0.115]*sc,skin,aH);
 for yy = [-1 1]
     H.human(end+1) = tube(H.tor,[0 yy*(0.19*sc) Lto-0.03],0.55*sc,0.045*sc,0.035*sc,shirt,aH);
 end
+end
 % --- dış iskelet: pelvis kemeri + kalça aktüatörleri + bel kutusu ---
-wy = F.hz + X.LateralOffset;
-H.exo(end+1) = box(H.pel,[-0.15 -0.10],[-wy wy],[0.02 0.10],metal,1);
-H.exo(end+1) = box(H.pel,[-0.22 -0.15],[-0.12 0.12],[0.00 0.16],[0.20 0.25 0.35],1);   % batarya/elektronik
-sides = [-1 1];                                              % R: -Y, L: +Y
+wy = F.hz + X.LateralOffset;  bx = -0.10;
+if useMesh                                                   % kemer derinin arkasında (4 mm boşluk)
+    bx = F.Rig.pelvisBackX - 0.004;
+    wy = F.hz + max(abs([F.Rig.barY.thigh_R F.Rig.barY.thigh_L]));
+end
+H.exo(end+1) = box(H.pel,[bx-0.05 bx],[-wy wy],[0.02 0.10],metal,1);
+H.exo(end+1) = box(H.pel,[bx-0.12 bx-0.05],[-0.12 0.12],[0.00 0.16],[0.20 0.25 0.35],1);   % batarya/elektronik
+sides = [-1 1];  sdn = 'RL';                                 % R: -Y, L: +Y
 for s = 1:2
-    y0 = sides(s)*F.hz;  yo = sides(s)*X.LateralOffset;
+    y0 = sides(s)*F.hz;  yo = sides(s)*X.LateralOffset;  yoS = yo;
+    cT = circCuff(-0.45*B.Lt, 0.087*sc);  cS = circCuff(-0.40*B.Ls, 0.062*sc);
+    if useMesh                                               % çubuk ofseti ve manşet elipsi deri kesitinden
+        yo = F.Rig.barY.(['thigh_' sdn(s)]);  yoS = F.Rig.barY.(['shank_' sdn(s)]);
+        cT = F.Rig.cuff.(['thigh_' sdn(s)]);  cS = F.Rig.cuff.(['shank_' sdn(s)]);
+    end
     th = hgtransform('Parent',H.pel);  sh = hgtransform('Parent',th);  ft = hgtransform('Parent',sh);
     th.UserData = [0 y0 0];  sh.UserData = [0 0 -B.Lt];  ft.UserData = [0 0 -B.Ls];
     H.th(s) = th;  H.sh(s) = sh;  H.ft(s) = ft;
     % insan bacağı (bacak çerçevesinde: Y = 0 bacak ekseni; çerçeve zaten [0 y0 0] ötelenmiş)
+    if ~useMesh
     H.human(end+1) = tube(th,[0 0 0],B.Lt,0.075*sc,0.075*sc,pants,aH);
     H.human(end+1) = tube(sh,[0 0 0],B.Ls,0.05*sc,0.05*sc,pants,aH);
     H.human(end+1) = box(ft,[B.heelX B.mtpX+0.04],[-0.045 0.045],[B.soleZ -0.02],shoe,0.6);
@@ -145,16 +184,19 @@ for s = 1:2
     H.human(end+1) = ellip(th,[0 0 0],[1 1 1]*0.075*sc,pants,aH);
     H.human(end+1) = ellip(sh,[0 0 0],[1 1 1]*0.05*sc,pants,aH);
     H.human(end+1) = ellip(ft,[0 0 0],[1 1 1]*0.045*sc,skin,aH);
+    end
     % dış iskelet: dış yanda çubuklar (yo), manşetler, aktüatörler, ayak plakası
     H.exo(end+1) = cylY(H.pel,[0 y0+yo 0],0.05,0.05,motor);                 % kalça aktüatörü (pelvis çerçevesi)
     H.exo(end+1) = box(th,[-0.015 0.015],yo+[-0.01 0.01],[-B.Lt 0],metal,1);
-    H.exo(end+1) = cuffRing(th,[0 0 -0.45*B.Lt],0.087*sc,0.05,cuff);
-    H.exo(end+1) = cylY(sh,[0 yo 0],0.045,0.05,motor);                      % diz aktüatörü
-    H.exo(end+1) = box(sh,[-0.015 0.015],yo+[-0.01 0.01],[-B.Ls 0],metal,1);
-    H.exo(end+1) = cuffRing(sh,[0 0 -0.40*B.Ls],0.062*sc,0.05,cuff);
-    H.exo(end+1) = cylY(ft,[0 yo 0],0.04,0.045,motor);                      % bilek aktüatörü
+    H.exo(end+1) = cuffRing(th,cT,0.05,cuff);
+    H.exo(end+1) = cuffLink(th,cT,yo,metal);                                % manşet -> çubuk bağlantısı
+    H.exo(end+1) = cylY(sh,[0 yoS 0],0.045,0.05,motor);                     % diz aktüatörü
+    H.exo(end+1) = box(sh,[-0.015 0.015],yoS+[-0.01 0.01],[-B.Ls 0],metal,1);
+    H.exo(end+1) = cuffRing(sh,cS,0.05,cuff);
+    H.exo(end+1) = cuffLink(sh,cS,yoS,metal);
+    H.exo(end+1) = cylY(ft,[0 yoS 0],0.04,0.045,motor);                     % bilek aktüatörü
     H.exo(end+1) = box(ft,[B.heelX B.mtpX],[-0.055 0.055],B.soleZ+[-0.012 0],metal,1);
-    H.exo(end+1) = box(ft,[-0.015 0.015],yo+[-0.01 0.01],[B.soleZ 0],metal,1);
+    H.exo(end+1) = box(ft,[-0.015 0.015],yoS+[-0.01 0.01],[B.soleZ 0],metal,1);
 end
 % --- zemin ---
 H.floor = hgtransform('Parent',ax);  H.lines = gobjects(0);
@@ -178,6 +220,7 @@ switch F.Floor
         box(H.floor,[-1.2 1.2],[-0.7 0.7],[fz-0.05 fz],[0.72 0.72 0.70],1);
 end
 axis(ax,'equal');  grid(ax,'on');  view(ax,[-38 16]);
+if strcmp(F.Name,'Merdiven_Inme'), view(ax,[40 16]); end    % inişte arkadaki sahanlık bacakları kapatmasın: önden-yandan
 xlabel(ax,'x ileri (m)');  ylabel(ax,'y sol (m)');  zlabel(ax,'z (m)');
 light(ax,'Position',[1 -2 3]);  light(ax,'Position',[-2 2 2]);  lighting(ax,'gouraud');
 H.zlim = [fz-0.15, max(F.pel(2,:)) + 0.95*sc];
@@ -188,7 +231,12 @@ function frame(H, F, k)
 k = max(1, min(F.N, k));
 p = F.pel(:,k);
 H.pel.Matrix = makehgtform('translate',[p(1) 0 p(2)],'yrotate',-p(3));
-H.tor.Matrix = makehgtform('translate',H.tor.UserData,'yrotate',-F.trunkRel(k));
+if ~isempty(H.tor), H.tor.Matrix = makehgtform('translate',H.tor.UserData,'yrotate',-F.trunkRel(k)); end
+if ~isempty(H.mesh)
+    T = Human_Mesh_Rig('frames', F.Rig, p, F.q(:,k), F.trunkRel(k), F.trunkWorld(k));
+    [V, VN] = Human_Mesh_Rig('pose', F.Rig, T);              % normaller elle: otomatik hesap ~3 kat yavaş
+    set(H.mesh,'Vertices',V,'VertexNormals',VN);
+end
 for s = 1:2
     j = 3*(s-1);
     H.th(s).Matrix = makehgtform('translate',H.th(s).UserData,'yrotate',-F.q(j+1,k));
@@ -203,6 +251,8 @@ switch F.Floor
             set(H.lines(i),'XData',[x x] + 0*p(1));
         end
         cx = 0;
+    case 'flat'                                            % yerinde hareket: sabit kamera (eksen ayarı yok, daha hızlı)
+        cx = median(F.pel(1,:));
     otherwise
         cx = p(1);
 end
@@ -210,7 +260,10 @@ zl = H.zlim;
 if strcmp(F.Floor,'stairs')                             % merdivende kamera pelvisle iner/çıkar; alt sınır ayaktan
     zl = [min([F.heel([2 4],k); F.toe([2 4],k)]) - 0.40, p(2) + H.zlim(2) - max(F.pel(2,:))];
 end
-set(H.ax,'XLim',cx + [-0.9 0.9],'YLim',[-0.7 0.7],'ZLim',zl);
+xl = cx + [-0.9 0.9];                                    % yalnız değişince ayarla (her ayar yeniden düzen)
+if any(abs(H.ax.XLim - xl) > 1e-3) || any(abs(H.ax.ZLim - zl) > 1e-3)
+    set(H.ax,'XLim',xl,'YLim',[-0.7 0.7],'ZLim',zl);
+end
 end
 
 % =============================================================================================
@@ -239,9 +292,20 @@ function h = cylY(par, c, r, w, col)
 h = surface(c(1) + xc, c(2) + (zc - 0.5)*w*sign(c(2) + eps), c(3) + yc, 'Parent', par, 'FaceColor', col, ...
     'EdgeColor', 'none', 'FaceLighting', 'gouraud', 'AmbientStrength', 0.5);
 end
-function h = cuffRing(par, c, r, hgt, col)
-[xc, yc, zc] = cylinder(r, 24);
-h = surface(c(1) + xc, c(2) + yc, c(3) + (zc - 0.5)*hgt, 'Parent', par, 'FaceColor', col, ...
-    'EdgeColor', 'none', 'FaceAlpha', 0.9, 'FaceLighting', 'gouraud');
+function cf = circCuff(z, r)
+th = linspace(-pi, pi, 73)';  th(end) = [];
+cf = struct('c',[0 0],'z',z,'th',th,'r',r*ones(size(th)));
+end
+function h = cuffRing(par, cf, hgt, col)
+% manşet: kesit profili cf (Human_Mesh_Rig: deri zarfı + 4 mm; yoksa daire), yükseklik hgt
+th = [cf.th; cf.th(1)];  r = [cf.r; cf.r(1)];
+x = cf.c(1) + r.*cos(th);  y = cf.c(2) + r.*sin(th);
+h = surface([x x]', [y y]', cf.z + [-1; 1]*hgt/2*ones(1,numel(th)), 'Parent', par, 'FaceColor', col, ...
+    'EdgeColor', 'none', 'FaceAlpha', 0.95, 'FaceLighting', 'gouraud');
+end
+function h = cuffLink(par, cf, yo, col)
+% manşetin dış yanından çubuğa yatay bağlantı plakası
+y = cf.c(2) + cf.r.*sin(cf.th);  ye = sign(yo)*max(sign(yo)*y);
+h = box(par, cf.c(1) + [-0.012 0.012], sort([ye yo]), cf.z + [-0.015 0.015], col, 1);
 end
 function s = onoff(tf), if tf, s = 'on'; else, s = 'off'; end, end

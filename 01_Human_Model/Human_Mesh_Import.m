@@ -14,17 +14,20 @@ function M = Human_Mesh_Import(daeFile, varargin)
 
 p = inputParser;
 addParameter(p,'Rebuild',false);  addParameter(p,'TargetTris',20000);  addParameter(p,'Cache','');
+addParameter(p,'Skip',{'eyebrow'});                 % çizilmeyen parçalar (ad öneki): kaş alfa dokulu, nokta gibi görünüyor
+addParameter(p,'Flat',struct('highpolyeyes',[0.30 0.24 0.20]));  % düz renkle çizilen parçalar
 if nargin < 1 || isempty(daeFile)
     daeFile = fullfile(fileparts(fileparts(mfilename('fullpath'))),'data','human_male_175','exports.dae');
 end
 parse(p,varargin{:});  o = p.Results;
+VERSION = 3;                                 % önbellek biçimi (3: medyan renk + komşu medyanı, kaş yok, düz göz)
 cacheFile = o.Cache;
 if isempty(cacheFile), cacheFile = fullfile(fileparts(daeFile),'human_mesh_cache.mat'); end
 if ~o.Rebuild && isfile(cacheFile)
     d = dir(daeFile);  c = dir(cacheFile);
     if c.datenum >= d.datenum
         S = load(cacheFile,'M');
-        if isfield(S.M,'TargetTris') && S.M.TargetTris == o.TargetTris, M = S.M; return; end
+        if isfield(S.M,'Version') && S.M.Version == VERSION && S.M.TargetTris == o.TargetTris, M = S.M; return; end
     end
 end
 
@@ -39,6 +42,7 @@ nJ = numel(jn);
 
 % ---------------- parçalar ----------------
 geo = regexp(txt,'<geometry id="exports-([^"]+)Mesh"','tokens');  geo = [geo{:}];
+geo = geo(~cellfun(@(n) any(startsWith(n, o.Skip)), geo));
 dae = fileparts(daeFile);
 parts = struct('name',{},'V',{},'F',{},'C',{},'W',{},'material',{},'texture',{});
 Wbind = [];
@@ -82,6 +86,7 @@ for g = 1:numel(geo)
         texFile = fullfile(dae, strrep(im{1},'./',''));
         C = vertexColors(texFile, UV, F, FT, size(P,2));
     end
+    if isfield(o.Flat, nm), C = repmat(o.Flat.(nm), size(P,2), 1); end
     % deri ağırlıkları
     cb = regexp(txt,['<controller id="exports-' nm '-skin">.*?</controller>'],'match','once');
     jl = regexp(cb,'<IDREF_array[^>]*>([^<]*)</IDREF_array>','tokens','once');
@@ -112,7 +117,6 @@ nT = arrayfun(@(s) size(s.F,1), parts);
 keep = min(1, o.TargetTris/sum(nT));
 for i = 1:numel(parts)
     fr = keep;
-    if any(strcmp(parts(i).name,{'eyebrow009'})), fr = 1; end
     if fr < 0.999 && size(parts(i).F,1) > 400
         parts(i) = reducePart(parts(i), fr);
     end
@@ -125,7 +129,7 @@ for i = 1:numel(parts)
 end
 heads = squeeze(Wbind(1:3,4,:))';
 
-M = struct('Source',daeFile,'License','CC0 (MakeHuman 1.2 çıktısı)','Rc',Rc,'TargetTris',o.TargetTris, ...
+M = struct('Source',daeFile,'Version',VERSION,'Skipped',{o.Skip},'License','CC0 (MakeHuman 1.2 çıktısı)','Rc',Rc,'TargetTris',o.TargetTris, ...
     'parts',parts,'joints',{jn},'parent',par,'bindWorld',Wbind,'heads',heads, ...
     'segNames',{segNames},'segOfJoint',segOfJoint);
 M.nTris = sum(arrayfun(@(s) size(s.F,1), parts));
@@ -163,27 +167,37 @@ parent = parent(:);  names = names(:);
 end
 
 function C = vertexColors(texFile, UV, F, FT, nV)
-% UV ile dokudan köşe rengi: her köşe için kendisine değen üçgen köşelerinin doku rengi ortalaması.
-% Saydam (alfa < 0.5) piksellerde parçanın opak ortalama rengi kullanılır. Doku 512 px'e indirilir (yumuşatma).
+% UV ile diffuse dokudan köşe rengi (normal map kullanılmaz: yalnız <diffuse><texture>).
+% Her üçgenin içinde 28 barisentrik örnek (tam çözünürlük, yalnız UV adası içi: ada dışına taşma yok);
+% örnek, barisentrik ağırlığı en büyük köşeye atanır ve köşe rengi bu örneklerin MEDYANIdır.
+% Böylece dokudaki ince şeritler/logo (ör. tişört etek ve omuz şeridi) düşük çözünürlüklü mesh'te leke
+% oluşturmaz. Saydam pikseller (alfa < 0.5; saç) örneklerden çıkarılır.
 [I, ~, Al] = imread(texFile);
 I = im2double(I);  if size(I,3) == 1, I = repmat(I,1,1,3); end
 if isempty(Al), Al = ones(size(I,1),size(I,2)); else, Al = im2double(Al); end
-s = 512/max(size(I,1),size(I,2));
-if s < 1, I = imresize(I,s,'box');  Al = imresize(Al,s,'box'); end
 [h, w, ~] = size(I);
 op = Al > 0.5;  if ~any(op(:)), op(:) = true; end
 mc = [mean(I(:,:,1).*op,'all') mean(I(:,:,2).*op,'all') mean(I(:,:,3).*op,'all')]/mean(op(:));
-uv = UV(:, FT(:));                                              % köşe başına
-col = min(w, max(1, round(mod(uv(1,:),1)*(w-1)) + 1));
-row = min(h, max(1, round((1 - mod(uv(2,:),1))*(h-1)) + 1));
+n = 6;  [i1, i2] = meshgrid(0:n);  k = i1 + i2 <= n;
+bc = [i1(k) i2(k) n - i1(k) - i2(k)]'/n;                          % 3 x 28
+nT = size(F,1);
+u = reshape(UV(1,FT'),3,nT);  v = reshape(UV(2,FT'),3,nT);      % 3 x nT
+us = bc'*u;  vs = bc'*v;                                          % nS x nT
+[~, kv] = max(bc,[],1);                                           % örneğin sahibi köşe
+own = F(:,kv)';                                                   % nS x nT köşe indisi
+col = min(w, max(1, round(mod(us(:),1)*(w-1)) + 1));
+row = min(h, max(1, round((1 - mod(vs(:),1))*(h-1)) + 1));
 li = sub2ind([h w], row, col);
-c = [I(li) ; I(li + h*w) ; I(li + 2*h*w)]';
-a = Al(li)';
-c(a < 0.5,:) = repmat(mc, nnz(a < 0.5), 1);
-vi = F(:);
-C = zeros(nV,3);
-for k = 1:3, C(:,k) = accumarray(vi, c(:,k), [nV 1], @mean, NaN); end
+c = [I(li) I(li + h*w) I(li + 2*h*w)];
+ok = Al(li) > 0.5;
+C = nan(nV,3);
+for q = 1:3, C(:,q) = accumarray(own(ok), c(ok,q), [nV 1], @median, NaN); end
 bad = any(isnan(C),2);  C(bad,:) = repmat(mc, nnz(bad), 1);
+% bir geçiş 1-halka komşu medyanı: tek köşeye düşen küçük desenler (logo) bastırılır
+E = unique(sort([F(:,[1 2]); F(:,[2 3]); F(:,[3 1])],2),'rows');
+E = [E; fliplr(E); repmat((1:nV)',1,2)];
+C0 = C;
+for q = 1:3, C(:,q) = accumarray(E(:,1), C0(E(:,2),q), [nV 1], @median); end
 end
 
 function P = reducePart(P, fr)

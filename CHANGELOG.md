@@ -305,3 +305,31 @@
 - Yeni: `Human_Mesh_Segments.m`: 137 eklem 13 segmente eşleniyor (pelvis, gövde alt/üst, uyluk/baldır/ayak ×2, üst kol/ön kol ×2). Yüz kemikleri gövde üstüyle katı hareket ediyor.
 - Doğrulama: `06_Results/20261211_m4/mesh_bind_pose.png` (bind pose, önden ve yandan). Ağırlık toplamları 1; checkcode uyarısız.
 - Not: Mesh'te kalça eklemleri ±0.11 m, ayaklar ±0.20 m (A duruşu).
+
+## 2026-12-10 – M4-görsel adım 3–5: iskelete bağlama, skinning, Exo_Scene, manşet yerleşimi
+- Düzeltme (kullanıcı geri bildirimi, `mesh_bind_pose.png`):
+  - Yüzdeki siyah noktalar mesh'ten değil, test çiziminde eklem başlarının işaretlenmesinden geliyordu.
+  - Karar: kaş mesh'i yine de çizilmiyor (`Skip`); gözler düz renk (`Flat`).
+  - Tişörtteki turuncu lekeler dokunun gerçek etek/omuz şeritleri ve logosuydu. Yalnız diffuse doku kullanılıyor (normal map değil); UV yerleşimi doğrulandı.
+  - Köşe rengi artık şöyle hesaplanıyor: tam çözünürlükte üçgen içi 28 örnek → köşe başına medyan → bir geçiş 1-halka komşu medyanı. Alfa < 0.5 örnekler dışlanıyor; UV adası dışına taşma yok. Sonuç: `mesh_bind_pose_v2.png`. Önbellek sürümü 3.
+- Yeni: `01_Human_Model/Human_Mesh_Rig.m` (`rig`, `frames`, `pose`):
+  - 13 segment, linear blend skinning.
+  - Uyluk/baldır ekseni düşeye hizalanıyor (mesh'teki 7.3° abdüksiyon kaldırılıyor); eksenel ölçek simülasyondaki `Lt`/`Ls`.
+  - Ayak: toe-out kaldırılıyor; taban `B.soleZ`'ye, topuk-parmak uzunluğu `mtpX+0.04-heelX`'e ölçekleniyor.
+  - Gövde eğimi alt ve üst gövdeye %50/%50 bölünüyor.
+  - Kollar yalnız görsel: A duruşundan indiriliyor, karşı bacakla salınıyor, öne eğilmede düşey sarkıyor.
+  - Ölçek: boy `sc = D.Height/mesh boyu`, kesit `g = sqrt((m/h)/(75/1.75))` (VARSAYIMSAL, yalnız görsel).
+  - Normaller elle hesaplanıyor; poz başına yaklaşık 2 ms.
+- `07_GUI/Exo_Scene.m`:
+  - İnsan tek bir patch (19994 üçgen) olarak çiziliyor; mesh yüklenemezse eski yuvarlak segmentler çiziliyor.
+  - Kalça yarı aralığı yalnız görselde mesh'ten alınıyor (0.109 m; simülasyon değişmedi).
+  - Manşetler deri kesitinin dışbükey zarfı + 4 mm; manşetten çubuğa bağlantı plakası eklendi.
+  - Çubuklar deriden 10 mm dışarıda; kemer kalçanın 4 mm arkasında.
+  - Eksen sınırları yalnız değişince ayarlanıyor; düz zeminde kamera sabit.
+  - Merdiven inişi önden-yandan gösteriliyor (arkadaki sahanlık bacakları kapatıyordu).
+  - Yedek: `_backup/20261210/asama19_mesh/`.
+- Yeni test: `test_m4_mesh` 20/20 PASS. Her hareket için 4 kare: `06_Results/20261211_m4/mesh_*.png`.
+  - Manşet batması 0 mm; çevre medyan boşluğu en fazla 4.3 mm.
+  - Çubuk–deri boşluğu 10 mm; taban–zemin ≥ −1 cm (ölçülen +7.4 mm).
+  - Hız (görünmez figure): yürüme 41 fps, çömelme 44 fps. Arayüzde elle doğrulanmalı.
+- Regresyon: smoke 21/21, `test_stairs_geometry` 10/10, checkcode temiz.
