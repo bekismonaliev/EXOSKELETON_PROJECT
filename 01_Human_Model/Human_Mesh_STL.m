@@ -3,12 +3,14 @@ function S = Human_Mesh_STL(D, varargin)
 %   S = Human_Mesh_STL(D)                  D: Human_Parameters; çıktı data/human_male_175/stl/h<cm>_m<kg>/
 %   S = Human_Mesh_STL(D, 'Rebuild', true)
 %
-%   Yöntem: mesh Human_Mesh_Rig ile NÖTR pozda (q = 0, gövde dik, kollar yanda) LBS ile poz verilir;
+%   Yöntem: mesh Human_Mesh_Rig ile NÖTR pozda (q = 0, gövde dik; kollar 'rest' dinlenme pozunda: yanda,
+%   7° abdüksiyon, dirsek 17°) LBS ile poz verilir;
 %   her üçgen ağırlık toplamı en büyük segmente atanır ve o segmentin simülasyon çerçevesine taşınır.
 %   Gruplar (build_exo_bilateral çerçeveleri):
 %     HAT      : pelvis + gövde alt/üst + kollar  -> Pelvis_Tilt çerçevesi (kalça merkezi)
 %     R/L_Thigh, R/L_Shank, R/L_Foot            -> ilgili Revolute eklem çerçevesi (proksimal eklem)
-%   Her grup malzemeye göre ayrı STL (ten, saç, göz, tişört, pantolon, ayakkabı) ve ortalama (medyan) renk;
+%   Her grup malzemeye göre ayrı STL (ten, saç, göz, tişört, pantolon, ayakkabı); renk malzemenin tüm mesh'teki
+%   medyanı (segment sınırında aynı malzeme aynı tonda);
 %   File Solid'ler 1 mg nokta kütleli (yalnız görsel): KÜTLE VE ATALET Inertia bloklarındadır, DEĞİŞMEZ.
 %   Eksen dönüşümü: sahne (X ileri, Y sol, Z yukarı) -> Simscape (x ileri, y yukarı, z sağa): [X, Z, -Y].
 %   Kalça yarı aralığı: Simscape eklemi OpenSim hz'de (dinamik), mesh bacağı mesh kalçasında (görsel).
@@ -21,13 +23,13 @@ outDir = fullfile(root,'data','human_male_175','stl',sprintf('h%03d_m%03d',round
 man = fullfile(outDir,'manifest.mat');
 if ~p.Results.Rebuild && isfile(man)
     L = load(man,'S');
-    if isfield(L.S,'Version') && L.S.Version == 1, S = L.S; return; end
+    if isfield(L.S,'Version') && L.S.Version == 3, S = L.S; return; end
 end
 if ~isfolder(outDir), mkdir(outDir); end
 
 M = Human_Mesh_Import();  B = OpenSim_Body_Model(D);  X = Exo_Parameters(B);
 R = Human_Mesh_Rig('rig', M, B, D, X);
-T0 = Human_Mesh_Rig('frames', R, [0;0;0], zeros(6,1), 0, 0);
+T0 = Human_Mesh_Rig('frames', R, [0;0;0], zeros(6,1), 0, 0, 'rest');
 V = Human_Mesh_Rig('pose', R, T0);
 hzSim = 0.0855522*B.LengthScale;  dz = R.hz - hzSim;            % bacak görsellerinin z kayması (sağ +, sol -)
 
@@ -76,8 +78,9 @@ for g = 1:numel(groups)
         Fn = reshape(ic, size(Fg));
         file = fullfile(outDir, sprintf('%s_%s.stl', G, mt{1}));
         stlwrite(triangulation(Fn, Vs(u,:)), file, 'binary');
+        um = unique(R.F(strcmp(mat,mt{1}),:));                    % renk: malzemenin TÜM mesh'teki medyanı
         solids(end+1) = struct('group',G,'material',mt{1},'file',file, ...
-            'color',median(R.C(u,:),1),'nTris',size(Fn,1)); %#ok<AGROW>
+            'color',median(R.C(um,:),1),'nTris',size(Fn,1)); %#ok<AGROW>
     end
 end
 
@@ -95,10 +98,20 @@ for k = 1:2
         ex.cuffFile.(nm) = file;
     end
 end
-ex.beltX = R.pelvisBackX - 0.004 - 0.025;                      % kemer merkezi (genişlik 0.05), derinin 4 mm arkası
-ex.boxX = R.pelvisBackX - 0.004 - 0.05 - 0.035;               % sırt kutusu merkezi (genişlik 0.07)
-ex.wy = R.hz + max(abs([R.barY.thigh_R R.barY.thigh_L]));
-S = struct('Version',1,'Dir',outDir,'D',D,'solids',solids,'exo',ex,'nTris',sum([solids.nTris]), ...
+ex.wy = R.hz + max(abs([R.barY.thigh_R R.barY.thigh_L]));       % kalça motoru merkezinin |z|'si (Simscape)
+% kemer: bel kesiti (tişört dahil) zarfı + 6 mm, kalınlık 6 mm (Exo_Scene ile aynı); pelvis çerçevesi
+bf = R.belt;  ex.beltFile = fullfile(outDir,'belt.stl');
+writeCuff(bf, 0.006, R.beltH, 0, ex.beltFile);
+xo = bf.c(1) + (bf.r + 0.006).*cos(bf.th);  yo = bf.c(2) + (bf.r + 0.006).*sin(bf.th);
+xbk = min(xo);  ztop = bf.z + R.beltH/2;
+ex.box = struct('center',[xbk-0.035 bf.z 0],'dims',[0.07 0.14 0.24]);          % kemerin arka yüzüne bağlı
+zSide = [-min(yo) -max(yo)];                                      % Simscape z: sağ (+), sol (-) kemer yanı
+zA = [ex.wy -ex.wy];
+for k = 1:2                                                       % kemer yanından kalça motoruna dikey plaka
+    ex.link(k) = struct('center',[0 (ztop - 0.01)/2 (zSide(k) + zA(k))/2], ...
+        'dims',[0.04 ztop + 0.01 abs(zA(k) - zSide(k))]);
+end
+S = struct('Version',3,'Dir',outDir,'D',D,'solids',solids,'exo',ex,'nTris',sum([solids.nTris]), ...
     'Note','Yalnız görsel; kütle/atalet OpenSim_Body_Model ve Exo_Parameters (VARSAYIMSAL).');
 save(man,'S');
 end

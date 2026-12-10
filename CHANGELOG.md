@@ -352,3 +352,30 @@
   - `M3_closed_loop` ve `M3_exo_mass` sayıları 20:11 koşusuyla en fazla 1.1e-6 göreli farkla aynı. Fark, görsel 1 mg nokta kütlelerinin sayısının değişmesinden geliyor.
   - Log: `06_Results/log_20261210_stl_val.txt`. Ön izleme: `06_Results/20261211_m4/simscape_stl_preview.png`.
   - Mechanics Explorer batch modunda açılmadığı için görünüm elle doğrulanmalı.
+
+## 2026-12-10 – Son görsel düzeltmeler (özellik dondurmadan önce)
+Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katman ve kütlesiz File Solid'ler değişti.
+- (1) Kollar (`Human_Mesh_Rig`, `armMode`):
+  - Önce dinlenme pozu: üst kol A duruşundan gövde yanına (omuz abdüksiyonu 7°). Dirsek, bind pose'daki bükülmeden (düzlemi korunarak) hedef açıya getiriliyor; el ön kolla katı.
+  - Salınım bu pozun üstüne ekleniyor:
+    - yürüme: 0.45 × (karşı kalça − aynı kalça), ±20°; dirsek 17° + 0.4 × öne salınım
+    - merdiven: 0.25 × (aynı fark), ±10°; dirsek 20°
+    - çömelme: öne 0.45 × ortalama diz fleksiyonu (en çok 60°, denge); dirsek 20°
+    - eğilme: sarkık; dirsek 8°
+  - Gövde eğiminin %90'ı telafi ediliyor. Simscape STL'leri `rest` pozunda (dirsek 17°).
+- (2) Kemer (`Exo_Scene`, `Human_Mesh_STL`, `build_exo_bilateral`):
+  - Kemer artık bel kesitinin (tişört dahil; kollar ve bacaklar hariç) dışbükey zarfı + 6 mm olan bir halka, kalça merkezinin 3–9 cm üstünde.
+  - Bel bandındaki deri ve tişört köşeleri pelvise bağlandı (bandın 4 cm üstüne kadar yumuşak geçiş). Böylece gövde eğilince kemer batmıyor ve açılmıyor.
+  - Sırt kutusu kemerin arka yüzüne bağlı; kemerin yanından kalça motoruna dikey plaka eklendi. Simscape'te `belt.stl` ve tuğlalar kullanılıyor.
+- (3) Taban boşluğu: zemin yalnız çizimde, yerdeki ayağın mesh tabanı ile simülasyon tabanı arasındaki medyan fark kadar (−1 mm) kaydırılıyor (`F.floorVisDz`). Arayüz ve Mechanics Explorer zemini (`floorRows`) için geçerli. Basamak uydurması ve `F.floorZ` değişmedi.
+- Hata düzeltmesi (önceden vardı, yalnız görsel): `Exo_Scene` düz zemin ve koşu bandında `F.floorZ = min([F.heel(:); F.toe(:)])` topuk/parmak dizilerinin x satırlarını da katıyordu. Artık yalnız düşey satırlar kullanılıyor. Merdiven etkilenmiyordu.
+- (4) Simscape renkleri:
+  - Mesh File Solid'leri gelişmiş görsel özelliklerle çiziliyor: ortam rengi = renk, öz ışıma = 0.30 × renk, düşük parlaklık.
+  - Malzeme rengi artık tüm mesh'teki medyan; ayakkabının bilekteki parçası ayakla aynı tonda.
+  - Mechanics Explorer batch modunda açılmadığı için ton elle doğrulanmalı.
+- Testler:
+  - `test_m4_mesh` 33/33 (yeni: kemer batması 0 mm, medyan boşluk ≤ 10 mm; yerdeki ayakta taban boşluğu medyanı ≤ 3 mm; itme anında batma ≤ 6 mm).
+  - smoke 21/21, `test_stairs_geometry` 10/10, `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11.
+  - `M3_closed_loop` önceki koşuyla birebir aynı (göreli fark 0), `M3_exo_mass` 1.7e-12. checkcode temiz.
+  - Log: `06_Results/log_20261210_gorsel_son.txt`. Kareler: `06_Results/20261211_m4/mesh_*.png`, `simscape_stl_preview.png`.
+- Yedek: `_backup/20261210/asama21_gorsel_son/`.
