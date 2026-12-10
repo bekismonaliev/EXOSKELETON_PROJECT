@@ -169,3 +169,17 @@
 - Karar (sonuçtan SONRA): Merdiven inişindeki 6.5 cm batma "BİLGİ / bilinen sınırlama" olarak raporlanıyor. Kaynak M2 iniş kinematiği: duruş ayağı yaklaşık 30° burun aşağı.
 - Test: `test_m4_gui` 6/6 PASS, 1 BİLGİ; smoke 21/21; checkcode uyarısız.
 - Yedek: `_backup/20261210/asama9_m4/`.
+
+## 2026-12-10 – M5: kontrolcü karşılaştırması, destek taraması, optimizasyon
+- Eklendi:
+  - `run_m5_results.m`: A, B, C, W bölümleri ve P (CSV'den yeniden çizim).
+  - `docs/M5_Results.md`.
+  - `Simscape_Simulation_Manager` / `Simscape_Controller_Step`: `GainScale` seçeneği.
+- Karar: Optimizasyon sayısal çekirdekte (Simscape farkı ≤ %2.1), en iyi noktalar Simscape'te doğrulanıyor. J ağırlıkları eşit (önerilen seçenek); ağırlık duyarlılığı ayrıca raporlanıyor.
+- Sonuç (simülasyon):
+  - Sağlıklı senaryoda dört kontrolcü pratikte aynı (ileri besleme baskın).
+  - Zayıf senaryoda MPC en düşük enerjiyi veriyor, ama yürüme ve merdivende hiçbir kontrolcü RMSE ≤ 2° koşulunu sağlamıyor.
+  - Destek > %60'ta efor azalması bilek tork limiti yüzünden doyuyor.
+  - PSO ve GA aynı optimuma yakınsadı (a %33, g ≈ 3.3; J 0.79, Simscape kütleli 0.93).
+- Not: İlk grafiklerde renkler siyah çıktı (onaltılı sabitler `uint8`). `double` ile düzeltildi; grafikler CSV'lerden yeniden çizildi.
+- Yedek: `_backup/20261210/asama10_m5/`.

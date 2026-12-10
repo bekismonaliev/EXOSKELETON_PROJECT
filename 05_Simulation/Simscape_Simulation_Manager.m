@@ -20,6 +20,7 @@ function R = Simscape_Simulation_Manager(D, motion, controller, duration, assist
 %             Yalnız kapalı çevrim modeline eklenir; tau_serbest kütlesiz insan bacağından hesaplanır, bu yüzden
 %             dış iskeletin ağırlığı ve ataleti kontrolcü + insan tarafından taşınması gereken ek yüktür.
 %             Sayısal çekirdekte karşılığı yoktur (çapraz doğrulama için false).
+%          .GainScale (varsayılan 1): geri besleme ölçeği tc -> g*tc (M5 optimizasyonu)
 %          .Visualize (varsayılan false): true ise koşu Mechanics Explorer'da açılır (M4 arayüz düğmesi).
 %          .Rebuild (varsayılan false): modeli zorla yeniden kur. D veya ExoMass değişince kendiliğinden kurulur.
 %   Simülasyon sonucu; insan, motor ve kazanç değerleri varsayımsaldır.
@@ -30,6 +31,7 @@ if ~isfield(sopts,'Dt'), sopts.Dt = 1e-4; end
 if ~isfield(sopts,'Rebuild'), sopts.Rebuild = false; end
 if ~isfield(sopts,'ExoMass'), sopts.ExoMass = true; end
 if ~isfield(sopts,'Visualize'), sopts.Visualize = false; end
+if ~isfield(sopts,'GainScale'), sopts.GainScale = 1; end
 persistent builtKey
 if isempty(builtKey), builtKey = struct('ID','','CL',''); end
 key = sprintf('%.6g_', D.Mass, D.ThighR, D.ShankR, D.ThighL, D.ShankL);
@@ -91,7 +93,7 @@ assignin('base','refIn',[ts' qf' dqf' tbf' dload']);
 vars = struct('clKh',Kh,'clDh',Dh,'clFF',ffH,'clC',c,'clTc',Tc,'clq0',q0,'cldq0',dq0,'clLim',cfg.AngleLimitsDeg);
 fn = fieldnames(vars);
 for i = 1:numel(fn), assignin('base',fn{i},vars.(fn{i})); end
-Simscape_Controller_Step('init', controller, assist, limits, J, Tc, o.ExoOn);
+Simscape_Controller_Step('init', controller, assist, limits, J, Tc, o.ExoOn, sopts.GainScale);
 stable = true;  msg = '';
 try
     so = sim('Exo_Bilateral_M3_CL','StopTime',num2str(duration),'SrcWorkspace','base','ReturnWorkspaceOutputs','on');
