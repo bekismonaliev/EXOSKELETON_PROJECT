@@ -2,11 +2,14 @@ function report = test_regression_none(mode)
 %TEST_REGRESSION_NONE  HumanModel='none' sonuçlarının değişmediğini doğrular.
 %   test_regression_none('baseline')  mevcut kodla tüm hareket x kontrolcü sonuçlarını kaydeder
 %   test_regression_none('check')     güncel kodla yeniden koşar, kayıtla isequaln karşılaştırır
-%   Karşılaştırma yalnız temel çizgide var olan alanlar üzerindedir (yeni alanlar yok sayılır).
+%   Karşılaştırma yalnız temel çizgide var olan alanlar üzerindedir, iç içe yapılarda da
+%   (yeni alanlar yok sayılır). Koşular dişli oranı N = 1, eta_g = 1 ile yapılır: bu, dişli
+%   eklenmeden önceki motor modeline bit bit eşdeğer olmalıdır (10.12.2026).
 %   Kayıt: 06_Results\20261210_opensim\regression_baseline_none.mat
 
 if nargin < 1, mode = 'check'; end
 cfg = setup_project();
+cfg.Motor.GearRatio = 1;  cfg.Motor.GearEff = 1;
 outDir = fullfile(cfg.Root,'06_Results','20261210_opensim');
 if ~isfolder(outDir), mkdir(outDir); end
 file = fullfile(outDir,'regression_baseline_none.mat');
@@ -37,11 +40,7 @@ switch lower(mode)
         n = numel(B);  Motion = cell(n,1);  Controller = cell(n,1);  Status = cell(n,1);  Detail = cell(n,1);
         for k = 1:n
             Motion{k} = B(k).Motion;  Controller{k} = B(k).Controller;
-            old = B(k).R;  new = res(k).R;
-            f = fieldnames(old);  bad = {};
-            for m = 1:numel(f)
-                if ~isfield(new,f{m}) || ~isequaln(old.(f{m}), new.(f{m})), bad{end+1} = f{m}; end %#ok<AGROW>
-            end
+            bad = diffFields(B(k).R, res(k).R, '');
             if isempty(bad), Status{k} = 'PASS'; Detail{k} = 'birebir aynı';
             else, Status{k} = 'FAIL'; Detail{k} = strjoin(bad,','); end
         end
@@ -51,5 +50,21 @@ switch lower(mode)
         if any(~strcmp(Status,'PASS')), error('test_regression_none:fail','Regresyon FAIL'); end
     otherwise
         error('test_regression_none:mode','mode: baseline | check');
+end
+end
+
+function bad = diffFields(old, new, prefix)
+% Temel çizgideki her alanı (iç içe yapılar dahil) isequaln ile karşılaştırır.
+bad = {};
+f = fieldnames(old);
+for m = 1:numel(f)
+    name = [prefix f{m}];
+    if ~isfield(new, f{m})
+        bad{end+1} = name; %#ok<AGROW>
+    elseif isstruct(old.(f{m})) && isscalar(old.(f{m})) && isstruct(new.(f{m}))
+        bad = [bad diffFields(old.(f{m}), new.(f{m}), [name '.'])]; %#ok<AGROW>
+    elseif ~isequaln(old.(f{m}), new.(f{m}))
+        bad{end+1} = name; %#ok<AGROW>
+    end
 end
 end

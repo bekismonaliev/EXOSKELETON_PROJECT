@@ -14,7 +14,8 @@ function varargout = Human_Torque_Model(op, varargin)
 %   'offline': plant değişmez; tau_h = tau_bio - tau_exo koşudan sonra hesaplanır.
 %   'simulate' (closed_loop): insan plant içindedir.
 %      J·q̈ = tau_h + tau_exo − d(t) − c·q̇,   d = tau_bio − J·q̈_ref − c·q̇_ref   (sanal çevre yükü, c = 0.7)
-%      tau_exo = sat(tc + assist·tau_bio, cfg.TorqueLimits)   (kontrol periyodunda ZOH; tc geri besleme, assist ile ölçeklenmez)
+%      tau_exo = sat(tc + assist·tau_bio, cfg.TorqueLimits)   (o.ControlPeriod'da ZOH, varsayılan 1 ms;
+%                                                             tc geri besleme, assist ile ölçeklenmez)
 %      tau_h   = (1−assist)·ffAcc·tau_bio − Kh·e − Dh·ė        (ExoOn=false: tau_exo = 0, ileri besleme ffAcc·tau_bio)
 %      Kh = KhScale·stiffMult·max(J·(2π f_h)², Kmin),  Dh = DhScale·2ζ·sqrt(Kh0·J)   (Kh0 = ölçeksiz Kh)
 %      Plant o.Substeps alt adımda (varsayılan 10 → 1 ms) yarı örtük Euler ile çözülür; açı limitinde
@@ -38,7 +39,8 @@ switch lower(op)
 
     case 'options'
         if nargin < 2 || isempty(varargin{1}), opts = struct(); else, opts = varargin{1}; end
-        o = struct('HumanModel','none','ExoOn',true,'KhScale',1,'DhScale',1,'Substeps',10,'HumanParams',struct());
+        o = struct('HumanModel','none','ExoOn',true,'KhScale',1,'DhScale',1,'Substeps',10, ...
+            'ControlPeriod',1e-3,'HumanParams',struct());
         f = fieldnames(opts);
         for i = 1:numel(f)
             if ~isfield(o,f{i}), error('Human_Torque_Model:opt','Bilinmeyen seçenek: %s',f{i}); end
@@ -81,6 +83,16 @@ switch lower(op)
 
     case 'simulate'
         varargout{1} = simulateClosedLoop(varargin{:});
+
+    case 'scenario'
+        % Kullanıcı senaryosu -> closed_loop seçenekleri (10.12.2026, varsayımsal).
+        %   'saglikli': Kh x1, Dh x1.   'zayif': Kh x0.2, Dh x sqrt(0.2) (sönüm oranı korunur).
+        switch lower(varargin{1})
+            case 'saglikli', s = struct('HumanModel','closed_loop','KhScale',1,'DhScale',1);
+            case 'zayif',    s = struct('HumanModel','closed_loop','KhScale',0.2,'DhScale',sqrt(0.2));
+            otherwise, error('Human_Torque_Model:scenario','Senaryo: saglikli | zayif');
+        end
+        varargout{1} = s;
 
     otherwise
         error('Human_Torque_Model:op','Bilinmeyen işlem: %s',op);
@@ -127,30 +139,35 @@ q = min(max(q,lo),hi);  dq(out0) = 0;
 Q = nan(6,N);  DQ = nan(6,N);  TE = nan(6,N);
 qF = nan(6,Nf);  dqF = nan(6,Nf);  teF = nan(6,Nf);  thF = nan(6,Nf);
 qF(:,1) = q;  dqF(:,1) = dq;
-sat = zeros(6,1);  limHits = zeros(6,1);  te = zeros(6,1);
+% Kontrol periyodu (alt adımın tam katı olmalı)
+Tc = o.ControlPeriod;  if isempty(Tc), Tc = dt; end
+nHold = round(Tc/dts);
+if nHold < 1 || abs(nHold*dts - Tc) > 1e-12
+    error('Human_Torque_Model:ControlPeriod','ControlPeriod (%.4g s) alt adımın (%.4g s) tam katı olmalı.',Tc,dts);
+end
+Tc = nHold*dts;
+
+sat = zeros(6,1);  nCtrl = 0;  limHits = zeros(6,1);  te = zeros(6,1);
 stable = true;  kEnd = N;
-for k = 1:N-1
-    i0 = idx(k);
-    Q(:,k) = q;  DQ(:,k) = dq;
-    if o.ExoOn
-        [tc,state] = ctrlFun(qf(:,i0), q, dqf(:,i0), dq, state, dt, limits, J);
-        raw = tc + assist*tbf(:,i0);
+for i = 1:Nf-1
+    rec = mod(i-1,ns) == 0;                       % kayıt anı (cfg.SampleTime ızgarası)
+    if rec, k = (i-1)/ns + 1;  Q(:,k) = q;  DQ(:,k) = dq; end
+    if o.ExoOn && mod(i-1,nHold) == 0
+        [tc,state] = ctrlFun(qf(:,i), q, dqf(:,i), dq, state, Tc, limits, J);
+        raw = tc + assist*tbf(:,i);
         te = min(max(raw,-limits),limits);
-        sat = sat + (abs(raw) > limits);
+        sat = sat + (abs(raw) > limits);  nCtrl = nCtrl + 1;
     end
-    TE(:,k) = te;
-    for s = 0:ns-1
-        i = i0 + s;
-        th = ffH*tbf(:,i) - Kh.*(q - qf(:,i)) - Dh.*(dq - dqf(:,i));
-        thF(:,i) = th;  teF(:,i) = te;
-        ddq = (te + th - dload(:,i) - c*dq)./J;
-        dq = dq + dts*ddq;
-        q  = q + dts*dq;
-        out = (q > hi) | (q < lo);
-        q = min(max(q,lo),hi);  dq(out) = 0;  limHits = limHits + out;
-        qF(:,i+1) = q;  dqF(:,i+1) = dq;
-    end
-    if ~all(isfinite([q;dq])), stable = false; kEnd = k; break; end
+    if rec, TE(:,k) = te; end
+    th = ffH*tbf(:,i) - Kh.*(q - qf(:,i)) - Dh.*(dq - dqf(:,i));
+    thF(:,i) = th;  teF(:,i) = te;
+    ddq = (te + th - dload(:,i) - c*dq)./J;
+    dq = dq + dts*ddq;
+    q  = q + dts*dq;
+    out = (q > hi) | (q < lo);
+    q = min(max(q,lo),hi);  dq(out) = 0;  limHits = limHits + out;
+    qF(:,i+1) = q;  dqF(:,i+1) = dq;
+    if ~all(isfinite([q;dq])), stable = false; kEnd = ceil(i/ns); break; end
 end
 if stable
     Q(:,N) = q;  DQ(:,N) = dq;  TE(:,N) = TE(:,N-1);
@@ -180,9 +197,9 @@ R.TorqueBioSource = src;
 R.HumanEffort = Human_Effort(thF, dqF, ts);
 R.HumanParams = P;  R.HumanParams.Kh = Kh;  R.HumanParams.Dh = Dh;
 R.HumanParams.KhScale = o.KhScale;  R.HumanParams.DhScale = o.DhScale;
-R.SatFrac = sat/(N-1);
+R.SatFrac = sat/max(nCtrl,1);
 R.LimitHitFrac = limHits/((N-1)*ns);
-R.Substeps = ns;  R.AbortStep = kEnd;
+R.Substeps = ns;  R.ControlPeriod = Tc;  R.AbortStep = kEnd;
 R.Fine = struct('Time',ts,'Q',qF,'DQ',dqF,'QRef',qf,'TorqueExo',teF,'TorqueHuman',thF,'TorqueBio',tbf);
 R.HumanModelNote = ['closed_loop: insan plant içinde; tau_bio sanal çevre yükü olarak eklendi. ' ...
     'Simülasyon sonucu; insan parametreleri (V3) varsayımsaldır.'];

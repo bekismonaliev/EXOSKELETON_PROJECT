@@ -112,6 +112,10 @@ motor.etaReg = 0.35;    % Regenerative energy recovery factor
 motor.Vmax = 48;        % V - Maximum voltage
 motor.Imax = 35;        % A - Maximum current
 
+% Dişli (10.12.2026, VARSAYIMSAL): eklem torku = GearRatio*GearEff*motor torku
+motor.GearRatio = 100;  % - dişli oranı N
+motor.GearEff = 0.9;    % - dişli verimi eta_g
+
 cfg.Motor = motor;
 
 %% 6. CONTROLLER PARAMETERS

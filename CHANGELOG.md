@@ -48,3 +48,17 @@
   - Sonuç: bu modelde insan rijitliği (Kh ~600–800 N·m/rad, kontrolcü Kp = 35) baskın, kontrolcü farkı ölçülebilir değil.
 - Gözlem: destek arttıkça insan eforu azalıyor (37.3 → 17.7 N·m), ama assist ≥ 0.6'da RMSE artıyor (0.0058 → 0.020 rad). Olası neden: bilek doyması ve ileri beslemenin ZOH olması (doğrulanmadı).
 - Çıktılar: `06_Results/20261210_opensim/HumanTorque_*_20261210_031238.csv`.
+
+## 2026-12-10 – M1 tamam: git, dişli oranlı motor, 1 ms kontrol, kullanıcı senaryoları
+- Karar: Proje git ile izleniyor. `.gitignore` içeriği: `graphify-out/cache`, `_backup`, `_to_delete`; ayrıca `.claude/settings.local.json`, `slprj/`, `*.asv`, `*.slxc`. İlk commit `72eb2aa`.
+- Karar: Motor modeline dişli eklendi, N=100, η_g=0.9 (VARSAYIMSAL). Eklem torku = N·η_g·motor torku, motor hızı = N·eklem hızı. Akım, gerilim ve kayıplar motor tarafında hesaplanıyor (`Motor_Model.m`, `setup_project.m` → `cfg.Motor.GearRatio/GearEff`). Alan yoksa N=1 kabul ediliyor; bu eski davranışla bit bit aynı.
+- Karar: closed_loop'ta kontrol periyodu 1 ms (`opts.ControlPeriod`, varsayılan 1e-3). `cfg.SampleTime` (10 ms) değişmedi; kayıt ızgarası hâlâ 10 ms.
+- Karar: Karşılaştırmada birincil ölçütler dış iskelet enerjisi ve insan RMS eforu. RMSE ≤ 2° koşul olarak uygulanıyor. Pareto, koşulu sağlayanlar içinde hesaplanıyor.
+- Karar: Kullanıcı senaryoları `saglikli` (Kh ×1, Dh ×1) ve `zayif` (Kh ×0.2). Zayıf senaryoda Dh ×√0.2 alındı, böylece sönüm oranı korunuyor (`Human_Torque_Model('scenario',...)`).
+- Eklendi: `run_human_scenarios.m`. Değişti: `test_regression_none.m`; artık dişli N=1 ile koşuyor ve iç içe yapılarda da yalnız temel çizgi alanlarını karşılaştırıyor. Yedek: `_backup/20261210/asama3_motor/`.
+- Test: regresyon `none` 32/32 birebir aynı (N=1); `run_smoke_tests` 21/21 PASS; `test_human_torque('all')` 25/25 PASS (1 ms); checkcode uyarısız.
+- Sonuç (simülasyon, OpenSim yürüme, %60 destek, 4 s; tüm parametreler varsayımsal):
+  - Dişli ile dış iskelet enerjisi ~6350 J'den ~285 J'ye düştü (0.079 Wh).
+  - Sağlıklı senaryo: dört kontrolcü de RMSE ≤ 2° (0.55°). Enerji 282.6 (MPC) – 285.7 (PID) J, insan RMS 19.40–19.43 N·m (dış iskelet kapalı: 37.6). Pareto: PID, MPC, HYBRID. Fark %1'in altında.
+  - Zayıf senaryo: MPC (2.13°) ve HYBRID (2.01°) RMSE koşulunu sağlamıyor; PID (1.993°) ve IMPEDANCE (1.993°) sınırda geçiyor. Enerji PID 319 J, IMPEDANCE 329 J. Pareto: PID, IMPEDANCE.
+- Bilinen sorun (yeni): Gerilim adımların ~%26–28'inde `Vmax = 48 V` sınırını aşıyor. Neden: Ke = 0.25 V/(rad/s), N = 100 ile uyumsuz (diz 6 rad/s → motor 600 rad/s → 150 V). Gerilim enerji formülünde kullanılmadığı için enerji bu yüzden düşük tahmin ediliyor olabilir. Motor sabitleri (Kt, Ke) N=100'e uygun bir motora göre seçilmeli. Bilinmeyen ayar olduğu için değiştirilmedi.
