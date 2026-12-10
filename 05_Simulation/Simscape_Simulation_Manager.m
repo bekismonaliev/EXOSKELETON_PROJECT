@@ -64,6 +64,7 @@ if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_ID') || ~isequal(builtKey.ID, 
     build_exo_bilateral('inverse', D, struct('Save', false));  builtKey.ID = key;
 end
 assignin('base','pelvisIn',pelvisIn);  assignin('base','qIn',[ts' qf' dqf' ddqf']);
+set_param('Exo_Bilateral_M3_ID','SimMechanicsOpenEditorOnUpdate','off');
 so = sim('Exo_Bilateral_M3_ID','StopTime',num2str(duration),'SrcWorkspace','base','ReturnWorkspaceOutputs','on');
 tt = so.get('tauOut');  tauFree = interp1(tt.Time, squeeze(tt.Data), ts)';
 if size(tauFree,1) ~= 6, tauFree = tauFree'; end
@@ -88,7 +89,9 @@ if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_CL') || ~isequal(builtKey.CL, 
     build_exo_bilateral('closed', D, struct('Save', false, 'ExoMass', sopts.ExoMass));  builtKey.CL = keyCL;
 end
 Tc = o.ControlPeriod;
+% Mechanics Explorer yalnız Visualize = true iken (arayüz düğmesi) ve yalnız bu koşu için açılır; sonra kapatılır.
 vis = {'off','on'};  set_param('Exo_Bilateral_M3_CL','SimMechanicsOpenEditorOnUpdate',vis{1 + logical(sopts.Visualize)});
+meOff = onCleanup(@() set_param('Exo_Bilateral_M3_CL','SimMechanicsOpenEditorOnUpdate','off'));
 assignin('base','refIn',[ts' qf' dqf' tbf' dload']);
 vars = struct('clKh',Kh,'clDh',Dh,'clFF',ffH,'clC',c,'clTc',Tc,'clq0',q0,'cldq0',dq0,'clLim',cfg.AngleLimitsDeg);
 fn = fieldnames(vars);
