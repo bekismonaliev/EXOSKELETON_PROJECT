@@ -104,7 +104,7 @@ try
 catch ME
     stable = false;  msg = ME.message;  so = [];
 end
-if sopts.Visualize, meSideView('Exo_Bilateral_M3_CL'); end
+% Açılış görünümü koddan ayarlanmıyor (11.12.2026: meSideView kaldırıldı; elle ayar docs/M4_GUI.md).
 st = Simscape_Controller_Step('stats');
 
 if stable
@@ -149,24 +149,6 @@ R.HumanModelNote = ['Simscape closed_loop: insan plant içinde; tau_bio sanal ç
     'ters dinamiğinden). Simülasyon sonucu; insan parametreleri (V3) varsayımsaldır.'];
 end
 
-function meSideView(mdl)
-% Mechanics Explorer açılışta yan görünüm + Fit (Karar 10.12.2026). Model x-y sagital düzlemde, yerçekimi -y:
-% 'Front' (XY düzlemine bakış) yan görünümdür. Mechanics Explorer araç çubuğunun çağırdığı iç fonksiyonlar
-% (simmechanics.sli.internal.explorer.setView / fitView, R2026b) kullanılır; belgelenmemiştir ve batch modunda
-% Explorer açılmadığından yalnız arayüzde elle doğrulanabilir. Başarısız olursa yalnız uyarı yazar.
-cb = struct('Context',struct('Object',struct('ModelName',mdl,'Name',mdl,'ExplorerId',mdl)));
-for k = 1:10                                               % Explorer simülasyondan sonra açılabilir
-    try
-        simmechanics.sli.internal.explorer.setView('Front', cb);
-        simmechanics.sli.internal.explorer.fitView(cb);
-        return;
-    catch err
-        pause(0.5);
-    end
-end
-warning('Simscape_Simulation_Manager:meView', 'Mechanics Explorer görünümü ayarlanamadı: %s', err.message);
-end
-
 function S = floorRows(D, motion, q, t)
 % Mechanics Explorer zemini (yalnız görsel): Exo_Scene ile aynı geometri, referans kinematikten.
 % 10 satır [cx cy dx dy opaklık]. Kullanılmayan satırlar (yürüme/düz zemin: 2-10) opaklık 0 ve zemin
@@ -174,7 +156,7 @@ function S = floorRows(D, motion, q, t)
 % Mechanics Explorer'da havada asılı gri nokta gibi görünüyor ve Fit görünümünü uzaklaştırıyordu.)
 addpath(fullfile(fileparts(fileparts(mfilename('fullpath'))),'07_GUI'));
 F = Exo_Scene('prepare', struct('Time',t(:),'Q',q,'Motion',motion), D);
-op = 1;                                                    % zemin/basamak opaklığı
+op = 0.3;                                                  % zemin/basamak opaklığı (Karar 11.12: yarı saydam, insanı örtmez; genişlik 0.7 m floorVis'te)
 switch F.Floor
     case 'stairs'
         k = -2:7;  top = F.floorZ + F.floorVisDz + k*F.rise;  zb = min(top) - 0.3;   % görsel taban kayması (Exo_Scene)

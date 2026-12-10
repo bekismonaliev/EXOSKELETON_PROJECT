@@ -436,3 +436,13 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
 ## 2026-12-11 – Test çıktıları düzenlendi
 - Karar (kullanıcı): tekrarlanan, zaman damgalı test çıktıları commit edilmiyor. Her serinin en yeni dosyası yerinde bırakıldı (git dışı, 17 dosya); 57 eski dosya `_to_delete/20261211_eski_test_ciktilari/` altına taşındı (silinmedi).
 - `data/human_male_175/stl/h200_m110/` (200 cm / 110 kg profilin STL'leri, bir test koşusundan) dokunulmadı, commit edilmedi.
+
+## 2026-12-11 – Mechanics Explorer: yarı saydam, dar zemin; meSideView kaldırıldı (A)
+- Karar (kullanıcı): ME zemini ve basamakları opaklık 0.3, genişlik 0.7 m (önce 1, 1.2 m); insanı örtmez. Yalnız görsel (1 mg).
+- Açılış görünümü (yandan-üstten) koddan güvenilir ayarlanamadı; 30 dk sınırı içinde kod kaldırıldı ve elle ayar `docs/M4_GUI.md`'ye yazıldı. Bulgular:
+  - Masaüstü modunda `Visualize = true` koşusundan sonra 90 s beklendi; Explorer açılmadı, `setView` her seferinde "Multibody Explorer is not open" hatası verdi. `-nodesktop` ve `-batch` modlarında da aynı.
+  - R2026b `sm_lib`'de Camera Frame bloğu yok; kameralar yalnız Explorer'ın Camera Manager'ından.
+- Karar (kullanıcı, 11.12): video üretilmiyor; sunum içeriği kullanıcıda.
+- Açık nokta: arayüzdeki "Mechanics Explorer" düğmesinin pencereyi açtığı elle doğrulanmalı (otomatik oturumlarda açılmadı).
+- Test: checkcode temiz; `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (sayılar aynı). Log: `06_Results/log_20261211_me_floor.txt`.
+- Yedek: `_backup/20261211/` (`*_A.m`, `docs/M4_GUI.md`).
