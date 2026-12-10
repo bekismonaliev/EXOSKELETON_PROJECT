@@ -405,3 +405,10 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Zayıf: 75 → 115 W, %59 → %48, RMSE 1.19 → 1.70°.
 - Seçim (M5_S): sağlıklı çıkma %50 (90 W), zayıf çıkma %40 (84 W); diğerleri değişmedi (yürüme/iniş %40 sağlıklı, geri kalan %30).
 - `docs/M5_Results.md` v5'e güncellendi (v4 sayıları belgeye hiç işlenmemişti; bu sürümde v3→v4→v5 farkları birlikte yazıldı). Yedek: `_backup/20261211/docs/`.
+
+## 2026-12-11 – run_project arayüzü: Exo_Platform_App (madde 5)
+- Karar (kullanıcı): `run_project` argümansız ve çıktısız çağrılınca `Exo_Platform_App` açılıyor (önceden `Main_App`). Ad-değer seçenekli toplu (batch) mod değişmedi.
+- Eski `07_GUI/Main_App.m` → `legacy/Main_App.m` (git mv; legacy MATLAB yolunda değil). Taşıma, index'te hazır beklediği için yanlışlıkla M5 v5 commit'ine (269c546) girdi.
+- Kökteki `Human_exoskeleton_hil.m` da `Main_App` çağırıyordu; artık `Exo_Platform_App` açıyor.
+- Test: checkcode temiz; `which Main_App` boş; `run_project('Motion','Yürüme','Controller','PID','Duration',2)` çalıştı; `validate_project` FAIL 0. Arayüzün açılışı batch'te test edilmedi (uifigure); elle doğrulanmalı.
+- Yedek: `_backup/20261211/root/`, `_backup/20261211/07_GUI/`.
