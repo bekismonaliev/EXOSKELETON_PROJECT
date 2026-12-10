@@ -461,3 +461,17 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11. checkcode temiz.
   - Log: `06_Results/log_20261211_scene_lock.txt`.
 - Yedek: `_backup/20261211/07_GUI/Exo_Scene.m` (madde 3'ten önceki sürüm); motor değişikliği sonrası sürüm git geçmişinde (62f958b).
+
+## 2026-12-11 – ÖZELLİK DONDURMA
+- Karar (kullanıcı): bu kayıttan sonra yeni özellik yok. Yalnız hata düzeltmeleri yapılır (CLAUDE.md takvimi: 15–16 Ara hata düzeltme; 18–27 Ara kod değişikliği yalnız hata için).
+- Kapsam (kullanıcı, 11.12): sunum içeriği (video, ekran kaydı, slayt, sunum/tez grafikleri, metin) kullanıcıda; proje tarafı kod, model, arayüz ve hesap sonuçları.
+- Dondurma anındaki test durumu:
+  - regresyon 32/32, smoke 21/21.
+  - `test_motion_library` 24/24, `test_stairs_geometry` 10/10.
+  - `test_m4_mesh` FAIL yok, `test_m4_scene_lock` 15/15.
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11.
+  - M5 v5 sonuçları `06_Results/20261210_m5/`.
+- Açık, elle doğrulanacak:
+  - Arayüzün açılışı (`run_project`) ve "Mechanics Explorer" düğmesi: otomatik oturumlarda ME açılmadı.
+  - ME görünümü elle ayarlanıyor (`docs/M4_GUI.md`).
+- Tekrarlanan zaman damgalı test çıktılarının eskileri `_to_delete/20261211_eski_test_ciktilari/` altına taşındı; en yenileri yerinde, commit edilmedi.
