@@ -373,14 +373,15 @@ for i = 1:numel(sl)
 end
 end
 function floorVis(mdl)
-% Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (10x4) = [cx cy dx dy] satır başına tuğla.
+% Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (10x5) = [cx cy dx dy opaklık] satır başına tuğla.
 % Simscape_Simulation_Manager harekete göre doldurur (yürüme: koşu bandı zemini, merdiven: basamaklar).
 for i = 1:10
     rt = sprintf('Floor%d_off',i);  nm = sprintf('Floor%d',i);
     blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',[60 1000+50*i],'RotationMethod','None', ...
         'TranslationMethod','Cartesian','TranslationCartesianOffset',sprintf('[clSteps(%d,1) clSteps(%d,2) 0]',i,i));
     blk(mdl,nm,'sm_lib/Body Elements/Brick Solid',[150 1000+50*i],'BrickDimensions',sprintf('[clSteps(%d,3) clSteps(%d,4) 1.2]',i,i), ...
-        'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor','[0.72 0.70 0.66]');
+        'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor','[0.72 0.70 0.66]', ...
+        'GraphicOpacity',sprintf('clSteps(%d,5)',i));
     con(mdl,'World','RConn',1,rt,'LConn',1);
     pr = get_param([mdl '/' rt],'PortHandles');
     add_line(mdl, pr.RConn(1), framePort(mdl,nm), 'autorouting','on');

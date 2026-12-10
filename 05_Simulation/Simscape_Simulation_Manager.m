@@ -169,16 +169,20 @@ end
 
 function S = floorRows(D, motion, q, t)
 % Mechanics Explorer zemini (yalnız görsel): Exo_Scene ile aynı geometri, referans kinematikten.
-% 10 satır [cx cy dx dy]; kullanılmayan satırlar görünmeyecek kadar küçük ve uzakta.
+% 10 satır [cx cy dx dy opaklık]. Kullanılmayan satırlar (yürüme/düz zemin: 2-10) opaklık 0 ve zemin
+% tuğlasının içinde. (11.12.2026 hata düzeltmesi: önceden 1x1 cm, 50 m aşağıda gri tuğla olarak duruyordu;
+% Mechanics Explorer'da havada asılı gri nokta gibi görünüyor ve Fit görünümünü uzaklaştırıyordu.)
 addpath(fullfile(fileparts(fileparts(mfilename('fullpath'))),'07_GUI'));
 F = Exo_Scene('prepare', struct('Time',t(:),'Q',q,'Motion',motion), D);
-S = repmat([0 -50 0.01 0.01], 10, 1);
+op = 1;                                                    % zemin/basamak opaklığı
 switch F.Floor
     case 'stairs'
         k = -2:7;  top = F.floorZ + F.floorVisDz + k*F.rise;  zb = min(top) - 0.3;   % görsel taban kayması (Exo_Scene)
-        S = [F.stairX0 + k'*F.tread + F.tread/2, (top' + zb)/2, F.tread*ones(10,1), top' - zb];
+        S = [F.stairX0 + k'*F.tread + F.tread/2, (top' + zb)/2, F.tread*ones(10,1), top' - zb, op*ones(10,1)];
     otherwise                                              % yürüme (koşu bandı) ve düz zemin
-        S(1,:) = [mean(F.pel(1,:)), F.floorZ + F.floorVisDz - 0.03, 2.4, 0.06];
+        row = [mean(F.pel(1,:)), F.floorZ + F.floorVisDz - 0.03, 2.4, 0.06];
+        S = repmat([row(1:2) 0.01 0.01 0], 10, 1);
+        S(1,:) = [row op];
 end
 end
 
