@@ -397,3 +397,11 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
 - Uyarı: çıkışın `tau_bio`'su değişti → M5 çıkış sonuçları yeniden üretilmeli.
 - Belge: `docs/M2_Motion_Library.md` "Merdiven çıkışı: düz ayakla duruş".
 - Yedek: `_backup/20261210/asama22_cikis/` (değişiklik öncesi), `_backup/20261210/asama22_cikis_wip/` (hatalı ilk deneme).
+
+## 2026-12-11 – M5 yeniden üretildi (v5: merdiven çıkışı düz ayak)
+- Koşu: `run_m5_results({'A','B','S','C','W'})`, tek MATLAB oturumu, 1129 s, hata yok. Log: `06_Results/log_20261211_m5_v5.txt`. Çıktılar `06_Results/20261210_m5/` üzerine yazıldı (eskiler git geçmişinde).
+- Yalnız merdiven çıkma değişti (diğerleri v4 ile aynı). PID %60, önceki → yeni:
+  - Sağlıklı: 76 → 106 W, efor azalması %56 → %39, RMSE 0.38 → 0.66°.
+  - Zayıf: 75 → 115 W, %59 → %48, RMSE 1.19 → 1.70°.
+- Seçim (M5_S): sağlıklı çıkma %50 (90 W), zayıf çıkma %40 (84 W); diğerleri değişmedi (yürüme/iniş %40 sağlıklı, geri kalan %30).
+- `docs/M5_Results.md` v5'e güncellendi (v4 sayıları belgeye hiç işlenmemişti; bu sürümde v3→v4→v5 farkları birlikte yazıldı). Yedek: `_backup/20261211/docs/`.
