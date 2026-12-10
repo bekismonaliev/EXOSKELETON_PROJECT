@@ -154,3 +154,14 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
   - Sağ bilekte açı limiti dışında kalma %20 → %0.
   - Animasyonda ayak–basamak batması 6.5 cm → 0 cm (`test_m4_gui` 5/5).
 - Yedek: `_backup/20261210/asama12_inis/`.
+
+## Merdiven bilek dorsifleksiyon momenti (10.12.2026)
+
+**Karar (kullanıcı):** Merdivendeki bilek DF (pozitif) momenti hata sayıldı. Önceki kalibrasyon yalnız PF tepesini hedefliyordu; DF yönü 2B ters dinamikten ölçeklenmeden geliyordu: çıkışta 150 N·m (2.0 N·m/kg), inişte 72 N·m (0.96 N·m/kg).
+
+- **Hedef, ölçülmüş yürüme verisinden:** OpenSim gait2354 subject01 Inverse Dynamics, kütleye ölçekli. Sağ ve sol bilek DF tepe momentlerinin ortalaması alınıyor: sağ 0.17, sol 0.29 N·m/kg (75 kg için 12.4 ve 21.7 N·m) → **0.227 N·m/kg** (75 kg'da 17 N·m).
+- Merdiven literatüründen (Böhme 2022 tablosu / Riener 2002) DF momenti için kaynaklı bir değer elimizde yok. Yürüme değeri, ölçülmüş verideki en yakın karşılık olarak kullanılıyor ve bu bir varsayım.
+- `calibrateStairMoments`: Bilekte PF (negatif) ve DF (pozitif) kısımlar ayrı katsayılarla ölçekleniyor (`kA`, `kD`). Hedef her model kurulumunda OpenSim verisinden hesaplanıyor (`cal.mAnkleDF`).
+- Karar: Kural hem çıkış hem iniş için uygulanıyor; inişteki DF momenti de kalibre edilmemişti.
+- Sonuç: DF tepesi iki harekette de 0.227 N·m/kg. Diğer moment ve açı hedefleri değişmedi. `test_motion_library` 24/24 (yeni kontrol: DF tepe = hedef ± max(0.05, %5)).
+- Yedek: `_backup/20261210/asama17_bilekDF/`.

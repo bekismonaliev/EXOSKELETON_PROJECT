@@ -240,6 +240,12 @@ M.CoPrelGrid = ID.CoPrel;  M.GRFGrid = ID.GRF;
 M.TauSource = 'Sagittal_Inverse_Dynamics (OpenSim gait2354 subject01 gövde parametreleri, profile ölçekli)';
 tauG = ID.tau;
 if isfield(d,'cal')
+    % Bilek DF (pozitif) moment hedefi (Karar 10.12.2026, kullanıcı): ölçülmüş yürüme verisinden, OpenSim
+    % gait2354 subject01 Inverse Dynamics'te sağ ve sol bilek DF tepe momentlerinin ortalaması (N·m/kg).
+    refW = OpenSim_Reference_Loader('load');  tw = linspace(0, refW.Period, 2000);
+    [~,~,tauW] = OpenSim_Reference_Loader('sample', tw, 0, D.Mass);
+    d.cal.mAnkleDF = mean([max(tauW(3,:)) max(tauW(6,:))])/D.Mass;
+    d.cal.mAnkleDFSource = 'OpenSim gait2354 subject01 ID (ölçülmüş yürüme verisi), sağ/sol DF tepe ortalaması';
     [tauG, calM] = calibrateStairMoments(tauG, d.cal, D.Mass);
     % Fourier uyumu dar tepeleri yumuşatır: ölçeklemeyi uyumlanmış sinyalde yakınsayana kadar tekrarla
     for it = 1:8
@@ -317,15 +323,18 @@ end
 function [tau, C] = calibrateStairMoments(tau, cal, mass)
 % tau_bio'yu literatür tepe momentlerine (N·m/kg x kütle) ölçekler; katsayılar sağ bacaktan.
 %   kalça: pozitif kısım -> fleksiyon tepesi, negatif kısım -> ekstansiyon tepesi (ayrı katsayılar)
-%   diz: ekstansiyon (negatif) tepesine göre tek katsayı; bilek: plantar fleksiyon (negatif) tepesine göre
+%   diz: ekstansiyon (negatif) tepesine göre tek katsayı; bilek: plantar fleksiyon (negatif) ve dorsifleksiyon
+%   (pozitif) kısımlar ayrı katsayılarla (DF hedefi ölçülmüş yürüme verisinden, cal.mAnkleDF)
 sf = @(target, raw) target*mass/max(raw, 1e-9);
 kHf = sf(cal.mHipF, max(tau(1,:)));   kHe = sf(cal.mHipE, -min(tau(1,:)));
 kK  = sf(cal.mKneeE, -min(tau(2,:)));  kA = sf(cal.mAnklePF, -min(tau(3,:)));
-C.raw = [max(tau(1,:)) -min(tau(1,:)) -min(tau(2,:)) -min(tau(3,:))]/mass;   % N·m/kg
+kD  = sf(cal.mAnkleDF, max(tau(3,:)));
+C.raw = [max(tau(1,:)) -min(tau(1,:)) -min(tau(2,:)) -min(tau(3,:)) max(tau(3,:))]/mass;   % N·m/kg
 for j = [1 4], tau(j,:) = kHf*max(tau(j,:),0) + kHe*min(tau(j,:),0); end
-tau([2 5],:) = kK*tau([2 5],:);  tau([3 6],:) = kA*tau([3 6],:);
-C.factors = [kHf kHe kK kA];
-C.target = [cal.mHipF cal.mHipE cal.mKneeE cal.mAnklePF];
+tau([2 5],:) = kK*tau([2 5],:);
+for j = [3 6], tau(j,:) = kA*min(tau(j,:),0) + kD*max(tau(j,:),0); end
+C.factors = [kHf kHe kK kA kD];
+C.target = [cal.mHipF cal.mHipE cal.mKneeE cal.mAnklePF cal.mAnkleDF];
 end
 function y = ternary(c,a,b), if c, y = a; else, y = b; end, end
 

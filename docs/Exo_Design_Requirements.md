@@ -52,7 +52,7 @@ Etki (sayısal çekirdek, closed_loop, sağlıklı, PID, %60; simülasyon sonucu
 
 Akım kontrolü: 80 N·m dişli çıkışı, motor tarafında 80/(100·0.9) = 0.89 N·m eder; bu da 14.8 A demek ve 35 A sınırının altında kalır.
 
-Bulgu (düzeltilmedi): Merdiven çıkma profilinde **dorsifleksiyon yönündeki** bilek momenti 150 N·m'ye (2.0 N·m/kg) çıkıyor. Kalibrasyon yalnız PF tepesini hedefliyor; DF yönü 2B ters dinamikten ölçeklenmeden geliyor ve fizyolojik olarak yüksek görünüyor. Bu tepe 80 N·m'de kırpılıyor.
+Düzeltildi (10.12.2026): Merdiven profillerinde dorsifleksiyon yönündeki bilek momenti (çıkışta 150 N·m) artık ölçülmüş yürüme verisindeki DF tepesine kalibre ediliyor: 0.227 N·m/kg, 75 kg'da 17 N·m (`docs/M2_Motion_Library.md`).
 
 ## 3. Motor ve dişli (varsayımsal)
 
