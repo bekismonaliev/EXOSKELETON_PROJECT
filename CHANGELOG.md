@@ -62,3 +62,27 @@
   - Sağlıklı senaryo: dört kontrolcü de RMSE ≤ 2° (0.55°). Enerji 282.6 (MPC) – 285.7 (PID) J, insan RMS 19.40–19.43 N·m (dış iskelet kapalı: 37.6). Pareto: PID, MPC, HYBRID. Fark %1'in altında.
   - Zayıf senaryo: MPC (2.13°) ve HYBRID (2.01°) RMSE koşulunu sağlamıyor; PID (1.993°) ve IMPEDANCE (1.993°) sınırda geçiyor. Enerji PID 319 J, IMPEDANCE 329 J. Pareto: PID, IMPEDANCE.
 - Bilinen sorun (yeni): Gerilim adımların ~%26–28'inde `Vmax = 48 V` sınırını aşıyor. Neden: Ke = 0.25 V/(rad/s), N = 100 ile uyumsuz (diz 6 rad/s → motor 600 rad/s → 150 V). Gerilim enerji formülünde kullanılmadığı için enerji bu yüzden düşük tahmin ediliyor olabilir. Motor sabitleri (Kt, Ke) N=100'e uygun bir motora göre seçilmeli. Bilinmeyen ayar olduğu için değiştirilmedi.
+
+## 2026-12-10 – M2 (ilk sürüm): Motion_Library, 2B ters dinamik, docs/
+- Eklendi:
+  - `05_Simulation/Motion_Library.m`: 5 hareket tek arayüzden, `[q,dq,tau_bio,info]`.
+  - `05_Simulation/Sagittal_Inverse_Dynamics.m`: 2B Newton-Euler.
+  - `05_Simulation/OpenSim_Body_Model.m`: subject01 gait2354 parametreleri dosyadan okunuyor.
+  - `test_motion_library.m`, `docs/M2_Motion_Library.md`. `docs/` oluşturuldu (Bilinen sorun #9).
+- Değişti: `Motion_Generator.m`, `Human_Torque_Model.m` (`demand` ve `simulate`), `Simulation_Manager.m`, `Hybrid_Simulation_Manager.m`.
+  - Yalnız `ML_` önekli hareket adları için yönlendirme eklendi; eski hareketler değişmedi.
+  - Yedek: `_backup/20261210/asama4_m2/`.
+- Karar: Merdiven, çömelme ve eğilme için OpenSim örneklerinde veri yok (`crouch*.mot` çömelik yürüyüş). Kinematik geometrik IK ve statik dengeyle üretildi; literatürle karşılaştırıldı. Kaynaklar ve değerler `docs/M2_Motion_Library.md` içinde (DOI'li).
+- Karar: tau_bio için gövde parametreleri OpenSim subject01 modelinden alındı (kütle, kütle merkezi, Izz, eklem konumları), profile izotropik ölçeklendi.
+- Karar: Çömelmede kalça, diz ve gövde Endo 2020'den, bilek açısı statik dengeden. İlk denemede bilek Endo'dan alınıp gövde dengeden çözülmeye çalışıldı; denge sağlanamadı.
+- Karar: Öne eğilmede dizler düz; pelvis 53.0° ve lomber 60.2° (Tafazzol 2014); uyluk açısı statik dengeden.
+- Karar (kabul ölçütleri):
+  - ID, ölçülen yer tepkisiyle: r ≥ 0.95 ve RMSE ≤ %10 tepe-tepe.
+  - CoP ayak içinde (±1 cm).
+  - Merdiven diz açısı ±10°, diz momenti ±%30.
+- Test: `test_motion_library` 18/22 PASS (+9 bilgi satırı); regresyon `none` 32/32 birebir aynı; `run_smoke_tests` 21/21 PASS; checkcode uyarısız.
+  - Ters dinamik (ölçülen yer tepkisiyle) OpenSim ID'ye karşı r ≥ 0.966, RMSE ≤ %6.7.
+  - Çömelme: bilek dengeden 32.5° (Endo 25.9 ± 5.1°).
+  - Öne eğilme: kalça dengeden 71.7° (Esola 69.4°).
+- FAIL (bilinen sorun): Merdiven diz momenti literatürün 2–3 katı (2.97 / 2.23, literatür 1.09 / 1.35 N·m/kg) ve CoP ayak dışında. Legacy merdiven eğrileri dinamik olarak tutarsız; merdiven tau_bio şimdilik kullanılmamalı. Öneri: açık veri seti (Camargo 2021 / Reznick 2021).
+- Bilinen sorun (yeni): `cfg.AngleLimitsDeg` (kalça ≤ 65°) çömelmeyi (%49) ve eğilmeyi (%23) kırpıyor. Kapalı çevrim çömelmede insan RMS torku 205 N·m. Limitler değiştirilmedi (donanım kararı).

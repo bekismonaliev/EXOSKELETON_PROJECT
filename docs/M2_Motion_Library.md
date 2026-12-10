@@ -1,0 +1,97 @@
+# M2 — Motion_Library: beş hareket için tek arayüz
+
+Durum: 10.12.2026, ilk sürüm. Tüm sonuçlar **simülasyon sonucudur** (SIL; fiziksel HIL yok).
+
+## Arayüz
+
+```matlab
+[q,dq,tau_bio,info] = Motion_Library('sample', ad, t, D)   % D = Human_Parameters(...), isteğe bağlı
+Motion_Library('list')                                     % hareketler, periyotlar, kaynaklar
+```
+
+- Hareket adları: `Yurume`, `Merdiven_Cikma`, `Merdiven_Inme`, `Comelme`, `One_Egilme`. Türkçe karakterli ya da boşluklu yazılabilir.
+- Simülasyonda `ML_` önekiyle çağrılır (`Simulation_Manager(D,'ML_Comelme',...)`). Eski analitik hareketler değişmedi.
+- Çıkış sırası `[Hip_R; Knee_R; Ankle_R; Hip_L; Knee_L; Ankle_L]`, birimler rad, rad/s ve N·m.
+- `tau_bio` işareti: pozitif değer eklem açısını artıran yöndedir (kalça ve diz için +fleksiyon, bilek için +dorsifleksiyon).
+- Sağ ve sol bacak ayrı hesaplanır. Yürüme ve merdivende sol bacak yarım çevrim geridedir; çömelme ve eğilme simetriktir.
+- `info` şunları içerir:
+  - periyot
+  - kalça merkezi yolu `[x; z]`
+  - pelvis ve gövde öne eğimi
+  - destek payı (sağ/sol)
+  - bileğe göre basınç merkezi (CoP)
+  - kaynaklar
+
+## Yöntem
+
+| Hareket | Kinematik | tau_bio |
+|---|---|---|
+| Yürüme | OpenSim gait2354 subject01 IK (`OpenSim_Reference_Loader`) | OpenSim Inverse Dynamics, kütleye ölçekli |
+| Merdiven çıkma/inme | `legacy/Human_exoskeleton_hil.m` geometrik ters kinematiği (`stairAngles`, `ik2`, salt okunur kaynaktan taşındı), basamak 17 × 29 cm | `Sagittal_Inverse_Dynamics` |
+| Çömelme | Kalça, diz ve gövde eğimi en alt noktada Endo 2020'den alındı. Bilek açısı, kütle merkezi ayakta duruştaki konumunda kalacak şekilde **statik dengeden** çözüldü. Ayaklar düz. | `Sagittal_Inverse_Dynamics` (iki ayak eşit yük) |
+| Öne eğilme | Dizler düz (stoop). Pelvis ve lomber açılar Tafazzol 2014'ten alındı. Uyluk açısı **statik dengeden** çözüldü. | `Sagittal_Inverse_Dynamics` (iki ayak eşit yük) |
+
+Bütün sinyaller periyot boyunca Fourier serisine oturtulur. Böylece hareket periyodik olur ve `dq` ile `ddq` analitik türevlerden elde edilir. Harmonik sayıları: merdiven 20, çömelme 6, eğilme 8.
+
+### Gövde modeli (`OpenSim_Body_Model.m`)
+
+Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/subject01_simbody.osim` dosyasından okunur. Bu, OpenSim Inverse Dynamics'in kullandığı ölçeklenmiş modeldir (72.6 kg).
+
+- Kütle, kütle merkezi, Izz ve eklem konumları doğrudan dosyadan okunur; elle sayı girilmez.
+- Ayak, talus, calcn ve toes cisimlerinin birleşiminden oluşan tek bir rijit cisim olarak alınır.
+- Profile ölçekleme izotropiktir (varsayım): uzunluk için `s = (ThighR + ShankR)/(Lt + Ls)`, kütle için `D.Mass/72.6`, atalet için kütle oranı × s².
+- Modelin dayandığı kaynaklar (model açıklamasından): Delp ve ark. 1990, Anderson ve Pandy 1999/2001, Yamaguchi ve Zajac 1989.
+
+### Ters dinamik (`Sagittal_Inverse_Dynamics.m`)
+
+2B Newton–Euler: pelvis ve gövdeden oluşan HAT ile iki bacak (uyluk, baldır, ayak).
+
+- Salınımdaki bacak ayaktan yukarı doğru çözülür; yer tepkisi sıfır kabul edilir.
+- HAT'ın kalçada gerektirdiği kuvvet ve moment, destekteki bacaklara destek payı oranında paylaştırılır. Her bacak sonra yukarıdan aşağı çözülür.
+- Yer tepkisi ve CoP bu hesabın **sonucudur**, girdi değildir. CoP'nin ayak içinde kalması fiziksel tutarlılık kontrolü olarak kullanılır.
+- Doğrulama modu: ölçülen yer tepkisi ve CoP verilirse klasik aşağıdan yukarı ID yapılır.
+
+## Literatür değerleri (kaynaklı)
+
+| Kaynak | Değer | Kullanım |
+|---|---|---|
+| Endo Y, Miura M, Sakamoto M. *J Phys Ther Sci* 2020;32:391. DOI 10.1589/jpts.32.391 (Tablo 1, sağ taraf, 9 sağlıklı erkek, derin çömelme, kollar yukarıda, 2B analiz) | kalça 124.6 ± 13.6°, diz 125.2 ± 24.8°, bilek dorsifleksiyonu 25.9 ± 5.1°, gövde öne eğimi 33.2 ± 8.3° | Çömelme en alt nokta girdisi (kalça, diz, gövde); bilek yalnız karşılaştırma |
+| Hemmerich A ve ark. *J Orthop Res* 2006;24:770–781. DOI 10.1002/jor.20114 | topuklar yerde çömelmede kalça en fazla 95 ± 27°; topuklar havada diz en fazla 157 ± 6° | Bağlam (kullanılmadı) |
+| Tafazzol A ve ark. *Clin Biomech* 2014;29:7–13. DOI 10.1016/j.clinbiomech.2013.10.021 | istemli en fazla öne eğilmede göğüs kafesi 121°, pelvis 53.0 ± 5.2°, lomber 60.2 ± 8.6° | Öne eğilme girdisi (pelvis, lomber) |
+| Esola MA ve ark. *Spine* 1996;21:71–78. DOI 10.1097/00007632-199601010-00017 | toplam öne eğilme 111°: lomber 41.6°, kalça 69.4° | Öne eğilmede kalça karşılaştırması |
+| Riener R, Rabuffetti M, Frigo C. *Gait Posture* 2002;15:32–44. DOI 10.1016/S0966-6362(01)00162-X; değerler derlemeden: *Appl Bionics Biomech* 2020, DOI 10.1155/2020/7451683, Tablo 7–8 | 17.0 × 29.0 cm basamakta diz en fazla 95° (çıkış) ve 93° (iniş); diz momenti tepeleri 1.093 N·m/kg (çıkış, E) ve 1.345 N·m/kg (iniş, G) | Merdiven geometrisi ve karşılaştırma |
+| Protopapadaki A ve ark. *Clin Biomech* 2007;22:203–210. DOI 10.1016/j.clinbiomech.2006.09.010 | 18 × 28.5 cm basamak; çıkışta kalça açısı inişe göre +28.1°, diz +3.4°; kalça momenti +0.25, diz momenti +0.17 N·m/kg | Bağlam |
+
+Özetler Europe PMC REST API'den alındı (PMID 16514664, 24246115, 9122766, 17126461, 11809579). Derleme tablosu ve Endo 2020 tablosu Europe PMC'deki açık erişimli tam metinden alındı.
+
+**Varsayımsal değerler (kaynağı yok):**
+- Periyotlar: merdiven 1.4 s, çömelme ve eğilme 3 s. Legacy demonun `HP.Tdef` değerlerinden alındı.
+- Merdivende legacy sabitleri: basma oranı 0.6, gövde eğimi 8° (çıkış) ve 4° (iniş), ayak eğimi eğrileri, kalça salınımı.
+- Tüm eklemlerin aynı zamanlamayla doğrusal ölçeklenmesi (eşzamanlılık).
+- Çift destekte yük aktarımı (smoothstep).
+
+## Doğrulama (`test_motion_library.m`)
+
+| Kontrol | Sonuç |
+|---|---|
+| Ters dinamik, ölçülen yer tepkisiyle (aşağıdan yukarı), OpenSim ID'ye karşı (yürüme) | **PASS**: r ≥ 0.966, RMSE ≤ %6.7 tepe-tepe |
+| Ters dinamik, yük paylaşımıyla (yukarıdan aşağı), OpenSim ID'ye karşı (yürüme) | Bilgi: r 0.23–0.88, RMSE %20–35. Dinamik yürümede kaba bir yaklaşım; yürümede OpenSim ID kullanılıyor. |
+| Çömelme: bilek açısı dengeden 32.5°; Endo 2020'de 25.9 ± 5.1° | Bilgi: Endo'dan 1.3 standart sapma uzakta |
+| Çömelme: denge çözümü ve CoP ayak içinde | **PASS** |
+| Öne eğilme: kalça açısı dengeden 71.7°; Esola 1996'da 69.4° | Bilgi: bağımsız karşılaştırmada iyi uyum |
+| Öne eğilme: CoP ayak içinde | **PASS** |
+| Merdiven: diz tepe açısı ±10° içinde (çıkış 103.2°, iniş 83.4°) | **PASS** |
+| Merdiven: diz momenti (çıkış 2.97, iniş 2.23 N·m/kg; literatür 1.09 / 1.35) ve CoP ayak içinde | **FAIL** (bilinen sorun, aşağıda) |
+
+## Bilinen sorunlar ve sonraki adım
+
+1. **Merdiven kinematiği dinamik olarak tutarsız.**
+   - Legacy demonun geometrik eğrilerinde kalça sabit hızla ilerliyor. Bu yüzden kütle merkezi destek ayağının ±30–60 cm dışına çıkıyor.
+   - Sonuçta diz momenti literatürün 2–3 katı, bilek dorsifleksiyonu en fazla 69° (gerçekçi değil).
+   - Merdiven `tau_bio` değerleri şu an **kullanılmamalı**.
+   - Önerilen çözüm: açık bir veri setinden merdiven kinematiği ve momentleri almak. Adaylar: Camargo ve ark. 2021, *J Biomech* (stairs/ramps/level-ground) ve Reznick ve ark. 2021, *Sci Data*. Yürümede olduğu gibi Fourier uyumu ve aynı arayüz kullanılır.
+2. **Dış iskelet açı limitleri** (`cfg.AngleLimitsDeg`, kalça −35…65°, bilek ±35°) çömelme ve eğilmeyi kırpıyor.
+   - Kalça limit dışında kalan oran: çömelmede %48.6, eğilmede %23.1. Bilek limit dışında kalan oran: merdiven inişte %51.9.
+   - Kapalı çevrim çömelmede (PID) dış iskelet zamanın %41'inde kalça limitinde kalıyor ve insan RMS torku 205 N·m'ye çıkıyor.
+   - Limitler bir donanım tasarım kararı; değiştirilmedi.
+3. **Yukarıdan aşağı ters dinamik** dinamik hareketlerde (yürüme, merdiven) yaklaşık kalıyor. Hatanın kaynağı HAT ivmesi tahmini ve çift destekte moment paylaşımı. Statik ve simetrik hareketlerde (çömelme, eğilme) neredeyse kesin.
