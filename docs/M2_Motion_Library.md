@@ -184,8 +184,22 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
 - Sahne geometrisi (`test_stairs_geometry`): duruşta batma 0.4 cm, salınımda çakışma 0, duruş boşluğu medyanı 0.1 cm.
 - Uyarı: Bu değişiklik inişin `tau_bio`'sunu değiştirdi. M5 iniş sonuçları yeniden üretildi (`docs/M5_Results.md`).
 
-**Bilinen sınırlama, merdiven çıkma (düzeltilmedi):** Duruşta ayak ~36° parmak aşağı eğik; basamağa ön ayakla basılıyor, topuk alt basamağın üstünde kalıyor.
-- Neden: Legacy pelvis yolu alçak, duruşta baldır 27–35° öne eğik. Literatür DF hedefi (11.5°) ile düz ayak mümkün değil.
-- Batma ve çakışma yok (`test_stairs_geometry` 0.2 cm / 0.04 cm).
-- Düzeltmek için pelvis yüksekliği ve ayak yerleşimi yeniden tasarlanmalı; bu, kalibrasyonu ve M5'i değiştirir. Tez metninde sınırlama olarak belirtilmeli.
-- Yedek: `_backup/20261210/asama18_merdiven/`.
+## Merdiven çıkışı: düz ayakla duruş (10–11.12.2026)
+
+**Önceki durum:** Duruşta ayak ~36° parmak aşağı eğikti; topuk alt basamağın üstünde kalıyordu. Neden: legacy pelvis yolu alçak, duruşta baldır 27–35° öne eğik; literatür DF hedefi (11.5°) ile düz ayak mümkün değildi.
+
+**Karar (kullanıcı):** Basış ön-orta ayakla; duruşun büyük kısmında taban basamağa paralel; topuk yalnız itme fazında kalkar.
+
+**Düzeltme (yalnız çıkışta, inişle aynı çerçeve):**
+- `flattenStance` (DF ≤ 11.5° ile düz ayak) ve `liftContact` (batma yok) artık çıkışta da uygulanıyor.
+- `shankUpright`: düz ayak penceresinde baldır öne eğimi DF sınırına çekiliyor. Bilek basamakta sabit, kalça yüksekliği korunuyor; pelvis geriye kayıyor (kalça bileğin üstünde, gerçek merdiven çıkışındaki gibi). İki bacak ters kinematikle yeniden çözülüyor.
+- Duruşta bilek, kalibrasyonsuz legacy bilek yoluna (A0, basamakta sabit) sabitleniyor. İlk denemede kalibrasyon her turda duruş bileğini ~2 cm kaydırıyordu; birikince parmak basamak kenarını geçiyor ve bilek bir tam basamak kaldırılıyordu (batma 5.9 cm).
+- Tur sırası: sabitleme → temas → kalibrasyon → düz ayak, 6 tur. Son adım kalibrasyon olduğu için tepe açılar hedefte.
+
+**Sonuç (175 cm, 75 kg):**
+- Tepe açılar [kalçaF dizF bilekPF bilekDF]: [67.3 94.6 25.5 11.7]°, hedef [67.5 94.5 25.5 11.5].
+- Momentler hedefte ([0.48 0.54 0.86 1.26] N·m/kg; DF 0.227).
+- Sahne geometrisi: duruşta batma 0.00 cm, salınımda çakışma 0, duruş boşluğu medyanı 1.0 cm; ayak duruşta 0° (düz).
+- Simscape çapraz doğrulama (`test_m3_closed_loop` 11/11): ΔE +0.2%, RMSE 0.07/0.04°.
+- Uyarı: Bu değişiklik çıkışın `tau_bio`'sunu değiştirdi. M5 çıkış sonuçları yeniden üretilmeli.
+- Yedekler: `_backup/20261210/asama22_cikis/` (değişiklik öncesi), `_backup/20261210/asama22_cikis_wip/` (hatalı ilk deneme).

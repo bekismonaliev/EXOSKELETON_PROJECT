@@ -379,3 +379,21 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - `M3_closed_loop` önceki koşuyla birebir aynı (göreli fark 0), `M3_exo_mass` 1.7e-12. checkcode temiz.
   - Log: `06_Results/log_20261210_gorsel_son.txt`. Kareler: `06_Results/20261211_m4/mesh_*.png`, `simscape_stl_preview.png`.
 - Yedek: `_backup/20261210/asama21_gorsel_son/`.
+
+## 2026-12-11 – Merdiven çıkışı: düz ayakla duruş
+- Karar (kullanıcı, 10.12): çıkışta basış ön-orta ayakla, duruşun büyük kısmında taban basamağa paralel, topuk yalnız itmede kalkar. Önceden ayak duruş boyunca ~36° parmak aşağıydı.
+- `Motion_Library`:
+  - Çıkışa da `flattenStance` + `liftContact` uygulanıyor; yeni `shankUpright`: baldır eğimi DF sınırında (11.5°), pelvis geriye kayıyor.
+  - Duruşta bilek, kalibrasyonsuz legacy bilek yoluna (A0) sabitleniyor.
+  - Son adım kalibrasyon.
+- Hata düzeltmesi (yarım kalan ilk denemede): kalibrasyon her turda duruş bileğini ~2 cm kaydırıyordu. Birikince parmak basamak kenarını geçiyor, bilek 17 cm kaldırılıyordu. Sonuç: batma 5.9 cm, `test_stairs_geometry` 6/10. A0 sabitlemesi bunu çözdü.
+- İniş değişmedi (aynı 6 tur, aynı sayılar).
+- Testler:
+  - `test_motion_library` 24/24: çıkış tepe açıları [67.3 94.6 25.5 11.7]°, hedef [67.5 94.5 25.5 11.5].
+  - `test_stairs_geometry` 10/10: çıkışta batma 0.00 cm, ayak duruşta 0°.
+  - smoke 21/21, `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11. checkcode temiz.
+  - `test_m4_mesh` 31/33: yalnız yürüme ve çömelme animasyonu 17–19 fps (< 20). Commit'teki eski `Motion_Library` ile de aynı (17.5 fps), yani değişiklikle ilgisiz. Bilgisayar pilde çalışıyordu (%48, şarj olmuyor); önceki 43 fps ölçümü büyük olasılıkla şarjdayken alındı. Şarjda yeniden doğrulanmalı.
+  - Log: `06_Results/log_20261211_cikis_duzayak.txt`.
+- Uyarı: çıkışın `tau_bio`'su değişti → M5 çıkış sonuçları yeniden üretilmeli.
+- Belge: `docs/M2_Motion_Library.md` "Merdiven çıkışı: düz ayakla duruş".
+- Yedek: `_backup/20261210/asama22_cikis/` (değişiklik öncesi), `_backup/20261210/asama22_cikis_wip/` (hatalı ilk deneme).

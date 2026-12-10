@@ -117,6 +117,7 @@ switch name
              'Protopapadaki 2007 ortalamasına kalibre (Böhme 2022 Tablo A1/A2); basamak 17x29 cm; T=1.4 s legacy (varsayımsal)']);
         d.rise = 0.17;  d.tread = 0.29;  d.stance = 0.6;              % basamak: Riener 2002 17.0x29.0 cm
         d.trunkDeg = 8;  if strcmp(name,'Merdiven_Inme'), d.trunkDeg = 4; d.rise = -0.17; end  % legacy (varsayımsal)
+        d.xsFrac = 0.6;                                               % duruş ayağı basış noktası / tread (legacy)
         % Kalibrasyon hedefleri: Riener 2002 ve Protopapadaki 2007 tepe değerlerinin ortalaması (yalnız biri
         % varsa o). Kaynak tablo: Böhme ve ark. 2022, Wearable Technologies 3:e5, DOI 10.1017/wtc.2022.1, Tablo A1-A2.
         % Açı (deg): kalça F, diz F, bilek PF, bilek DF.  Moment (N·m/kg): kalça F, kalça E, diz E, bilek PF.
@@ -178,20 +179,34 @@ switch name
         Lg = stairLeg(mod(g+0.5,1), d, B, D);
         bP = -d.trunkDeg*pi/180 + z;  bT = bP;
         [R, Lg, calA] = calibrateStairAngles(R, Lg, bP, d.cal);
-        if d.rise < 0                                           % iniş: duruş ortasında ayak basamağa düz
-            dfMax = d.cal.ankleDF*pi/180;
-            R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
-            % Temas düzeltmesi (Karar 10.12.2026): taban basamağa batmaz (topuk kalkar, çift destekte pelvis
-            % yükselir) ve tepe açılar literatürde kalır: temas düzeltmesi ile kalibrasyon dönüşümlü, 6 tur,
-            % son adım kalibrasyon (tepe açılar tam hedefte; kalan temas hatası docs/M2_Motion_Library.md).
-            pl = zeros(size(g));
-            for ia = 1:6
-                [R, Lg, d.lift, hip] = liftContact(R, Lg, hip, g, d, B);  pl = pl + d.lift.pelvisLift;
-                [R, Lg] = calibrateStairAngles(R, Lg, bP, d.cal);
-                R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
+        % Duruşta düz ayak (iniş: Karar 10.12.2026; çıkış: Karar 10.12.2026, kullanıcı: basış ön-orta ayakla,
+        % duruşun büyük kısmında taban basamağa paralel, topuk yalnız itme fazında kalkar).
+        dfMax = d.cal.ankleDF*pi/180;
+        R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
+        % Temas düzeltmesi: taban basamağa batmaz (topuk kalkar, çift destekte pelvis yükselir) ve tepe açılar
+        % literatürde kalır: temas düzeltmesi ile kalibrasyon dönüşümlü, 6 tur, son adım kalibrasyon.
+        % Çıkışta ek olarak (shankUpright): legacy dalga biçiminde diz duruşta kalçadan 20°'ye kadar fazla bükük,
+        % baldır öne 18-29° yatık; düz ayak DF hedefini (11.5°) aşardı. Düz ayak penceresinde baldır eğimi
+        % DF sınırına çekilir: ayak basamakta sabit, kalça yüksekliği korunur, pelvis ileri-geri ayarlanır
+        % (kalça ayağın üstünde geride kalır); salınan bacak kendi ayak yolunu ters kinematikle izler.
+        % Kalibrasyon kalça yolunu sabit tutup eklem açılarını ölçeklediği için duruş bileğini her turda ~2 cm
+        % kaydırır; çıkışta bu birikince parmak basamak kenarını geçiyordu. Bu yüzden çıkışta düz ayak penceresinde
+        % bilek her turun başında legacy geometrinin basamaktaki sabit noktasına (A0) sabitlenir; son adım yine
+        % kalibrasyon (tepe açılar hedefte; tek turluk kayma temas testinde ≤ 1 cm). Son tepeler: d.lift.anglesFinal.
+        [R0, hip0] = stairLeg(g, d, B, D);  L0 = stairLeg(mod(g+0.5,1), d, B, D);
+        A0 = {ankleOf(R0, hip0, B), ankleOf(L0, hip0, B)};             % kalibrasyonsuz bilek yolu (basamakta sabit)
+        up = d.rise > 0;  nR = 6;
+        pl = zeros(size(g));  px = zeros(size(g));
+        for ia = 1:nR
+            if up
+                [R, Lg, hip, dx] = shankUpright(R, Lg, hip, g, d, B, dfMax, A0);  px = px + dx;
             end
-            d.lift.pelvisLift = pl;  d.lift.rounds = 6;
+            [R, Lg, d.lift, hip] = liftContact(R, Lg, hip, g, d, B);  pl = pl + d.lift.pelvisLift;
+            [R, Lg] = calibrateStairAngles(R, Lg, bP, d.cal);
+            R = flattenStance(R, g, d.stance, dfMax);  Lg = flattenStance(Lg, mod(g+0.5,1), d.stance, dfMax);
         end
+        d.lift.pelvisLift = pl;  d.lift.pelvisShiftX = px;  d.lift.rounds = nR;
+        [~, ~, calF] = calibrateStairAngles(R, Lg, bP, d.cal);  d.lift.anglesFinal = calF.raw;   % son tepe açılar (deg)
         hipx = hip(1,:);  hipz = hip(2,:);                     % sağ bacak çerçevesinde (doğrusal + periyodik)
         vx = 2*d.tread/T;  vz = 2*d.rise/T;
         wR = double(g < d.stance);  wL = double(mod(g+0.5,1) < d.stance);
@@ -278,8 +293,8 @@ function [Lq, hip] = stairLeg(gl, d, B, D)
 % Çıkış: segment açıları β (uyluk dikeyden ileri, baldır, ayak eğimi) ve kalça yolu (sağ bacak çerçevesi).
 H = D.Height;  L1 = B.Lt;  L2 = B.Ls;  d2r = pi/180;
 Tt = d.tread;  Rs = d.rise;  st = d.stance;
-Lleg = L1 + L2;  xs = 0.6*Tt;
-P0 = sqrt(max((0.985*Lleg)^2 - (0.6*Tt)^2, 0.01)) - max(0,1.2*Rs);
+Lleg = L1 + L2;  xs = d.xsFrac*Tt;
+P0 = sqrt(max((0.985*Lleg)^2 - xs^2, 0.01)) - max(0,1.2*Rs);
 cl = @(x) min(max(x,0),1);  sm = @(x) x.^2.*(3-2*x);
 u   = cl((gl-st)/(1-st));
 xf  = xs + 2*Tt*sm(cl((u-0.2)/0.8));
@@ -359,6 +374,40 @@ for it = 1:8
         Q{s} = ikLeg(Q{s}, hip, A{s}, B);  Q{s}.bf = Q{s}.bs + a;
         info.maxLift(s) = info.maxLift(s) + max(dz{s});
     end
+end
+R = Q{1};  L = Q{2};
+end
+function A = ankleOf(Q, hip, B)
+kx = hip(1,:) + B.Lt*sin(Q.bt);  kz = hip(2,:) - B.Lt*cos(Q.bt);
+A = [kx + B.Ls*sin(Q.bs); kz - B.Ls*cos(Q.bs)];
+end
+function [R, L, hip, dxp] = shankUpright(R, L, hip, g, d, B, dfMax, A0)
+% Merdiven çıkışı: düz ayak penceresinde (flattenStance ile aynı w) baldır öne eğimi en çok dfMax
+% (düz ayakta bilek DF = baldır eğimi). Ayak bileği basamakta sabit, kalça yüksekliği sabit; gereken kalça x'i
+% iki segmentli geometriden, pelvis x kayması w ile ağırlıklı ve periyodik yumuşatılmış; iki bacak ters
+% kinematikle yeniden çözülür (bilek açısı korunur).
+% A0 (kalibrasyonsuz legacy bilek yolu, duruşta basamakta sabit): duruşta (salınım sonundan itme başına)
+% bilek A0'a sabitlenir; kalibrasyonun her turda yarattığı bilek kayması birikmez. Salınımda bilek serbest.
+sm = @(x) x.^2.*(3-2*x);  cl = @(x) min(max(x,0),1);  st = d.stance;
+Q = {R, L};  gs = {g, mod(g+0.5,1)};  dxp = zeros(size(g));  A = cell(1,2);
+for s = 1:2
+    q = Q{s};  gl = gs{s};
+    ac = ankleOf(q, hip, B);
+    wp = max(sm(cl((gl - 0.90)/0.10)), (gl < st).*(1 - sm(cl((gl - 0.80*st)/(0.16*st)))));
+    A{s} = (1 - wp).*ac + wp.*A0{s};
+    ax = A{s}(1,:);  az = A{s}(2,:);
+    w = sm(cl((gl - 0.04)/0.10)) .* (1 - sm(cl((gl - 0.42*st/0.6)/(0.12*st/0.6))));
+    bsT = max(q.bs, -dfMax + 0.5*pi/180);                           % öne eğim <= dfMax (0.5° pay)
+    kxT = ax - B.Ls*sin(bsT);  kzT = az + B.Ls*cos(bsT);
+    btT = acos(cl2((hip(2,:) - kzT)/B.Lt));
+    hxT = kxT - B.Lt*sin(btT);
+    dxp = dxp + w.*(hxT - hip(1,:));
+end
+dxp = circMean(dxp, 25);
+hip(1,:) = hip(1,:) + dxp;
+for s = 1:2
+    a = Q{s}.bf - Q{s}.bs;
+    Q{s} = ikLeg(Q{s}, hip, A{s}, B);  Q{s}.bf = Q{s}.bs + a;
 end
 R = Q{1};  L = Q{2};
 end
