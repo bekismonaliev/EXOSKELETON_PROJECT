@@ -1,0 +1,376 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                              Check                                               Status                                         Detail                                     
+    _________________________________________________________________________________________    ________    _______________________________________________________________________________
+
+    {'ID (ölçülen GRF, aşağıdan yukarı) ~ OpenSim ID'                                       }    {'PASS'}    {'r min 0.966, RMSE maks 6.7%'                                                }
+    {'ID (yük paylaşımı, yukarıdan aşağı) ~ OpenSim ID (yürüme)'                            }    {'INFO'}    {'r [0.41 0.75 0.88 0.23 0.67 0.77], RMSE% [24 24 20 31 35 34]'               }
+    {'Yurume: boyut, sonluluk, periyodiklik, destek toplamı'                                }    {'PASS'}    {'T = 1.235 s'                                                                }
+    {'Yurume: analitik dq ~ sayısal türev'                                                  }    {'PASS'}    {'maks fark 0.0010 rad/s'                                                     }
+    {'Yurume: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'              }    {'INFO'}    {'[0 4.5 0]'                                                                  }
+    {'Merdiven_Cikma: boyut, sonluluk, periyodiklik, destek toplamı'                        }    {'PASS'}    {'T = 1.400 s'                                                                }
+    {'Merdiven_Cikma: analitik dq ~ sayısal türev'                                          }    {'PASS'}    {'maks fark 0.0269 rad/s'                                                     }
+    {'Merdiven_Cikma: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'      }    {'INFO'}    {'[0 0 0]'                                                                    }
+    {'Merdiven_Inme: boyut, sonluluk, periyodiklik, destek toplamı'                         }    {'PASS'}    {'T = 1.400 s'                                                                }
+    {'Merdiven_Inme: analitik dq ~ sayısal türev'                                           }    {'PASS'}    {'maks fark 0.0105 rad/s'                                                     }
+    {'Merdiven_Inme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'       }    {'INFO'}    {'[0 0 0]'                                                                    }
+    {'Comelme: boyut, sonluluk, periyodiklik, destek toplamı'                               }    {'PASS'}    {'T = 3.000 s'                                                                }
+    {'Comelme: analitik dq ~ sayısal türev'                                                 }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                     }
+    {'Comelme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'             }    {'INFO'}    {'[0 0 0]'                                                                    }
+    {'One_Egilme: boyut, sonluluk, periyodiklik, destek toplamı'                            }    {'PASS'}    {'T = 3.000 s'                                                                }
+    {'One_Egilme: analitik dq ~ sayısal türev'                                              }    {'PASS'}    {'maks fark 0.0000 rad/s'                                                     }
+    {'One_Egilme: dış iskelet açı limiti dışında kalan oran [kalça diz bilek] sağ'          }    {'INFO'}    {'[0 0 0]'                                                                    }
+    {'Çömelme en alt nokta kalça/diz/gövde = Endo 2020 [124.6 125.2 33.2] deg'              }    {'PASS'}    {'[124.6 125.2 33.2]'                                                         }
+    {'Çömelme bilek dorsifleksiyonu (dengeden) / Endo 2020 25.9 ± 5.1 deg'                  }    {'INFO'}    {'32.5 deg'                                                                   }
+    {'Çömelme statik denge çözülebildi (tüm örnekler)'                                      }    {'PASS'}    {'dengesiz oran 0.000'                                                        }
+    {'Çömelme CoP ayak içinde'                                                              }    {'PASS'}    {'CoP [-0.026 -0.025] m; ayak [-0.053 0.126] m (bileğe göre)'                 }
+    {'Çömelme diz ekstansör momenti tepe (N·m/kg)'                                          }    {'INFO'}    {'1.36'                                                                       }
+    {'Öne eğilme pelvis tepe = Tafazzol 2014 53.0 deg'                                      }    {'PASS'}    {'53.0 deg'                                                                   }
+    {'Öne eğilme kalça tepe (dengeden) / Esola 1996 69.4 deg'                               }    {'INFO'}    {'71.7 deg'                                                                   }
+    {'Öne eğilme CoP ayak içinde'                                                           }    {'PASS'}    {'CoP [-0.055 -0.007] m; ayak [-0.053 0.126] m (bileğe göre)'                 }
+    {'Merdiven_Cikma: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'           }    {'PASS'}    {'[67.3 94.6 25.5 11.7] / hedef [67.5 94.5 25.5 11.5]'                        }
+    {'Merdiven_Cikma: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'         }    {'PASS'}    {'[0.48 0.54 0.86 1.26] / hedef [0.48 0.54 0.86 1.26]'                        }
+    {'Merdiven_Cikma: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)'}    {'PASS'}    {'0.227 / hedef 0.227'                                                        }
+    {'Merdiven_Cikma: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'      }    {'PASS'}    {0×0 char                                                                     }
+    {'Merdiven_Cikma: ham (kalibrasyon öncesi) açı / moment tepeleri'                       }    {'INFO'}    {'açı [65.7 103.2 -2.5 69.1] deg, moment [5.22 6.93 16.03 36.45 24.82] N·m/kg'}
+    {'Merdiven_Cikma: CoP kontrolü'                                                         }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil' }
+    {'Merdiven_Inme: tepe açılar [kalçaF dizF bilekPF bilekDF] = hedef (±2 deg)'            }    {'PASS'}    {'[41.5 93 30.4 19.7] / hedef [41.5 93 30 19.5]'                              }
+    {'Merdiven_Inme: tepe momentler [kalçaF kalçaE dizE bilekPF] = hedef (N·m/kg)'          }    {'PASS'}    {'[0.56 0.065 0.875 1.12] / hedef [0.56 0.065 0.875 1.12]'                    }
+    {'Merdiven_Inme: bilek DF momenti tepe = yürüme ID (OpenSim, ölçülmüş) hedefi (N·m/kg)' }    {'PASS'}    {'0.227 / hedef 0.227'                                                        }
+    {'Merdiven_Inme: sol bacak = sağ bacak (yarım periyot kaydırmalı) tepe değerleri'       }    {'PASS'}    {0×0 char                                                                     }
+    {'Merdiven_Inme: ham (kalibrasyon öncesi) açı / moment tepeleri'                        }    {'INFO'}    {'açı [48.9 106.2 9.3 79.4] deg, moment [0.78 0.63 1.95 0.79 2.2] N·m/kg'     }
+    {'Merdiven_Inme: CoP kontrolü'                                                          }    {'INFO'}    {'uygulanmaz: kalibre edilmiş (ölçeklenmiş) tau dinamik olarak tutarlı değil' }
+    {'Merdiven çıkma diz E / Riener 17x29 (derleme) 1.093 N·m/kg'                           }    {'INFO'}    {'0.86'                                                                       }
+    {'Merdiven inme diz E / Riener 17x29 (derleme) 1.345 N·m/kg'                            }    {'INFO'}    {'0.88'                                                                       }
+
+24/24 kontrol PASS (15 bilgi satırı)
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                         Check                                          Status                                      Detail                                
+    _______________________________________________________________________________    _________    ______________________________________________________________________
+
+    {'ML_Merdiven_Cikma: referans, duruşta batma <= 1 cm'                         }    {'PASS' }    {'0.00 cm'                                                           }
+    {'ML_Merdiven_Cikma: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'  }    {'PASS' }    {'0.00 cm'                                                           }
+    {'ML_Merdiven_Cikma: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)'}    {'PASS' }    {'1.00 cm'                                                           }
+    {'ML_Merdiven_Cikma: duruşta ayak eğimi ve topuk yüksekliği (medyan)'         }    {'BILGI'}    {'ayak -0 deg (negatif: parmak aşağı), topuk basamak üstünden 4.0 cm'}
+    {'ML_Merdiven_Cikma: basamaklar yürüme yönünde (yukarı)'                      }    {'PASS' }    {'rise +0.17 m, pelvis dx +1.51, dz +0.89 m'                         }
+    {'ML_Merdiven_Cikma: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm'}    {'PASS' }    {'batma 0.00 cm, salınım çakışma 0.00 cm (RMSE 0.07 deg)'            }
+    {'ML_Merdiven_Inme: referans, duruşta batma <= 1 cm'                          }    {'PASS' }    {'0.43 cm'                                                           }
+    {'ML_Merdiven_Inme: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)'   }    {'PASS' }    {'0.00 cm'                                                           }
+    {'ML_Merdiven_Inme: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)' }    {'PASS' }    {'0.10 cm'                                                           }
+    {'ML_Merdiven_Inme: duruşta ayak eğimi ve topuk yüksekliği (medyan)'          }    {'BILGI'}    {'ayak -0 deg (negatif: parmak aşağı), topuk basamak üstünden 0.1 cm'}
+    {'ML_Merdiven_Inme: basamaklar yürüme yönünde (aşağı)'                        }    {'PASS' }    {'rise -0.17 m, pelvis dx +1.66, dz -0.97 m'                         }
+    {'ML_Merdiven_Inme: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm' }    {'PASS' }    {'batma 0.41 cm, salınım çakışma 0.00 cm (RMSE 0.06 deg)'            }
+
+10/10 kontrol PASS (2 bilgi)
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+          Motion           Controller       Status                  Detail              
+    __________________    _____________    ________    _________________________________
+
+    {'Yürüme'        }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                          Check                                           Status                      Detail                  
+    _________________________________________________________________________________    ________    _________________________________________
+
+    {'ML_Yurume: manşet deriye girmiyor (batma 0 mm)'                               }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Yurume: manşet deriye temas ediyor (çevre medyan boşluğu <= 10 mm)'        }    {'PASS'}    {'en büyük medyan boşluk 4.1 mm'        }
+    {'ML_Yurume: çubuklar deri dışında (>= 5 mm)'                                   }    {'PASS'}    {'en küçük boşluk 10.0 mm'              }
+    {'ML_Yurume: kemer tişörtün dışında (batma 0 mm)'                               }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Yurume: kemer bele oturuyor (medyan boşluk <= 10 mm)'                      }    {'PASS'}    {'en büyük medyan boşluk 6.9 mm'        }
+    {'ML_Yurume: yerdeki ayakta taban boşluğu medyanı <= 3 mm'                      }    {'PASS'}    {'2.8 mm (görsel zemin kayması 6.1 mm)' }
+    {'ML_Yurume: taban zemine en çok 6 mm girer (itme anı)'                         }    {'PASS'}    {'en derin -1.3 mm'                     }
+    {'ML_Yurume: animasyon >= 20 fps (görünmez figure)'                             }    {'FAIL'}    {'17.0 fps, 19994 üçgen'                }
+    {'ML_Merdiven_Cikma: manşet deriye girmiyor (batma 0 mm)'                       }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Merdiven_Cikma: manşet deriye temas ediyor (çevre medyan boşluğu <= 10 mm)'}    {'PASS'}    {'en büyük medyan boşluk 4.2 mm'        }
+    {'ML_Merdiven_Cikma: çubuklar deri dışında (>= 5 mm)'                           }    {'PASS'}    {'en küçük boşluk 10.0 mm'              }
+    {'ML_Merdiven_Cikma: kemer tişörtün dışında (batma 0 mm)'                       }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Merdiven_Cikma: kemer bele oturuyor (medyan boşluk <= 10 mm)'              }    {'PASS'}    {'en büyük medyan boşluk 6.9 mm'        }
+    {'ML_Merdiven_Inme: manşet deriye girmiyor (batma 0 mm)'                        }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Merdiven_Inme: manşet deriye temas ediyor (çevre medyan boşluğu <= 10 mm)' }    {'PASS'}    {'en büyük medyan boşluk 4.3 mm'        }
+    {'ML_Merdiven_Inme: çubuklar deri dışında (>= 5 mm)'                            }    {'PASS'}    {'en küçük boşluk 10.0 mm'              }
+    {'ML_Merdiven_Inme: kemer tişörtün dışında (batma 0 mm)'                        }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Merdiven_Inme: kemer bele oturuyor (medyan boşluk <= 10 mm)'               }    {'PASS'}    {'en büyük medyan boşluk 6.9 mm'        }
+    {'ML_Comelme: manşet deriye girmiyor (batma 0 mm)'                              }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Comelme: manşet deriye temas ediyor (çevre medyan boşluğu <= 10 mm)'       }    {'PASS'}    {'en büyük medyan boşluk 4.2 mm'        }
+    {'ML_Comelme: çubuklar deri dışında (>= 5 mm)'                                  }    {'PASS'}    {'en küçük boşluk 10.0 mm'              }
+    {'ML_Comelme: kemer tişörtün dışında (batma 0 mm)'                              }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_Comelme: kemer bele oturuyor (medyan boşluk <= 10 mm)'                     }    {'PASS'}    {'en büyük medyan boşluk 6.9 mm'        }
+    {'ML_Comelme: yerdeki ayakta taban boşluğu medyanı <= 3 mm'                     }    {'PASS'}    {'1.0 mm (görsel zemin kayması -1.0 mm)'}
+    {'ML_Comelme: taban zemine en çok 6 mm girer (itme anı)'                        }    {'PASS'}    {'en derin -1.0 mm'                     }
+    {'ML_Comelme: animasyon >= 20 fps (görünmez figure)'                            }    {'FAIL'}    {'18.0 fps, 19994 üçgen'                }
+    {'ML_One_Egilme: manşet deriye girmiyor (batma 0 mm)'                           }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_One_Egilme: manşet deriye temas ediyor (çevre medyan boşluğu <= 10 mm)'    }    {'PASS'}    {'en büyük medyan boşluk 4.1 mm'        }
+    {'ML_One_Egilme: çubuklar deri dışında (>= 5 mm)'                               }    {'PASS'}    {'en küçük boşluk 10.0 mm'              }
+    {'ML_One_Egilme: kemer tişörtün dışında (batma 0 mm)'                           }    {'PASS'}    {'en derin 0.0 mm'                      }
+    {'ML_One_Egilme: kemer bele oturuyor (medyan boşluk <= 10 mm)'                  }    {'PASS'}    {'en büyük medyan boşluk 6.9 mm'        }
+    {'ML_One_Egilme: yerdeki ayakta taban boşluğu medyanı <= 3 mm'                  }    {'PASS'}    {'1.0 mm (görsel zemin kayması -1.0 mm)'}
+    {'ML_One_Egilme: taban zemine en çok 6 mm girer (itme anı)'                     }    {'PASS'}    {'en derin -1.0 mm'                     }
+
+PASS 31 / 33
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_ID" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In test_m3_simscape (line 16)] 
+[Warning: The model name 'Exo_Bilateral_M3' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3"
+at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In test_m3_simscape (line 40)] 
+[Warning: The model name 'Exo_Bilateral_M3' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3"
+at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In test_m3_simscape (line 40)] 
+         Hareket             Eklem       r     RMSE_pct     TepeAbs_Nm
+    __________________    ___________    _    __________    __________
+
+    {'Comelme'       }    {'Hip_R'  }    1    3.2017e-05      35.619  
+    {'Comelme'       }    {'Knee_R' }    1    2.1866e-05      6.2563  
+    {'Comelme'       }    {'Ankle_R'}    1    8.2841e-06     0.92097  
+    {'Comelme'       }    {'Hip_L'  }    1    3.2017e-05      35.619  
+    {'Comelme'       }    {'Knee_L' }    1    2.1866e-05      6.2563  
+    {'Comelme'       }    {'Ankle_L'}    1    8.2841e-06     0.92097  
+    {'Merdiven_Cikma'}    {'Hip_R'  }    1     8.791e-06      369.02  
+    {'Merdiven_Cikma'}    {'Knee_R' }    1    5.1316e-06      70.288  
+    {'Merdiven_Cikma'}    {'Ankle_R'}    1    2.3805e-09      7.2234  
+    {'Merdiven_Cikma'}    {'Hip_L'  }    1    7.6183e-06      346.03  
+    {'Merdiven_Cikma'}    {'Knee_L' }    1    4.7942e-06      70.288  
+    {'Merdiven_Cikma'}    {'Ankle_L'}    1    2.9036e-09      5.2336  
+
+[Warning: The model name 'Exo_Bilateral_M3' is shadowing another name in the MATLAB workspace or path. Type "which -all Exo_Bilateral_M3"
+at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In test_m3_simscape (line 52)] 
+                                       Check                                         Status                   Detail               
+    ____________________________________________________________________________    ________    ___________________________________
+
+    {'inverse Comelme: Simscape torku ~ 2B ters dinamik (serbest bacak)'       }    {'PASS'}    {'r min 1.0000, RMSE maks 0.00%'  }
+    {'forward Comelme: açık çevrim ilk 0.5 s referansı izler'                  }    {'PASS'}    {'RMSE deg [0 0 0 0 0 0]'         }
+    {'inverse Merdiven_Cikma: Simscape torku ~ 2B ters dinamik (serbest bacak)'}    {'PASS'}    {'r min 1.0000, RMSE maks 0.00%'  }
+    {'forward Merdiven_Cikma: açık çevrim ilk 0.5 s referansı izler'           }    {'PASS'}    {'RMSE deg [0 0 0.01 0 0.01 0.02]'}
+
+4/4 kontrol PASS
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+[Warning: The model name 'Exo_Bilateral_M3_ID' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_ID" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 64)
+In test_m3_closed_loop (line 24)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 24)] 
+ML_Yurume          PID       PASS  ΔE +1.8%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.33 deg  (33 s)
+ML_Merdiven_Cikma  PID       PASS  ΔE +0.2%, Δinsan -2.2%, RMSE 0.07/0.04 deg, Δq 0.09 deg  (15 s)
+ML_Merdiven_Inme   PID       PASS  ΔE -0.3%, Δinsan -0.3%, RMSE 0.06/0.06 deg, Δq 0.04 deg  (15 s)
+ML_Comelme         PID       PASS  ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg  (12 s)
+ML_One_Egilme      PID       PASS  ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg  (14 s)
+ML_Yurume          IMPEDANCE PASS  ΔE +2.1%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.34 deg  (13 s)
+ML_Yurume          MPC       PASS  ΔE +2.0%, Δinsan +2.0%, RMSE 0.27/0.37 deg, Δq 0.34 deg  (15 s)
+ML_Yurume          HYBRID    PASS  ΔE +1.9%, Δinsan +2.0%, RMSE 0.27/0.36 deg, Δq 0.34 deg  (15 s)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Yurume          PASS  RMSE 0.49 deg, E +1.2%, insan RMS +10.2% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Merdiven_Cikma  PASS  RMSE 0.66 deg, E +8.1%, insan RMS +98.0% (kütlesize göre)
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 41)] 
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In Simscape_Simulation_Manager (line 89)
+In test_m3_closed_loop (line 42)] 
+EXO KÜTLE ML_Comelme         PASS  RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)
+           Hareket           RMSE_kutlesiz_deg    RMSE_kutleli_deg    E_kutlesiz_J    E_kutleli_J    DeltaE_pct    InsanRMS_kutlesiz_Nm    InsanRMS_kutleli_Nm    DeltaInsan_pct    Tepe_kutleli_Nm    Kararli
+    _____________________    _________________    ________________    ____________    ___________    __________    ____________________    ___________________    ______________    _______________    _______
+
+    {'ML_Yurume'        }         0.35731             0.49229            335.15         339.31          1.2423            15.415                 16.986               10.194                80          true  
+    {'ML_Merdiven_Cikma'}        0.038692             0.65814            393.84         425.78          8.1105            7.3158                 14.488               98.032            57.484          true  
+    {'ML_Comelme'       }        0.085356             0.18227            339.17         335.99        -0.94008            15.358                 13.307              -13.354             61.26          true  
+
+           Hareket             Kontrolcu      Kararli_Sayisal    Kararli_Simscape    RMSE_Sayisal_deg    RMSE_Simscape_deg    DeltaQ_deg    E_Sayisal_J    E_Simscape_J    DeltaE_pct    InsanRMS_Sayisal_Nm    InsanRMS_Simscape_Nm    DeltaInsan_pct    Tepe_Sayisal_Nm    Tepe_Simscape_Nm    LimitOrani_Simscape    Sure_Simscape_s
+    _____________________    _____________    _______________    ________________    ________________    _________________    __________    ___________    ____________    __________    ___________________    ____________________    ______________    _______________    ________________    ___________________    _______________
+
+    {'ML_Yurume'        }    {'PID'      }         true               true                0.26903             0.35731           0.32671       329.11          335.15          1.8346           15.148                  15.415                1.7583               80                  80                0.1125              32.773     
+    {'ML_Merdiven_Cikma'}    {'PID'      }         true               true               0.074059            0.038692          0.094863       393.01          393.84         0.21053           7.4774                  7.3158               -2.1612           57.132              57.171                     0              15.003     
+    {'ML_Merdiven_Inme' }    {'PID'      }         true               true               0.063559            0.058099          0.040877        173.2          172.61        -0.33781           9.5219                  9.4963               -0.2685           50.841              50.644                     0              15.432     
+    {'ML_Comelme'       }    {'PID'      }         true               true               0.084433            0.085356         0.0047146       338.73          339.17         0.13009           15.363                  15.358             -0.030239           61.473              61.464                     0              12.386     
+    {'ML_One_Egilme'    }    {'PID'      }         true               true               0.060015            0.060703          0.019864       152.88           153.1         0.14544            14.31                  14.317              0.050088           53.223              53.213                     0               13.93     
+    {'ML_Yurume'        }    {'IMPEDANCE'}         true               true                0.27038             0.36237           0.33907        327.2          333.96          2.0667             15.2                  15.481                1.8472               80                  80               0.11165              13.399     
+    {'ML_Yurume'        }    {'MPC'      }         true               true                0.27428             0.36731           0.34389       328.14          334.54          1.9502            15.19                  15.494                2.0059               80                  80                0.1099              14.936     
+    {'ML_Yurume'        }    {'HYBRID'   }         true               true                0.26992             0.36174           0.34404       328.71          335.12          1.9492           15.158                  15.454                1.9566               80                  80               0.11277              14.958     
+
+[Warning: The model name 'Exo_Bilateral_M3_CL' is shadowing another name in the MATLAB workspace or path. Type "which -all
+Exo_Bilateral_M3_CL" at the command line to find the other uses of this name. You should change the name of the model to avoid problems.] 
+[> In build_exo_bilateral (line 64)
+In test_m3_closed_loop (line 62)] 
+                                        Check                                          Status                                Detail                            
+    ______________________________________________________________________________    ________    _____________________________________________________________
+
+    {'ML_Yurume PID: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +1.8%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.33 deg'  }
+    {'ML_Merdiven_Cikma PID: Simscape ~ sayısal çekirdek'                        }    {'PASS'}    {'ΔE +0.2%, Δinsan -2.2%, RMSE 0.07/0.04 deg, Δq 0.09 deg'  }
+    {'ML_Merdiven_Inme PID: Simscape ~ sayısal çekirdek'                         }    {'PASS'}    {'ΔE -0.3%, Δinsan -0.3%, RMSE 0.06/0.06 deg, Δq 0.04 deg'  }
+    {'ML_Comelme PID: Simscape ~ sayısal çekirdek'                               }    {'PASS'}    {'ΔE +0.1%, Δinsan -0.0%, RMSE 0.08/0.09 deg, Δq 0.00 deg'  }
+    {'ML_One_Egilme PID: Simscape ~ sayısal çekirdek'                            }    {'PASS'}    {'ΔE +0.1%, Δinsan +0.1%, RMSE 0.06/0.06 deg, Δq 0.02 deg'  }
+    {'ML_Yurume IMPEDANCE: Simscape ~ sayısal çekirdek'                          }    {'PASS'}    {'ΔE +2.1%, Δinsan +1.8%, RMSE 0.27/0.36 deg, Δq 0.34 deg'  }
+    {'ML_Yurume MPC: Simscape ~ sayısal çekirdek'                                }    {'PASS'}    {'ΔE +2.0%, Δinsan +2.0%, RMSE 0.27/0.37 deg, Δq 0.34 deg'  }
+    {'ML_Yurume HYBRID: Simscape ~ sayısal çekirdek'                             }    {'PASS'}    {'ΔE +1.9%, Δinsan +2.0%, RMSE 0.27/0.36 deg, Δq 0.34 deg'  }
+    {'ML_Yurume PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'        }    {'PASS'}    {'RMSE 0.49 deg, E +1.2%, insan RMS +10.2% (kütlesize göre)'}
+    {'ML_Merdiven_Cikma PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'}    {'PASS'}    {'RMSE 0.66 deg, E +8.1%, insan RMS +98.0% (kütlesize göre)'}
+    {'ML_Comelme PID: dış iskelet kütleli Simscape kararlı, RMSE <= 2 deg'       }    {'PASS'}    {'RMSE 0.18 deg, E -0.9%, insan RMS -13.4% (kütlesize göre)'}
+
+11/11 kontrol PASS
