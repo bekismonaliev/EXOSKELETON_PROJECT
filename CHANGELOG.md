@@ -294,3 +294,14 @@
   - `20261210_m2`: son koşu `200856` (MotionLibrary_checks 24/24 PASS); 6 eski koşu taşındı.
   - `20261210_m4`: son `M4_checks_20261210_143626.csv` (5/5 PASS); 8 eski dosya taşındı.
 - Commit edildi: `20261210_opensim/HumanTorque_*_143955` (tek koşu) ve 10.12 günlük logları (`log_20261210_*.txt`).
+
+## 2026-12-10 – M4-görsel adım 1–2: MakeHuman Collada ayrıştırıcı
+- Veri: `data/human_male_175/` (MakeHuman 1.2, CC0) git'e eklendi; kaynak ve lisans `docs/Data_Sources.md`.
+- Yeni: `01_Human_Model/Human_Mesh_Import.m`:
+  - Okunanlar: polylist (üçgenlere bölünüyor), UV, doku → köşe rengi (ten rengi sabit DefaultSkin), deri ağırlıkları, ters bağlama matrisleri, eklem hiyerarşisi.
+  - Y_UP → Z_UP: `Rc = [0 0 1; 1 0 0; 0 1 0]` (X ileri, Y sol).
+  - `reducepatch` ile 29470 → 20058 üçgen; ağırlık ve renk en yakın köşeden aktarılıyor.
+  - Önbellek: `human_mesh_cache.mat` (0.5 MB).
+- Yeni: `Human_Mesh_Segments.m`: 137 eklem 13 segmente eşleniyor (pelvis, gövde alt/üst, uyluk/baldır/ayak ×2, üst kol/ön kol ×2). Yüz kemikleri gövde üstüyle katı hareket ediyor.
+- Doğrulama: `06_Results/20261211_m4/mesh_bind_pose.png` (bind pose, önden ve yandan). Ağırlık toplamları 1; checkcode uyarısız.
+- Not: Mesh'te kalça eklemleri ±0.11 m, ayaklar ±0.20 m (A duruşu).

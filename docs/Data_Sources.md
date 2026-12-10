@@ -39,3 +39,10 @@
 ## Literatür değerleri
 
 Literatür değerleri ve kaynakları için bkz. `docs/M2_Motion_Library.md`. Özetler Europe PMC REST API'den alındı.
+
+## MakeHuman insan modeli (`data/human_male_175/`)
+
+- **Kaynak:** MakeHuman 1.2 (makehumancommunity.org) ile kullanıcı tarafından üretildi ve Collada olarak dışa aktarıldı (10.12.2026): `exports.dae` (Y_UP, metre), dokular `textures/`.
+- **İçerik:** temel mesh (8712 köşe), `male_casualsuit04` kıyafet, `shoes02` ayakkabı, `short01` saç, `highpolyeyes` gözler, `eyebrow009` kaş; "Default no toes" iskeleti (137 eklem); altı mesh'in hepsinde deri ağırlıkları.
+- **Lisans:** **CC0**. MakeHuman'ın ürettiği modeller (temel mesh, hedefler ve sistem varlıkları dahil) CC0 lisanslıdır; çıktı serbestçe kullanılabilir, atıf zorunlu değildir.
+- **Kullanım:** yalnız görsel. `Human_Mesh_Import` ile ayrıştırılır (önbellek `human_mesh_cache.mat`, yaklaşık 20 bin üçgene indirilmiş). Simülasyondaki kütle ve atalet değerleri bu mesh'ten **alınmaz** (OpenSim/Human_Parameters, varsayımsal).
