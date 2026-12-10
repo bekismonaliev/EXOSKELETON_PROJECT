@@ -246,7 +246,7 @@ for k = 1:3
     if k == 3, yline(ax, 2, '--', '≤ 2°', 'Color', [0.4 0.4 0.4], 'HandleVisibility','off'); end
     if k == 1, legend(ax, motTR, 'Location','northwest','Box','off'); end
 end
-title(tl,sprintf('M5-B Destek taraması — PID, senaryo: %s, Simscape, dış iskelet kütleli, bilek sınırı 70 N·m (simülasyon sonucu)',sc),'FontSize',11);
+title(tl,sprintf('M5-B Destek taraması — PID, senaryo: %s, Simscape, dış iskelet kütleli, bilek sınırı 80 N·m (simülasyon sonucu)',sc),'FontSize',11);
 exportgraphics(fig, fullfile(outDir,sprintf('M5_B_assist_sweep_%s.png',sc)), 'Resolution', 300);  close(fig);
 end
 
@@ -304,7 +304,7 @@ for s = 1:2
     end
 end
 title(tl, ['M5 Enerji–efor Pareto: seçim = efor azalması ≥ %30 ve RMSE ≤ 2° olanlar içinde en düşük enerji ' ...
-    '(mavi bölge: efor ≥ %30). Simscape, dış iskelet kütleli, bilek 70 N·m; simülasyon sonucu'], 'FontSize', 11);
+    '(mavi bölge: efor ≥ %30). Simscape, dış iskelet kütleli, bilek 80 N·m; simülasyon sonucu'], 'FontSize', 11);
 exportgraphics(fig, fullfile(outDir,'M5_Pareto_energy_effort.png'), 'Resolution', 300);  close(fig);
 S = cell2table(rows,'VariableNames',{'Senaryo','Hareket','Secilen','OrtGuc_W','Enerji_J','EforAzalma_pct','RMSE_deg', ...
     'EsitJ_Ayar','EsitJ_OrtGuc_W','EsitJ_EforAzalma_pct','EsitJ_RMSE_deg','UygunAdaySayisi'});
