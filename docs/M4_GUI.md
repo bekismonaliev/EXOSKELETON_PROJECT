@@ -56,4 +56,4 @@ Durum: 10.12.2026. Başlatma: `run_exo_platform` (veya `Exo_Platform_App`). Sonu
 
 Çıktılar: `06_Results/20261210_m4/scene_*.png`, `app_1.png`, `app_2.png`, `M4_checks_*.csv`.
 
-Not: Bilek tork sınırı 70 N·m'ye çıkarıldı (`docs/Exo_Design_Requirements.md` §2).
+Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirements.md` §2).
