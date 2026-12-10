@@ -192,3 +192,12 @@
 - Test: regresyon 32/32 (none modunda doyma yok, değişmedi); smoke 21/21.
 - Not: M5 tabloları (45 N·m ile üretilmişti) yeniden üretilecek.
 - Yedek: `_backup/20261210/asama11_bilek70/`.
+
+## 2026-12-10 – Merdiven inişi: düz ayak + salınım yolu
+- Karar (kullanıcı): Duruş ortasında ayak basamağa düz; burun önde basış yalnız ilk temasta. `Motion_Library` `flattenStance`.
+- Karar: Tam düz ayak bilek DF'sini 47.6°'ye çıkarıyordu (hedef 19.5°). Düz ayak açısı DF hedefinde sınırlanıyor; baldır çok eğikken topuk hafif kalkıyor.
+- Karar: İnişte salınan ayak önce kenarı aşıyor, sonra iniyor (`stairLeg`, iniş `u ≈ 0.45`'ten). Önceki yol basamak burnunun içinden geçiyordu.
+- Karar: `Exo_Scene`'de temas yoksa basamaklar tabana kadar yükseltiliyor. `test_m4_gui`'deki inme "BİLGİ" istisnası kaldırıldı.
+- Sonuç: inme tepe açıları hedefte; bilek limit dışı %20 → %0; animasyon batması 6.5 → 0 cm.
+- Test: `test_motion_library` 22/22, `test_m4_gui(false)` 5/5, `test_m3_closed_loop` 11/11, `test_human_torque` 25/25, smoke 21/21, regresyon 32/32, checkcode uyarısız. Süre bütçesi (2 saat) içinde kaldı; yedek plan (pelvis yüksekliği ayarı) gerekmedi.
+- Yedek: `_backup/20261210/asama12_inis/`.

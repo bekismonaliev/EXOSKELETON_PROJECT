@@ -21,18 +21,9 @@ for i = 1:numel(mot)
     gap = soleGap(F);                                       % 2 x N (R, L): taban - zemin/basamak üstü
     pen = -min(gap(:));  contact = all(min(gap,[],2) < 0.02);
     bs = '';  if isfield(F,'beltSpeed'), bs = sprintf(', bant %.2f m/s', F.beltSpeed); end
-    if strcmp(mot{i},'ML_Merdiven_Inme') && pen > 0.03
-        % Karar (10.12, sonuçtan SONRA): inişte kalan batma kinematik veriden (M2 kalibre iniş profili: duruş
-        % ayağı ~30 deg burun aşağı, salınan ayak basamak burnundan geçer); kenar ofseti taramasıyla en aza
-        % indirildi. Bilinen sınırlama olarak raporlanır, M2'de düzeltilmeli.
-        checks{end+1} = ['sahne ' mot{i} ': ayak zemine/basamağa uyumlu']; %#ok<AGROW>
-        status{end+1} = 'BILGI'; %#ok<AGROW>
-        detail{end+1} = sprintf('bilinen sınırlama (M2 iniş kinematiği): en derin batma %.1f cm', 100*pen); %#ok<AGROW>
-    else
     add(['sahne ' mot{i} ': ayak zemine/basamağa uyumlu'], pen <= 0.03 && contact, ...
         sprintf('en derin batma %.1f cm, en küçük boşluk R/L %.1f/%.1f cm, zemin %s%s', 100*pen, ...
         100*min(gap(1,:)), 100*min(gap(2,:)), F.Floor, bs));
-    end
     fig = figure('Visible','off','Position',[0 0 1600 450],'Color','w');
     tl = tiledlayout(fig,1,4,'TileSpacing','compact');
     ks = round(linspace(1, F.N, 5));  ks = ks(1:4);

@@ -71,6 +71,9 @@ switch name
             worst(m) = max(z0 + kq(:)*F.rise - PZ(:));
         end
         [F.stairPenetration, im] = min(worst);
+        if F.stairPenetration < 0                            % hiç temas yoksa basamakları tabana kadar yükselt
+            F.floorZ = z0 - F.stairPenetration;  F.stairPenetration = 0;
+        end
         F.stairX0 = x0 - offs(im);                           % k. basamak [stairX0, stairX0+tread] + k*tread
     otherwise
         F.Floor = 'flat';

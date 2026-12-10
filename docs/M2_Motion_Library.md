@@ -141,3 +141,16 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
 - Çıkış: RMSE 0.30°, dış iskelet enerjisi 361.5 J, insan RMS torku 16.3 N·m.
 - İniş: RMSE 0.08°, dış iskelet enerjisi 165.4 J, insan RMS torku 12.3 N·m.
 - Gerilim aşımı yok.
+
+## Merdiven inişi: duruşta düz ayak ve salınım yolu (10.12.2026)
+
+**Karar (kullanıcı):** Duruş ortasında bilek açısı "ayak basamağa düz" koşulundan hesaplanır; burun önde basış yalnız ilk temasta kalır. Kalibrasyon testleri geçmeye devam etmelidir.
+
+- `flattenStance`: Her bacağın kendi fazında bir pencere (%4–14 arası yükselir, %42–54 arası iner; duruş %0–60) ayak segment açısını `bf → 0` yapıyor. İlk temasta burun önde basış ve itme fazı, kalibre profilde kalıyor.
+- **Uzlaşma:** Tam düz ayak bu kalça/diz kinematiğinde bilek dorsifleksiyonunu 47.6°'ye çıkarıyordu (hedef 19.5°). Bu yüzden düz ayak açısı DF hedefinde sınırlanıyor (`bf = bs + min(−bs, DF_hedef)`). Baldır çok öne eğikken topuk hafifçe kalkıyor.
+- **Salınım yolu (`stairLeg`, yalnız iniş):** Ayak artık önce basamak kenarını aşıyor, sonra iniyor (iniş `u ≈ 0.45`'te başlıyor). Önceki sürümde ayak ileri gitmeden alçalıyor ve basamak burnunun içinden geçiyordu.
+- **Sonuç:**
+  - Tepe açılar [41.5 93 30.2 19.6]°, hedef [41.5 93 30 19.5]°; momentler hedefte. `test_motion_library` 22/22.
+  - Sağ bilekte açı limiti dışında kalma %20 → %0.
+  - Animasyonda ayak–basamak batması 6.5 cm → 0 cm (`test_m4_gui` 5/5).
+- Yedek: `_backup/20261210/asama12_inis/`.

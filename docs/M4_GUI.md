@@ -45,15 +45,15 @@ Durum: 10.12.2026. Başlatma: `run_exo_platform` (veya `Exo_Platform_App`). Sonu
 |---|---|
 | Sahne, yürüme: ayak–bant | PASS (batma 0.0 cm) |
 | Sahne, merdiven çıkma | PASS (batma 0.4 cm) |
-| Sahne, merdiven inme | **BİLGİ: bilinen sınırlama**, batma 6.5 cm |
+| Sahne, merdiven inme | PASS (batma 0 cm; 10.12 iniş kinematiği düzeltmesinden sonra) |
 | Sahne, çömelme ve öne eğilme | PASS |
 | Arayüz, yürüme / PID (Simscape, 3 s) | PASS: RMSE 0.77°, E 238 J, insan RMS 20.7 N·m |
 | Arayüz, merdiven çıkma / MPC | PASS: RMSE 0.65°, E 263 J, insan RMS 17.8 N·m |
 
 Ölçüt: sahnede batma ≤ 3 cm ve duruşta temas; arayüzde kararlı koşu, RMSE ≤ 2° ve metriklerin dolu olması.
 
-**Bilinen sınırlama (merdiven inme):** Kalibre edilmiş iniş profilinde (M2) duruş ayağı yaklaşık 30° burun aşağı eğik; salınan ayak üst basamağın burnundan geçiyor. Kenar ofseti taramasıyla batma 15–18 cm'den 6.5 cm'ye indi. Kalan kısım kinematik veriden geliyor ve M2'de düzeltilmeli (bilek kalibrasyonu duruşta ayağı düz tutmalı). Karar (sonuçtan sonra alındı): bu kontrol, sınırlama düzelene kadar "BİLGİ" olarak raporlanıyor.
+**Merdiven inme (çözüldü, 10.12.2026):** Önceki sürümde batma 6.5 cm idi; kaynak M2 iniş kinematiğiydi. Kinematik düzeltildi (`docs/M2_Motion_Library.md`). Sahnede ayrıca basamak yüksekliği, en derin nokta tam temas edecek kadar ayarlanıyor.
 
 Çıktılar: `06_Results/20261210_m4/scene_*.png`, `app_1.png`, `app_2.png`, `M4_checks_*.csv`.
 
-Not: Yürümede bilek torku 45 N·m limitinde zamanın yaklaşık %27'sinde doyuyor (PID, %60, dış iskelet kütleli). Bu durum M5'te ele alınacak.
+Not: Bilek tork sınırı 70 N·m'ye çıkarıldı (`docs/Exo_Design_Requirements.md` §2).
