@@ -229,3 +229,10 @@
   - PID-PSO'da g = 0.25 (alt sınır aktif).
   - W: optimum destek ağırlığa göre %19–75.
 - Test: regresyon 32/32, smoke 21/21, checkcode uyarısız.
+
+## 2026-12-10 – Mechanics Explorer toplu koşularda kapalı
+- Karar (kullanıcı): `build_exo_bilateral` her modelde `SimMechanicsOpenEditorOnUpdate = off` ayarlıyor. Parametre, Multibody blokları eklendikten sonra var olduğu için model sonunda ayarlanıyor.
+- `Simscape_Simulation_Manager`: ID modeli her koşuda `off`. CL modeli yalnız `Visualize = true` iken (arayüz "Mechanics Explorer" düğmesi) o koşu için `on`; `onCleanup` ile tekrar `off`.
+- Kayıtlı `.slx` dosyaları görsel güncellemesiyle (sonraki adım) yeniden kaydedilecek.
+- Test: çömelme 1 s Simscape koşusu kararlı, ayar CL/ID `off`; checkcode uyarısız.
+- Yedek: `_backup/20261210/asama15_mexp/`.

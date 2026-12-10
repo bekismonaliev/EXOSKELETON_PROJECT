@@ -218,6 +218,7 @@ for s = 1:2
     end
 end
 set_param(mdl,'ZoomFactor','FitSystem');
+set_param(mdl,'SimMechanicsOpenEditorOnUpdate','off');   % Karar 10.12: toplu koşularda Mechanics Explorer açılmaz
 if opts.Save
     here = fileparts(mfilename('fullpath'));  f = fullfile(here,[mdl '.slx']);
     if isfile(f)
