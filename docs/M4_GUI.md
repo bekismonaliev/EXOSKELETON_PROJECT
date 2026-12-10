@@ -96,13 +96,18 @@ Elle ayar (arayüzde "Mechanics Explorer" düğmesinden sonra, Explorer penceres
 
 Not: Otomatik oturumlarda Explorer hiç açılmadı. Arayüzdeki "Mechanics Explorer" düğmesinin pencereyi açtığı elle doğrulanmalı.
 
-## Arayüz 3B sahnesi: sabit kamera (11.12.2026)
+## Arayüz 3B sahnesi: başlangıç görünümü ve serbest bakış (11.12.2026)
 
-Karar (kullanıcı): sahne animasyon boyunca sabit; kamera insanı izlemez.
-- `Exo_Scene('build')` eksen sınırlarını bir kez hesaplıyor:
-  - merdivende: tüm ayak ve pelvis yolu ± pay (insanın tüm yolu ve altındaki basamaklar);
-  - koşu bandında: bandın tamamı;
-  - çömelme ve eğilmede: pelvis ± 0.9 m.
-- DataAspectRatio [1 1 1]; limit, oran ve kamera modları (konum, hedef, yukarı vektör, görüş açısı) `manual`. Eksen çizgileri, tick'ler ve etiketler gizli.
-- `frame` eksene dokunmuyor. Önceden merdivende kamera pelvisi izliyordu ve sınırlar her karede değişiyordu: basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m arasında oynuyordu.
-- Test: `test_m4_scene_lock` 15/15. Kontroller: sınırlar ve kamera kareler boyunca tam olarak aynı; modlar manual; insanın tüm yolu sınırların içinde. Görseller: `06_Results/20261211_m4/scene_lock_*.png`.
+Karar (kullanıcı): başlangıç kamera açısı sabit; fareyle döndürme, yakınlaştırma ve kaydırma her zaman serbest.
+- Kamera ve eksen sınırları yalnız `Exo_Scene('build')` (her simülasyonun animasyon başı) ve `Exo_Scene('reset')` ile ayarlanıyor. `reset`, başlık satırındaki **"Görünümü sıfırla"** düğmesine bağlı.
+- `frame` kamera ve sınır özelliklerine dokunmuyor; kullanıcının bakışı oynatma sırasında korunuyor. rotate3d, zoom, pan ve eksen araç çubuğu çalışıyor.
+- Önceden merdivende kamera pelvisi izliyor, sınırlar her karede değişiyordu: basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m arasında oynuyordu.
+- Başlangıç sınırları geniş: x ve z'de insanın tüm yolu (pelvis, baş üstü, ayaklar) + 0.5 m; koşu bandında bandın tamamı; y ±1 m. DataAspectRatio [1 1 1].
+- Görünüm: ızgara ve eksen kutusu açık, tick etiketleri gizli.
+- Tüm patch/surface/line nesnelerinde Clipping `off`: kaydırınca ya da döndürünce nesneler kaybolmuyor.
+- Test: `test_m4_scene_lock` 30/30 (5 hareket). Kontroller:
+  - kare güncellemesi kamera/sınırları değiştirmiyor;
+  - kullanıcı bakışı oynatmada korunuyor;
+  - sıfırlama başlangıca dönüyor;
+  - ızgara/kutu/tick ayarları doğru, Clipping kapalı, sınırlar yeterince geniş.
+  - Görseller: `06_Results/20261211_m4/scene_lock_*.png`.
