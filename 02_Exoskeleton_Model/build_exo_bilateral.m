@@ -79,14 +79,23 @@ hatM = B.pelvis.m + B.torso.m;
 hatC = (B.pelvis.m*B.pelvis.c + B.torso.m*(B.backRel(:) + B.torso.c))/hatM;
 inertia(mdl,'HAT',[860 200],hatM,[hatC(1) hatC(2) 0],B.pelvis.I + B.torso.I);
 conF(mdl,'Pelvis_Tilt','RConn',1,'HAT');
-visual(mdl,'HAT_vis',[860 120],[0.30 0.08 0.36],[hatC(1) 0.04 0],[0.85 0.70 0.55],hOp);
+% Görsel (Karar 10.12.2026; yalnız görünüm, kütleler Inertia bloklarında): insan yarı saydam, yuvarlak hatlı
+sc = D.Height/1.75;  br = B.backRel(:)';  P0 = {'Pelvis_Tilt','RConn',1};
+skin = [0.94 0.78 0.66];  shirt = [0.55 0.66 0.82];  pants = [0.32 0.37 0.52];  shoe = [0.14 0.14 0.17];
+vshape(mdl,P0,'HAT_pelvis',[860 120],'ell',[0.11 0.10 hz+0.07]*1,[-0.01 0.05 0],false,pants,hOp);
+vshape(mdl,P0,'HAT_torso',[860 160],'cyl',[0.14*sc 0.50*sc],[br(1) br(2)+0.25*sc 0],true,shirt,hOp);
+vshape(mdl,P0,'HAT_head',[860 200],'sph',0.11*sc,[br(1) br(2)+0.63*sc 0],false,skin,hOp);
+for zz = [-1 1]
+    vshape(mdl,P0,sprintf('HAT_arm%d',zz+2),[860 240+20*zz],'cyl',[0.04*sc 0.55*sc], ...
+        [br(1) br(2)+(0.47-0.275)*sc zz*0.19*sc],true,shirt,hOp);
+end
 if opts.ExoMass                                % dış iskelet pelvis çerçevesi (kinematik sürülür)
     inertia(mdl,'Exo_Pelvis',[860 20],X.pelvis.m,[X.pelvis.c 0],X.pelvis.I);
     conF(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis');
-    visual(mdl,'Exo_Pelvis_vis',[1060 20],[0.05 0.06 2*(hz + X.LateralOffset)],[-0.08 0 0],X.Color);
-    con(mdl,'Pelvis_Tilt','RConn',1,'Exo_Pelvis_vis_off','LConn',1);
+    wy = hz + X.LateralOffset;                 % kemer (bel) + sırt kutusu (batarya/elektronik)
+    vshape(mdl,P0,'Exo_Pelvis_belt',[1060 20],'brick',[0.05 0.08 2*wy],[-0.125 0.06 0],false,X.Color,1);
+    vshape(mdl,P0,'Exo_Pelvis_box',[1060 60],'brick',[0.07 0.16 0.24],[-0.185 0.08 0],false,[0.20 0.25 0.35],1);
 end
-con(mdl,'Pelvis_Tilt','RConn',1,'HAT_vis_off','LConn',1);
 % Pelvis girişleri
 blk(mdl,'pelvisIn','simulink/Sources/From Workspace',[150 560],'VariableName','pelvisIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
 blk(mdl,'pelvisDemux','simulink/Signal Routing/Demux',[250 560],'Outputs','9');
@@ -112,7 +121,7 @@ if isFwd
     blk(mdl,'qOut','simulink/Sinks/To Workspace',[1700 700],'VariableName','qOut','SaveFormat','Timeseries');
     blk(mdl,'wOut','simulink/Sinks/To Workspace',[1700 820],'VariableName','wOut','SaveFormat','Timeseries');
     add_line(mdl,'qMux/1','qOut/1');  add_line(mdl,'wMux/1','wOut/1');
-    if strcmp(mode,'closed'), closedLoop(mdl); end
+    if strcmp(mode,'closed'), closedLoop(mdl);  floorVis(mdl); end
 else
     blk(mdl,'qIn','simulink/Sources/From Workspace',[150 760],'VariableName','qIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
     blk(mdl,'qSign','simulink/Math Operations/Gain',[200 760],'Gain',mat2str(repmat([1 -1 1 1 -1 1],1,3)), ...
@@ -166,22 +175,26 @@ for s = 1:2
         G = seg{j};  sn = [S '_' segName{j}];
         inertia(mdl,sn,[xj+60 y0+110],G.m,[G.c(1) G.c(2) 0],G.I);
         conF(mdl,J,'RConn',1,sn);
-        if j < 3
-            visual(mdl,[sn '_vis'],[xj+60 y0+190],[0.10 len(j) 0.10],[0 -len(j)/2 0],[0.85 0.70 0.55],hOp);
+        PJ = {J,'RConn',1};  rr = [0.075 0.05 0.045]*sc;       % uyluk, baldır yarıçapı; bilek küresi
+        if j < 3                                       % yuvarlak uçlu silindir: gövde + proksimal küre
+            vshape(mdl,PJ,[sn '_vis'],[xj+60 y0+190],'cyl',[rr(j) len(j)],[0 -len(j)/2 0],true,pants,hOp);
+            vshape(mdl,PJ,[sn '_cap'],[xj+60 y0+230],'sph',rr(j),[0 0 0],false,pants,hOp);
         else
-            visual(mdl,[sn '_vis'],[xj+60 y0+190],[(B.mtpX-B.heelX) 0.05 0.09],[(B.mtpX+B.heelX)/2 -0.06 0],[0.55 0.45 0.40],hOp);
+            vshape(mdl,PJ,[sn '_vis'],[xj+60 y0+190],'brick',[(B.mtpX-B.heelX+0.04) -0.02-B.soleZ 0.09], ...
+                [(B.mtpX+0.04+B.heelX)/2 (B.soleZ-0.02)/2 0],false,shoe,0.6);
+            vshape(mdl,PJ,[sn '_cap'],[xj+60 y0+230],'sph',rr(3),[0 0 0],false,skin,hOp);
         end
-        con(mdl,J,'RConn',1,[sn '_vis_off'],'LConn',1);
         if opts.ExoMass                            % dış iskelet segmenti: kütle + çubuk + eklem aktüatörü
             XS = X.(lower(segName{j}));  zo = sign(zs(s))*X.LateralOffset;  en = [sn '_Exo'];
             inertia(mdl,en,[xj+60 y0+30],XS.m,[XS.c 0],XS.I);
             conF(mdl,J,'RConn',1,en);
             if j < 3, d3 = [0.03 len(j) 0.02];  o3 = [0 -len(j)/2 zo];
             else,     d3 = [(B.mtpX-B.heelX) 0.012 0.11];  o3 = [(B.mtpX+B.heelX)/2 -0.09 0]; end
-            visual(mdl,[en '_vis'],[xj+60 y0-40],d3,o3,X.Color);
-            con(mdl,J,'RConn',1,[en '_vis_off'],'LConn',1);
-            visual(mdl,[en '_mot'],[xj+60 y0-90],[0.08 0.08 0.05],[0 0 zo],X.MotorColor);
-            con(mdl,J,'RConn',1,[en '_mot_off'],'LConn',1);
+            vshape(mdl,PJ,[en '_vis'],[xj+60 y0-40],'brick',d3,o3,false,X.Color,1);          % dış yan çubuk / ayak plakası
+            vshape(mdl,PJ,[en '_mot'],[xj+60 y0-90],'cyl',[0.045 0.05],[0 0 zo],false,X.MotorColor,1);   % motor (eksen z)
+            if j < 3                                   % manşet
+                vshape(mdl,PJ,[en '_cuff'],[xj+60 y0-130],'cyl',[rr(j)+0.012 0.05],[0 -0.45*len(j) 0],true,[0.20 0.50 0.85],0.9);
+            end
         end
         if j < 3
             T = [sn '_to_' jn{j+1}];
@@ -289,16 +302,41 @@ blk(mdl,name,'sm_lib/Body Elements/Inertia',pos);
 set_param([mdl '/' name],'InertiaType','Custom','Mass',num2str(m,10),'CenterOfMass',mat2str(c,10), ...
     'MomentsOfInertia',mat2str([I I I],10),'ProductsOfInertia','[0 0 0]');
 end
-function visual(mdl,name,pos,dims,offset,color,opacity)
-% Kütlesiz görsel kutu (Mechanics Explorer); kütle ayrı Inertia bloğunda.
-if nargin < 7, opacity = 1; end
+function vshape(mdl,par,name,pos,shape,sz,offset,rotX,color,opacity)
+% Kütlesiz (1 mg) görsel katı: par = {blok, port türü, indis}. shape: 'brick' [dx dy dz], 'cyl' [r uzunluk]
+% (eksen z; rotX = true -> eksen y), 'sph' r, 'ell' [rx ry rz]. Kütle/atalet ayrı Inertia bloklarında.
 rt = [name '_off'];
-blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','None', ...
-    'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
-blk(mdl,name,'sm_lib/Body Elements/Brick Solid',pos,'BrickDimensions',mat2str(dims,6), ...
-    'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color),'GraphicOpacity',num2str(opacity));
+if rotX
+    blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','StandardAxis', ...
+        'RotationStandardAxis','+X','RotationAngle','90','TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
+else
+    blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','None', ...
+        'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
+end
+g = {'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color),'GraphicOpacity',num2str(opacity)};
+switch shape
+    case 'brick', blk(mdl,name,'sm_lib/Body Elements/Brick Solid',pos,'BrickDimensions',mat2str(sz,6),g{:});
+    case 'cyl',   blk(mdl,name,'sm_lib/Body Elements/Cylindrical Solid',pos,'CylinderRadius',num2str(sz(1),6),'CylinderLength',num2str(sz(2),6),g{:});
+    case 'sph',   blk(mdl,name,'sm_lib/Body Elements/Spherical Solid',pos,'SphereRadius',num2str(sz,6),g{:});
+    case 'ell',   blk(mdl,name,'sm_lib/Body Elements/Ellipsoidal Solid',pos,'EllipsoidRadii',mat2str(sz,6),g{:});
+end
+con(mdl,par{1},par{2},par{3},rt,'LConn',1);
 pr = get_param([mdl '/' rt],'PortHandles');
 add_line(mdl, pr.RConn(1), framePort(mdl,name), 'autorouting','on');
+end
+function floorVis(mdl)
+% Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (10x4) = [cx cy dx dy] satır başına tuğla.
+% Simscape_Simulation_Manager harekete göre doldurur (yürüme: koşu bandı zemini, merdiven: basamaklar).
+for i = 1:10
+    rt = sprintf('Floor%d_off',i);  nm = sprintf('Floor%d',i);
+    blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',[60 1000+50*i],'RotationMethod','None', ...
+        'TranslationMethod','Cartesian','TranslationCartesianOffset',sprintf('[clSteps(%d,1) clSteps(%d,2) 0]',i,i));
+    blk(mdl,nm,'sm_lib/Body Elements/Brick Solid',[150 1000+50*i],'BrickDimensions',sprintf('[clSteps(%d,3) clSteps(%d,4) 1.2]',i,i), ...
+        'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor','[0.72 0.70 0.66]');
+    con(mdl,'World','RConn',1,rt,'LConn',1);
+    pr = get_param([mdl '/' rt],'PortHandles');
+    add_line(mdl, pr.RConn(1), framePort(mdl,nm), 'autorouting','on');
+end
 end
 function conF(mdl,a,ta,ia,b)
 % a'nın portunu tek çerçeve portlu b bloğuna (Inertia/Solid) bağlar

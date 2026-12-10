@@ -89,6 +89,7 @@ if sopts.Rebuild || ~bdIsLoaded('Exo_Bilateral_M3_CL') || ~isequal(builtKey.CL, 
     build_exo_bilateral('closed', D, struct('Save', false, 'ExoMass', sopts.ExoMass));  builtKey.CL = keyCL;
 end
 Tc = o.ControlPeriod;
+assignin('base','clSteps',floorRows(D, motion, qf(:,1:100:end), ts(1:100:end)));   % görsel zemin/basamaklar
 % Mechanics Explorer yalnız Visualize = true iken (arayüz düğmesi) ve yalnız bu koşu için açılır; sonra kapatılır.
 vis = {'off','on'};  set_param('Exo_Bilateral_M3_CL','SimMechanicsOpenEditorOnUpdate',vis{1 + logical(sopts.Visualize)});
 meOff = onCleanup(@() set_param('Exo_Bilateral_M3_CL','SimMechanicsOpenEditorOnUpdate','off'));
@@ -145,6 +146,21 @@ R.Simscape = struct('Model','Exo_Bilateral_M3_CL','ExoMass',sopts.ExoMass,'TauFr
     'SolverSteps',nSolver,'ControllerCalls',st.nCall,'WallTime_s',toc(tic0),'Error',msg);
 R.HumanModelNote = ['Simscape closed_loop: insan plant içinde; tau_bio sanal çevre yükü (tau_serbest Simscape ' ...
     'ters dinamiğinden). Simülasyon sonucu; insan parametreleri (V3) varsayımsaldır.'];
+end
+
+function S = floorRows(D, motion, q, t)
+% Mechanics Explorer zemini (yalnız görsel): Exo_Scene ile aynı geometri, referans kinematikten.
+% 10 satır [cx cy dx dy]; kullanılmayan satırlar görünmeyecek kadar küçük ve uzakta.
+addpath(fullfile(fileparts(fileparts(mfilename('fullpath'))),'07_GUI'));
+F = Exo_Scene('prepare', struct('Time',t(:),'Q',q,'Motion',motion), D);
+S = repmat([0 -50 0.01 0.01], 10, 1);
+switch F.Floor
+    case 'stairs'
+        k = -2:7;  top = F.floorZ + k*F.rise;  zb = min(top) - 0.3;
+        S = [F.stairX0 + k'*F.tread + F.tread/2, (top' + zb)/2, F.tread*ones(10,1), top' - zb];
+    otherwise                                              % yürüme (koşu bandı) ve düz zemin
+        S(1,:) = [mean(F.pel(1,:)), F.floorZ - 0.03, 2.4, 0.06];
+end
 end
 
 function n = Motion_Library_Name(motion)
