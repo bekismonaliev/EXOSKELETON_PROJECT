@@ -130,3 +130,21 @@
 - Değişti: `Motion_Library.m` (`calibrateStairAngles`, `calibrateStairMoments`, `M.Calibration`), `test_motion_library.m`, `docs/M2_Motion_Library.md`, `docs/Exo_Design_Requirements.md` (merdiven aralıkları; bilek zarfı −30…33°, ±35° içinde), `docs/Data_Sources.md`. Yedek: `_backup/20261210/asama6_kalibrasyon/`.
 - Test: `test_motion_library` 22/22 PASS (önceden 18/22); regresyon 32/32; smoke 21/21; `test_m3_simscape` 4/4; checkcode uyarısız.
 - Sonuç (closed_loop PID, sağlıklı, %60; simülasyon): merdiven çıkma RMSE 0.30°, E 361.5 J, insan RMS 16.3 N·m; merdiven inme RMSE 0.08°, E 165.4 J, insan RMS 12.3 N·m; gerilim aşımı %0. Merdiven artık açı limitlerinin içinde.
+
+## 2026-12-10 – M3 adım 2: Simscape kapalı çevrim
+- Eklendi:
+  - `Motion_Library('pelvis', ...)`: kalça merkezi yolu ve pelvis eğimi, analitik türevlerle; yürüme dahil 5 hareket. Sayısal türevle fark ≤ 4e-4 (bağıl).
+  - `build_exo_bilateral('closed')` → `Exo_Bilateral_M3_CL.slx` (yeni dosya).
+  - `05_Simulation/Simscape_Controller_Step.m` ve `05_Simulation/Simscape_Simulation_Manager.m`.
+  - `test_m3_closed_loop.m`; `docs/M3_Simscape.md` güncellendi.
+- Karar: Kontrolcü, MATLAB Function bloğunda `coder.extrinsic` ile mevcut `Controller_Manager` / `Hybrid_Controller_Manager` kodunu çağırıyor (tek kod, iki plant). ZOH 1 ms.
+- Karar: Yük `d = tau_bio − tau_serbest(ref) − c·q̇_ref`; `tau_serbest` Simscape ters dinamik modelinden alınıyor.
+- Karar: Simscape'te açı limitleri yumuşak durdurucu (1e4 N·m/rad, 50 N·m·s/rad, varsayımsal). `LimitHitFrac` yalnız 0.1°'nin üstündeki girişi sayıyor.
+- Karar (kabul ölçütleri, sonuçlardan önce): kararlı, |ΔE| ≤ %10, |Δ insan RMS| ≤ %10, Simscape RMSE ≤ 2°.
+- Test: `test_m3_closed_loop` 8/8 PASS (5 hareket × PID + yürüme × Empedans/MPC/Hibrit).
+  - ΔE yürümede +%1.9…2.1, diğer hareketlerde ≤ +%0.7.
+  - Δ insan RMS ≤ %1.1.
+  - Yürümede fark diz hiperekstansiyon limitinden geliyor (yumuşak ve sert limit farkı).
+- Regresyon 32/32, smoke 21/21, checkcode uyarısız. Yedek: `_backup/20261210/asama7_m3cl/`.
+- Not: Yürüme verisinde (subject01_walk1) `pelvis_tx` neredeyse sabit (1.2 s'de −0.9 cm).
+- Not: MATLAB oturumu deneme lisansıyla çalışıyor ve lisansın 4 gün içinde bitmesi bekleniyor.
