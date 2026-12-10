@@ -61,8 +61,8 @@ for k = 1:N-1
     q(:,k+1) = q(:,k)+dt*dq(:,k+1);
 
     q(:,k+1) = min(max(q(:,k+1), ...
-        deg2rad([-35;0;-35;-35;0;-35])), ...
-        deg2rad([65;130;35;65;130;35]));
+        deg2rad(cfg.AngleLimitsDeg(:,1))), ...
+        deg2rad(cfg.AngleLimitsDeg(:,2)));   % 10.12: koda gömülü değer yerine cfg
 
 end
 

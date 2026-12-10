@@ -84,13 +84,15 @@ cfg.TorqueLimits = [
 ];
 
 % Joint angular limits (degrees)
+% Karar 10.12.2026: dış iskelet tasarım gereksinimi, 5 hareketin gerektirdiği aralıktan türetildi
+% (docs/Exo_Design_Requirements.md). Eski değer: kalça -35..65, diz 0..130, bilek -35..35.
 
 cfg.AngleLimitsDeg = [
-    -35  65
-      0 130
+    -30 130
+      0 140
     -35  35
-    -35  65
-      0 130
+    -30 130
+      0 140
     -35  35
 ];
 
@@ -99,12 +101,15 @@ cfg.AngleLimitsDeg = [
 % IMPORTANT:
 % These are illustrative simulation parameters.
 % They are not measured values from a real motor.
+% Karar 10.12.2026: VARSAYIMSAL 48 V, ~8000 rpm fırçasız motor (Ke*w = 0.06*838 rad/s ~ 50 V).
+% Eski değerler: Kt = Ke = 0.25, R = 0.35 (dişli N=100 ile gerilim ~%26 aşıyordu).
 
 motor = struct();
 
-motor.Kt = 0.25;        % Nm/A - Torque constant
-motor.R = 0.35;         % Ohm - Winding resistance
-motor.Ke = 0.25;        % V/(rad/s) - Back EMF constant
+motor.Kt = 0.06;        % Nm/A - Torque constant
+motor.R = 0.2;          % Ohm - Winding resistance
+motor.Ke = 0.06;        % V/(rad/s) - Back EMF constant
+motor.Label = 'Varsayımsal 48 V ~8000 rpm fırçasız motor, N=100, eta_g=0.9';
 
 motor.eta = 0.82;       % Motor efficiency
 motor.etaReg = 0.35;    % Regenerative energy recovery factor

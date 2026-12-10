@@ -9,7 +9,10 @@ function report = test_regression_none(mode)
 
 if nargin < 1, mode = 'check'; end
 cfg = setup_project();
+% Temel çizgideki motor (10.12.2026 öncesi): dişlisiz, Kt = Ke = 0.25, R = 0.35. Regresyon plant/kontrolcü
+% davranışını sınar; motor parametre kararları (dişli, yeni motor) enerjiyi bilinçli olarak değiştirir.
 cfg.Motor.GearRatio = 1;  cfg.Motor.GearEff = 1;
+cfg.Motor.Kt = 0.25;  cfg.Motor.Ke = 0.25;  cfg.Motor.R = 0.35;
 outDir = fullfile(cfg.Root,'06_Results','20261210_opensim');
 if ~isfolder(outDir), mkdir(outDir); end
 file = fullfile(outDir,'regression_baseline_none.mat');

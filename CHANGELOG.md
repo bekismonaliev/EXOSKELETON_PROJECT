@@ -86,3 +86,18 @@
   - Öne eğilme: kalça dengeden 71.7° (Esola 69.4°).
 - FAIL (bilinen sorun): Merdiven diz momenti literatürün 2–3 katı (2.97 / 2.23, literatür 1.09 / 1.35 N·m/kg) ve CoP ayak dışında. Legacy merdiven eğrileri dinamik olarak tutarsız; merdiven tau_bio şimdilik kullanılmamalı. Öneri: açık veri seti (Camargo 2021 / Reznick 2021).
 - Bilinen sorun (yeni): `cfg.AngleLimitsDeg` (kalça ≤ 65°) çömelmeyi (%49) ve eğilmeyi (%23) kırpıyor. Kapalı çevrim çömelmede insan RMS torku 205 N·m. Limitler değiştirilmedi (donanım kararı).
+
+## 2026-12-10 – Açı aralığı, yeni motor, Reznick 2021 (kısmi)
+- Karar: Dış iskelet açı aralığı kalça −30…130°, diz 0…140°, bilek ±35° (`cfg.AngleLimitsDeg`). Aralık 5 hareketin gerektirdiği zarftan türetilen tasarım gereksinimi; tablo `docs/Exo_Design_Requirements.md` içinde. Eski aralık: kalça −35…65, diz 0…130.
+- Değişti: `Simulation_Manager.m` ve `Hybrid_Simulation_Manager.m` açı kırpmasını artık koda gömülü değerden değil `cfg.AngleLimitsDeg`'den alıyor. Regresyon 32/32 birebir aynı; mevcut koşuların hiçbiri değişen sınırlara ulaşmıyor.
+- Karar: Motor Kt = Ke = 0.06, R = 0.2 Ω, Imax 35 A, Vmax 48 V, N = 100, η_g = 0.9. Etiket: "varsayımsal 48 V ~8000 rpm fırçasız motor" (`cfg.Motor.Label`). Eski motor: Kt = Ke = 0.25, R = 0.35.
+  - Gerilim aşım oranı tüm kontrolcü ve senaryolarda %0. Önceki motorda %26–28 idi.
+  - Yürüme enerjisi (sağlıklı, %60): 315–318 J (önceki 283–286 J). Kt küçüldüğü için bakır kaybı arttı.
+- Karar: `test_regression_none` temel çizgideki motoru kullanıyor (dişlisiz, Kt = Ke = 0.25, R = 0.35). Regresyon plant ve kontrolcü davranışını sınar; motor kararları enerjiyi bilinçli olarak değiştirir.
+- Reznick 2021 (figshare 5175254):
+  - Lisans CC0 (CC BY değil; figshare kaydında öyle). Kaynak ve içerik `docs/Data_Sources.md` içinde.
+  - Ayrı merdiven dosyası yok: tüm görevler `Normalized.mat` (1533 MB) içinde. 1 GB sınırı aşıldığı için **indirilmedi, kullanıcıya soruldu**.
+  - README'ye göre merdivende eklem momenti ve kuvvet plakası verisi **yok**; tau_bio bu veriden alınamaz. Yalnız README ve örnek betik `data/external/Reznick2021/` altına indirildi (`.gitignore`'da).
+- Sonuç (yeni aralık + yeni motor, closed_loop PID, sağlıklı): ML_Comelme RMSE 0.08°, E 338.7 J, insan RMS 15.4 N·m, limitte kalma yok. ML_One_Egilme RMSE 0.06°, E 152.9 J, insan RMS 14.3 N·m.
+- Test: regresyon 32/32; `run_smoke_tests` 21/21; `test_human_torque('all')` 25/25; `test_motion_library` 18/22 (merdiven moment ve CoP FAIL, değişmedi); checkcode uyarısız.
+- Yedek: `_backup/20261210/asama5_limit_motor/`.

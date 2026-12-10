@@ -90,8 +90,9 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
    - Sonuçta diz momenti literatürün 2–3 katı, bilek dorsifleksiyonu en fazla 69° (gerçekçi değil).
    - Merdiven `tau_bio` değerleri şu an **kullanılmamalı**.
    - Önerilen çözüm: açık bir veri setinden merdiven kinematiği ve momentleri almak. Adaylar: Camargo ve ark. 2021, *J Biomech* (stairs/ramps/level-ground) ve Reznick ve ark. 2021, *Sci Data*. Yürümede olduğu gibi Fourier uyumu ve aynı arayüz kullanılır.
-2. **Dış iskelet açı limitleri** (`cfg.AngleLimitsDeg`, kalça −35…65°, bilek ±35°) çömelme ve eğilmeyi kırpıyor.
-   - Kalça limit dışında kalan oran: çömelmede %48.6, eğilmede %23.1. Bilek limit dışında kalan oran: merdiven inişte %51.9.
-   - Kapalı çevrim çömelmede (PID) dış iskelet zamanın %41'inde kalça limitinde kalıyor ve insan RMS torku 205 N·m'ye çıkıyor.
-   - Limitler bir donanım tasarım kararı; değiştirilmedi.
+2. **Dış iskelet açı limitleri (çözüldü).**
+   - İlk sürümdeki limitler (kalça −35…65°) çömelmenin %48.6'sını, eğilmenin %23.1'ini kırpıyordu. Kapalı çevrim çömelmede (PID) insan RMS torku 205 N·m'ye çıkıyordu.
+   - Yeni aralık kalça −30…130°, diz 0…140°, bilek ±35° (`docs/Exo_Design_Requirements.md`).
+   - Yeni aralıkla kapalı çevrim çömelme: RMSE 0.08°, insan RMS torku 15.4 N·m, limite takılma yok.
+   - Merdivende bilek (legacy, güvenilir değil) hâlâ %25 (çıkış) ve %52 (iniş) oranında limit dışında.
 3. **Yukarıdan aşağı ters dinamik** dinamik hareketlerde (yürüme, merdiven) yaklaşık kalıyor. Hatanın kaynağı HAT ivmesi tahmini ve çift destekte moment paylaşımı. Statik ve simetrik hareketlerde (çömelme, eğilme) neredeyse kesin.
