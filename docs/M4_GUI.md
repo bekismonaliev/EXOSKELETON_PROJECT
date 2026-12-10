@@ -75,7 +75,23 @@ Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirement
   - Veri doğruydu: dört kontrolcüde de 6x401, NaN yok, −80…41 N·m. Hata canlı uifigure'da oluşuyor ve batch'te yeniden üretilemedi.
   - Çizim ayrı fonksiyona taşındı. Her çizimde eksen sıfırlanıyor (limit modları, görünüm 2B, lejant), veri yönü 6xN'e getiriliyor, y sınırları veriden açıkça ayarlanıyor; veri yoksa eksende uyarı yazıyor.
   - Test: önceden bozulmuş eksende (3B görünüm, y 0–1 elle, dikey çizgiler) dört seçenek doğru çiziliyor: `06_Results/20261210_m4/plot_panel_walking.png`.
-- **Mechanics Explorer:** "Mechanics Explorer" düğmesiyle açılınca yan görünüm (`Front`, x-y sagital düzlem) + Fit uygulanıyor (`Simscape_Simulation_Manager > meSideView`).
-  - Kullanılan fonksiyonlar ME araç çubuğunun çağırdığı belgelenmemiş iç fonksiyonlar (`simmechanics.sli.internal.explorer.setView/fitView`).
-  - Batch modunda ME açılmadığı için **elle doğrulanmalı**. Başarısız olursa yalnız uyarı yazılıyor.
+- **Mechanics Explorer:** açılış görünümü kodu (`meSideView`) 11.12.2026'da kaldırıldı; aşağıdaki "Mechanics Explorer görünümü (elle)" bölümüne bakın.
 - **Başlık:** 3B görünüm başlığı eksenin içinden üstteki ayrı bir etiket satırına taşındı; eksen araç çubuğuyla çakışmıyor.
+
+## Mechanics Explorer görünümü (elle, 11.12.2026)
+
+Zemin ve basamaklar yarı saydam (opaklık 0.3) ve 0.7 m genişlikte; insanı örtmez (`build_exo_bilateral/floorVis`, `Simscape_Simulation_Manager/floorRows`).
+
+Açılış görünümü koddan ayarlanmıyor:
+- Önceki `meSideView` belgelenmemiş iç fonksiyonları (`simmechanics.sli.internal.explorer.setView/fitView`) kullanıyordu.
+- 11.12'de masaüstü modunda denendi. Simülasyondan sonra 90 s beklendi; Explorer bu sürede açılmadı ve her çağrı "Multibody Explorer is not open" hatası verdi.
+- R2026b `sm_lib`'de Camera Frame bloğu yok; kameralar yalnız Explorer'ın Camera Manager'ından tanımlanıyor.
+- Bu yüzden kod kaldırıldı (30 dk sınırı, Karar kullanıcı).
+
+Elle ayar (arayüzde "Mechanics Explorer" düğmesinden sonra, Explorer penceresinde):
+1. Araç çubuğunda **View → Standard Views → Front**: yan görünüm (model x-y sagital düzlemde, yerçekimi −y).
+2. Yandan-üstten görünüm için sol tuşla sürükleyerek kamerayı yaklaşık 20–30° yukarı döndürün. Ya da **Isometric** seçip yatayda döndürün.
+3. **Fit to View** (araç çubuğu): insan ve zemin ekrana sığar; insanı ortalamak için orta tuşla kaydırın, tekerlekle yakınlaştırın.
+4. İsteğe bağlı: **Camera Manager → New Camera** ile bu görünümü kaydedin. Kamerayı dünyaya (World) bağlarsanız sabit kalır, pelvise bağlarsanız insanı izler. Kamera Explorer yapılandırmasında saklanır. Model koşuda betikle yeniden kurulduğu için kalıcı olmayabilir.
+
+Not: Otomatik oturumlarda Explorer hiç açılmadı. Arayüzdeki "Mechanics Explorer" düğmesinin pencereyi açtığı elle doğrulanmalı.
