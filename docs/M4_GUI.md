@@ -95,3 +95,14 @@ Elle ayar (arayüzde "Mechanics Explorer" düğmesinden sonra, Explorer penceres
 4. İsteğe bağlı: **Camera Manager → New Camera** ile bu görünümü kaydedin. Kamerayı dünyaya (World) bağlarsanız sabit kalır, pelvise bağlarsanız insanı izler. Kamera Explorer yapılandırmasında saklanır. Model koşuda betikle yeniden kurulduğu için kalıcı olmayabilir.
 
 Not: Otomatik oturumlarda Explorer hiç açılmadı. Arayüzdeki "Mechanics Explorer" düğmesinin pencereyi açtığı elle doğrulanmalı.
+
+## Arayüz 3B sahnesi: sabit kamera (11.12.2026)
+
+Karar (kullanıcı): sahne animasyon boyunca sabit; kamera insanı izlemez.
+- `Exo_Scene('build')` eksen sınırlarını bir kez hesaplıyor:
+  - merdivende: tüm ayak ve pelvis yolu ± pay (insanın tüm yolu ve altındaki basamaklar);
+  - koşu bandında: bandın tamamı;
+  - çömelme ve eğilmede: pelvis ± 0.9 m.
+- DataAspectRatio [1 1 1]; limit, oran ve kamera modları (konum, hedef, yukarı vektör, görüş açısı) `manual`. Eksen çizgileri, tick'ler ve etiketler gizli.
+- `frame` eksene dokunmuyor. Önceden merdivende kamera pelvisi izliyordu ve sınırlar her karede değişiyordu: basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m arasında oynuyordu.
+- Test: `test_m4_scene_lock` 15/15. Kontroller: sınırlar ve kamera kareler boyunca tam olarak aynı; modlar manual; insanın tüm yolu sınırların içinde. Görseller: `06_Results/20261211_m4/scene_lock_*.png`.

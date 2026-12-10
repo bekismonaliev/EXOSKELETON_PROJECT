@@ -446,3 +446,18 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
 - Açık nokta: arayüzdeki "Mechanics Explorer" düğmesinin pencereyi açtığı elle doğrulanmalı (otomatik oturumlarda açılmadı).
 - Test: checkcode temiz; `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11 (sayılar aynı). Log: `06_Results/log_20261211_me_floor.txt`.
 - Yedek: `_backup/20261211/` (`*_A.m`, `docs/M4_GUI.md`).
+
+## 2026-12-11 – Arayüz sahnesi: sabit kamera ve eksen kilidi (B)
+- Hata (kullanıcı): merdivende arayüz kamerası insanı izliyordu ve eksen sınırları her karede değişiyordu. Basamaklar ayağın altından kayıyor gibi görünüyor, sahne yamuluyordu (görünen aralık 1.5–2.4 m).
+- Düzeltme (`Exo_Scene`): sınırlar `build`'de bir kez, insanın tüm yolunu kapsayacak şekilde hesaplanıyor. Ayrıca:
+  - DataAspectRatio [1 1 1]; limit, oran ve kamera modları manual (konum, hedef, yukarı vektör, görüş açısı sabit).
+  - Eksen çizgileri ve tick'ler gizli (`axis off`); `frame` eksene dokunmuyor.
+  - Aynı kilitler beş harekete de uygulanıyor.
+- Yeni test `test_m4_scene_lock`: 15/15 PASS (5 hareket × sabitlik, kilit, kapsama).
+- Hesaplar değişmedi:
+  - `test_regression_none` 32/32 birebir aynı; smoke 21/21.
+  - `test_motion_library` 24/24, `test_stairs_geometry` 10/10.
+  - `test_m4_mesh` FAIL yok (şarjda yürüme 31, çömelme 37 fps).
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11. checkcode temiz.
+  - Log: `06_Results/log_20261211_scene_lock.txt`.
+- Yedek: `_backup/20261211/07_GUI/Exo_Scene.m` (madde 3'ten önceki sürüm); motor değişikliği sonrası sürüm git geçmişinde (62f958b).
