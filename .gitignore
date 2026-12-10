@@ -10,3 +10,6 @@ _to_delete/
 slprj/
 *.asv
 *.slxc
+
+# Harici veri setleri (büyük; kaynak ve lisans docs/ altında)
+data/external/

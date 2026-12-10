@@ -14,6 +14,7 @@ m=[D.SegmentMass.Thigh D.SegmentMass.Shank D.SegmentMass.Foot ...
    D.SegmentMass.Thigh D.SegmentMass.Shank D.SegmentMass.Foot];
 J=max(m.*(L.^2)/3,0.025)';
 limits=cfg.TorqueLimits(:);
+qlo=deg2rad(cfg.AngleLimitsDeg(:,1)); qhi=deg2rad(cfg.AngleLimitsDeg(:,2));   % 10.12: koda gömülü değer yerine cfg
 if strcmp(ho.HumanModel,'closed_loop')
  cf=@(qr,qq,dqr,dqq,st,h,lim,In) Controller_Manager(controller,qr,qq,dqr,dqq,st,h,lim,In);
  R=Human_Torque_Model('simulate',cf,upper(char(controller)),D,motion,duration,assist,cfg,J,ho);
@@ -30,7 +31,7 @@ for k=1:N-1
  dq(:,k+1)=dq(:,k)+dt*ddq;
  q(:,k+1)=q(:,k)+dt*dq(:,k+1);
  % Numerical safety bounds
- q(:,k+1)=min(max(q(:,k+1),deg2rad([-35;0;-35;-35;0;-35])),deg2rad([65;130;35;65;130;35]));
+ q(:,k+1)=min(max(q(:,k+1),qlo),qhi);
 end
 [qref(:,N),dqref(:,N)]=Motion_Generator(t(N),motion,0);
 tau(:,N)=tau(:,N-1);
