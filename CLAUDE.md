@@ -30,6 +30,20 @@ Fiziksel HIL tez kapsamı DIŞINDA; "sanal test platformu / SIL" diye adlandır.
 - M4: Arayüz (`07_GUI`) — demo düzeni; hareket/kontrolcü/yardım seçimi; Simscape'i çalıştırıp sonuçları göster; 3B görünüm (Mechanics Explorer + arayüz içi animasyon); tork/enerji/RMSE/efor paneli.
 - M5: Kontrolcü karşılaştırması, destek taraması, PSO/GA ile enerji optimizasyonu, tez grafikleri.
 
+## TAKVİM (KESİN, 10.12.2026) — kapsam buna göre kısılır
+- **17 Aralık 2026: FİNAL SUNUM.** Arayüz 5 hareketi Simscape ile çalıştırıyor olmalı; sunumda canlı demo + yedek ekran kaydı.
+- **28 Aralık 2026: basılı tez teslimi.**
+- Mevcut MATLAB lisansı 14 Aralık'ta bitiyor; kullanıcı sonrasında başka lisansla devam edecek. 14 Aralık'tan önce TÜM sonuçlar dosyaya yazılmış olmalı.
+
+Günlük plan:
+- 10 Ara: M3 kapanış (dış iskelet kütleleri, en fazla 1 alt adım) → M4 arayüz iskeleti.
+- 11–12 Ara: M4 arayüz: 5 hareket, kontrolcü/yardım/senaryo seçimi, animasyon (koşu bandı), metrik paneli. 12 Ara akşamı ÖZELLİK DONDURMA.
+- 13 Ara: M5 sonuçları: 4 kontrolcü × 5 hareket × 2 senaryo (%60); destek taraması (0–100 %, en uygun destek oranı = enerji optimizasyonu sonucu). PSO/GA yalnızca vakit kalırsa (tek kontrolcü kazancı, kısa bütçe).
+- 14 Ara: tez/sunum grafikleri `06_Results/final/` altına (PNG 300 dpi + CSV); arayüz ekran kaydı; `docs/` güncel. Lisans bitmeden her şey commit.
+- 15–16 Ara: yalnızca hata düzeltme + sunum hazırlığı. Yeni özellik YOK.
+- 18–27 Ara: tez metni; kod değişikliği yalnızca hata için.
+Kapsam dışı (zaman yoksa): STL/gerçek kemik geometrisi, temas dinamiği, kapsamlı PSO/GA, fiziksel HIL.
+
 ## MATLAB'ı çalıştırma
 ```bat
 matlab -sd "C:\Users\W11\Documents\EXOSKELETON_PROJECT" -batch "setup_project; validate_project; run_smoke_tests"
@@ -87,4 +101,5 @@ Adımlar:
 - Bilinmeyen bir ayarı tahminle değiştirme; mevcut değeri yaz, kullanıcıya sor.
 - Kazanç, motor ve antropometri değerleri varsayımsaldır; rapor/grafiklerde bunu belirt.
 - Her değişiklikten sonra: `checkcode`, `run_smoke_tests`, ilgili karşılaştırma; sonucu `CHANGELOG.md`'ye tarihli satırla ekle.
+- **Simscape/MATLAB işlerini ASLA paralel çalıştırma** (10.12.2026, kullanıcı): her zaman sırayla ve tek MATLAB oturumunda, ön planda. İki oturum aynı modeli (`Exo_Bilateral_M3_CL`) aynı anda kurunca 16 GB RAM'de bilgisayar çöküyor; paralel M5-A/M5-B koşusu bu yüzden sonuçsuz kaldı.
 - Kullanıcıyla Türkçe konuş.
