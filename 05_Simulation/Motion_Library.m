@@ -49,6 +49,19 @@ switch lower(op)
         if nargin >= 4 && ~isempty(varargin{3}), D = varargin{3}; else, D = PROF; end
         [M, CACHE] = getModel(CACHE, name, D);
         [varargout{1:max(nargout,1)}] = sampleModel(M, t(:)', D);
+    case 'kin'
+        % K = Motion_Library('kin', ad, t, D): segment açıları β, türevleri ve kalça merkezi yolu
+        % (Sagittal_Inverse_Dynamics girdi biçimi). Yalnız sentetik hareketler (yürüme hariç).
+        name = canon(varargin{1});  t = varargin{2};
+        if nargin >= 4 && ~isempty(varargin{3}), D = varargin{3}; else, D = PROF; end
+        [M, CACHE] = getModel(CACHE, name, D);
+        if strcmp(M.Kind,'opensim'), error('Motion_Library:kin','kin yürüme için tanımlı değil'); end
+        K = kinFromCoef(M, t(:)');
+        ph = mod(t(:)', M.T);
+        K.w = [interp1([M.tGrid M.T], [M.wGrid(1,:) M.wGrid(1,1)], ph); ...
+               interp1([M.tGrid M.T], [M.wGrid(2,:) M.wGrid(2,1)], ph)];
+        K.Body = M.Body;
+        varargout{1} = K;
     otherwise
         error('Motion_Library:op','Bilinmeyen işlem: %s',op);
 end
@@ -234,8 +247,8 @@ end
 function K = kinFromCoef(M, t)
 [K.bP,K.dbP,K.ddbP] = fev(M.c.bP, t, M.T, M.H);
 [K.bT,K.dbT,K.ddbT] = fev(M.c.bT, t, M.T, M.H);
-[hx,~,ddhx] = fev(M.c.hx, t, M.T, M.H);  [hz,~,ddhz] = fev(M.c.hz, t, M.T, M.H);
-K.hip = [hx + M.vx*t; hz + M.vz*t];  K.ddhip = [ddhx; ddhz];
+[hx,dhx,ddhx] = fev(M.c.hx, t, M.T, M.H);  [hz,dhz,ddhz] = fev(M.c.hz, t, M.T, M.H);
+K.hip = [hx + M.vx*t; hz + M.vz*t];  K.dhip = [dhx + M.vx; dhz + M.vz];  K.ddhip = [ddhx; ddhz];
 for sd = {'R','L'}
     Q = struct();
     for f = {'bt','bs','bf'}

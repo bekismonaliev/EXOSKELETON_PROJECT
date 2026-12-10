@@ -1,0 +1,222 @@
+function mdl = build_exo_bilateral(mode, D, opts)
+%BUILD_EXO_BILATERAL  Simscape Multibody bilateral alt ekstremite modelini BETİKLE kurar (M3, 10.12.2026).
+%
+%   mdl = build_exo_bilateral('forward', D)   eklemler tork girişli (tauIn), q/w çıkışı (qOut, wOut)
+%   mdl = build_exo_bilateral('inverse', D)   eklemler hareket girişli (qIn), tork çıkışı (tauOut)
+%   opts.Save (varsayılan true): 02_Exoskeleton_Model\<mdl>.slx olarak YENİ adla kaydeder.
+%     Var olan eski .slx dosyalarına dokunmaz; aynı adlı dosya varsa _backup\<tarih>\02_Exoskeleton_Model'e
+%     kopyalandıktan sonra yenisi yazılır.
+%
+%   Yapı (sagittal düzlem; x ileri, y yukarı, z sağa = OpenSim çerçevesi; yerçekimi -y):
+%     World -> Prismatic X -> Prismatic Y -> Revolute Z (pelvis eğimi β_p)  [kinematik sürülür: pelvisIn]
+%     Pelvis çerçevesi = kalça merkezi. Sağ/sol kalça z = ±yarı kalça genişliği (OpenSim hip_r z ölçekli).
+%     Her bacak: Kalça (Rev Z) -> Uyluk -> Diz (Rev Z) -> Baldır -> Bilek (Rev Z) -> Ayak.
+%   Kütle/atalet: OpenSim_Body_Model(D) (gait2354 subject01, profile ölçekli). Dış iskelet segment kütleleri
+%   HENÜZ EKLENMEDİ (bilinmiyor; sonraki adım). HAT (pelvis+gövde) pelvis çerçevesinde, kinematik sürülür.
+%   İşaret: Simscape eklem açısı = takipçinin tabana göre z etrafında dönüşü.
+%     kalça_sim = kalça fleksiyonu, diz_sim = -diz fleksiyonu, bilek_sim = dorsifleksiyon.
+%     Diz işareti model içindeki Gain(-1) bloklarıyla dönüştürülür; giriş/çıkışlar PROJE işaretindedir.
+%   Girdiler (workspace, [t, ...] matris; hareket girişlerinde türevler DOĞRUDAN verilir, filtre yok):
+%     pelvisIn [t, x y tilt, dx dy dtilt, ddx ddy ddtilt]   (m, rad; tilt = β_p, CCW +)
+%     forward: tauIn [t, 6 tork N·m]
+%     inverse: qIn   [t, q(6), dq(6), ddq(6)]               (rad, rad/s, rad/s^2; PROJE işareti)
+%   Sıra [Hip_R Knee_R Ankle_R Hip_L Knee_L Ankle_L].
+
+if nargin < 1 || isempty(mode), mode = 'forward'; end
+if nargin < 2 || isempty(D), D = Human_Parameters(1.75,75); end
+if nargin < 3, opts = struct(); end
+if ~isfield(opts,'Save'), opts.Save = true; end
+mode = lower(mode);
+assert(any(strcmp(mode,{'forward','inverse'})), 'mode: forward | inverse');
+mdl = 'Exo_Bilateral_M3';  if strcmp(mode,'inverse'), mdl = 'Exo_Bilateral_M3_ID'; end
+B = OpenSim_Body_Model(D);
+hz = 0.0855522*B.LengthScale;                 % OpenSim subject01 hip_r z ofseti (m), ölçekli
+
+if bdIsLoaded(mdl), close_system(mdl,0); end
+new_system(mdl);  load_system('sm_lib');  load_system('nesl_utility');
+set_param(mdl,'SolverName','ode23t','StopTime','4','RelTol','1e-5','MaxStep','1e-3');
+
+% ---- Ortak bloklar ----
+blk(mdl,'World','sm_lib/Frames and Transforms/World Frame',[30 300]);
+blk(mdl,'Mech','sm_lib/Utilities/Mechanism Configuration',[30 400],'UniformGravity','Constant','GravityVector','[0 -9.81 0]');
+blk(mdl,'Solver','nesl_utility/Solver Configuration',[30 480]);
+con(mdl,'Mech','RConn',1,'World','RConn',1);
+con(mdl,'Solver','RConn',1,'World','RConn',1);
+
+% ---- Pelvis sürücüsü: Prismatic X, Prismatic Y, Revolute Z (kinematik) ----
+blk(mdl,'RT_X_in','sm_lib/Frames and Transforms/Rigid Transform',[150 300],'RotationMethod','StandardAxis','RotationStandardAxis','+Y','RotationAngle','90','TranslationMethod','None');
+blk(mdl,'Pelvis_X','sm_lib/Joints/Prismatic Joint',[250 300],'MotionActuationMode','InputMotion','TorqueActuationMode','ComputedTorque');
+blk(mdl,'RT_X_out','sm_lib/Frames and Transforms/Rigid Transform',[350 300],'RotationMethod','StandardAxis','RotationStandardAxis','+Y','RotationAngle','-90','TranslationMethod','None');
+blk(mdl,'RT_Y_in','sm_lib/Frames and Transforms/Rigid Transform',[450 300],'RotationMethod','StandardAxis','RotationStandardAxis','+X','RotationAngle','-90','TranslationMethod','None');
+blk(mdl,'Pelvis_Y','sm_lib/Joints/Prismatic Joint',[550 300],'MotionActuationMode','InputMotion','TorqueActuationMode','ComputedTorque');
+blk(mdl,'RT_Y_out','sm_lib/Frames and Transforms/Rigid Transform',[650 300],'RotationMethod','StandardAxis','RotationStandardAxis','+X','RotationAngle','90','TranslationMethod','None');
+blk(mdl,'Pelvis_Tilt','sm_lib/Joints/Revolute Joint',[750 300],'MotionActuationMode','InputMotion','TorqueActuationMode','ComputedTorque');
+con(mdl,'World','RConn',1,'RT_X_in','LConn',1);
+con(mdl,'RT_X_in','RConn',1,'Pelvis_X','LConn',1);
+con(mdl,'Pelvis_X','RConn',1,'RT_X_out','LConn',1);
+con(mdl,'RT_X_out','RConn',1,'RT_Y_in','LConn',1);
+con(mdl,'RT_Y_in','RConn',1,'Pelvis_Y','LConn',1);
+con(mdl,'Pelvis_Y','RConn',1,'RT_Y_out','LConn',1);
+con(mdl,'RT_Y_out','RConn',1,'Pelvis_Tilt','LConn',1);
+% HAT (pelvis + gövde, dik duruş) - görsel ve kütle; kinematik sürüldüğü için bacak dinamiğini etkilemez
+hatM = B.pelvis.m + B.torso.m;
+hatC = (B.pelvis.m*B.pelvis.c + B.torso.m*(B.backRel(:) + B.torso.c))/hatM;
+inertia(mdl,'HAT',[860 200],hatM,[hatC(1) hatC(2) 0],B.pelvis.I + B.torso.I);
+conF(mdl,'Pelvis_Tilt','RConn',1,'HAT');
+visual(mdl,'HAT_vis',[860 120],[0.30 0.08 0.36],[hatC(1) 0.04 0],[0.35 0.35 0.45]);
+con(mdl,'Pelvis_Tilt','RConn',1,'HAT_vis_off','LConn',1);
+% Pelvis girişleri
+blk(mdl,'pelvisIn','simulink/Sources/From Workspace',[150 560],'VariableName','pelvisIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+blk(mdl,'pelvisDemux','simulink/Signal Routing/Demux',[250 560],'Outputs','9');
+add_line(mdl,'pelvisIn/1','pelvisDemux/1');
+pn = {'SPS_px','SPS_py','SPS_pt'};  pu = {'m','m','rad'};
+for c = 1:3
+    spsD(mdl,pn{c},[350 470+50*c],pu{c});                 % konum, hız, ivme doğrudan (filtre yok)
+    for d = 0:2, add_line(mdl,sprintf('pelvisDemux/%d',c+3*d),sprintf('%s/%d',pn{c},d+1)); end
+end
+con(mdl,'SPS_px','RConn',1,'Pelvis_X','LConn',2);
+con(mdl,'SPS_py','RConn',1,'Pelvis_Y','LConn',2);
+con(mdl,'SPS_pt','RConn',1,'Pelvis_Tilt','LConn',2);
+
+% ---- Bacaklar ----
+if strcmp(mode,'forward')
+    blk(mdl,'tauIn','simulink/Sources/From Workspace',[150 760],'VariableName','tauIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+    blk(mdl,'tauDemux','simulink/Signal Routing/Demux',[250 760],'Outputs','6');
+    add_line(mdl,'tauIn/1','tauDemux/1');
+    blk(mdl,'qMux','simulink/Signal Routing/Mux',[1600 700],'Inputs','6');
+    blk(mdl,'wMux','simulink/Signal Routing/Mux',[1600 820],'Inputs','6');
+    blk(mdl,'qOut','simulink/Sinks/To Workspace',[1700 700],'VariableName','qOut','SaveFormat','Timeseries');
+    blk(mdl,'wOut','simulink/Sinks/To Workspace',[1700 820],'VariableName','wOut','SaveFormat','Timeseries');
+    add_line(mdl,'qMux/1','qOut/1');  add_line(mdl,'wMux/1','wOut/1');
+else
+    blk(mdl,'qIn','simulink/Sources/From Workspace',[150 760],'VariableName','qIn','Interpolate','on','OutputAfterFinalValue','Holding final value');
+    blk(mdl,'qSign','simulink/Math Operations/Gain',[200 760],'Gain',mat2str(repmat([1 -1 1 1 -1 1],1,3)), ...
+        'Multiplication','Element-wise(K.*u)');               % proje -> Simscape işareti (diz -1), q/dq/ddq
+    blk(mdl,'qDemux','simulink/Signal Routing/Demux',[270 760],'Outputs','18');
+    add_line(mdl,'qIn/1','qSign/1');  add_line(mdl,'qSign/1','qDemux/1');
+    blk(mdl,'tauMux','simulink/Signal Routing/Mux',[1600 700],'Inputs','6');
+    blk(mdl,'tauOut','simulink/Sinks/To Workspace',[1700 700],'VariableName','tauOut','SaveFormat','Timeseries');
+    add_line(mdl,'tauMux/1','tauOut/1');
+end
+sides = {'R','L'};  zs = [hz -hz];  jn = {'Hip','Knee','Ankle'};
+for s = 1:2
+    S = sides{s};  y0 = 80 + (s-1)*420;  x0 = 950;
+    blk(mdl,[S '_HipOffset'],'sm_lib/Frames and Transforms/Rigid Transform',[x0 y0],'RotationMethod','None', ...
+        'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str([0 0 zs(s)]));
+    con(mdl,'Pelvis_Tilt','RConn',1,[S '_HipOffset'],'LConn',1);
+    prev = [S '_HipOffset'];
+    seg = {B.thigh, B.shank, B.foot};  len = [B.Lt B.Ls 0];  segName = {'Thigh','Shank','Foot'};
+    for j = 1:3
+        J = [S '_' jn{j}];  xj = x0 + 120 + (j-1)*230;
+        if strcmp(mode,'forward')
+            blk(mdl,J,'sm_lib/Joints/Revolute Joint',[xj y0],'TorqueActuationMode','InputTorque','MotionActuationMode','ComputedMotion', ...
+                'SensePosition','on','SenseVelocity','on');
+            if isfield(opts,'q0')                              % başlangıç durumu (proje işareti, rad)
+                idx0 = (s-1)*3 + j;  sg0 = 1 - 2*(j == 2);
+                set_param([mdl '/' J],'PositionTargetSpecify','on','PositionTargetPriority','High', ...
+                    'PositionTargetValue',num2str(sg0*opts.q0(idx0),12),'PositionTargetValueUnits','rad', ...
+                    'VelocityTargetSpecify','on','VelocityTargetPriority','High', ...
+                    'VelocityTargetValue',num2str(sg0*opts.dq0(idx0),12),'VelocityTargetValueUnits','rad/s');
+            end
+        else
+            blk(mdl,J,'sm_lib/Joints/Revolute Joint',[xj y0],'TorqueActuationMode','ComputedTorque','MotionActuationMode','InputMotion', ...
+                'SenseTorqueForce','on');
+        end
+        con(mdl,prev,'RConn',1,J,'LConn',1);
+        % segment kütlesi ve görseli
+        G = seg{j};  sn = [S '_' segName{j}];
+        inertia(mdl,sn,[xj+60 y0+110],G.m,[G.c(1) G.c(2) 0],G.I);
+        conF(mdl,J,'RConn',1,sn);
+        if j < 3
+            visual(mdl,[sn '_vis'],[xj+60 y0+190],[0.07 len(j) 0.07],[0 -len(j)/2 0],[0.85 0.70 0.55]);
+        else
+            visual(mdl,[sn '_vis'],[xj+60 y0+190],[(B.mtpX-B.heelX) 0.05 0.09],[(B.mtpX+B.heelX)/2 -0.06 0],[0.3 0.3 0.3]);
+        end
+        con(mdl,J,'RConn',1,[sn '_vis_off'],'LConn',1);
+        if j < 3
+            T = [sn '_to_' jn{j+1}];
+            blk(mdl,T,'sm_lib/Frames and Transforms/Rigid Transform',[xj+150 y0],'RotationMethod','None', ...
+                'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str([0 -len(j) 0]));
+            con(mdl,J,'RConn',1,T,'LConn',1);
+            prev = T;
+        end
+        % sinyaller (proje işareti; diz -1)
+        idx = (s-1)*3 + j;  sg = 1 - 2*(j == 2);
+        gn = [J '_sgn'];
+        if strcmp(mode,'forward')
+            blk(mdl,gn,'simulink/Math Operations/Gain',[xj-60 y0+260],'Gain',num2str(sg));
+            add_line(mdl,sprintf('tauDemux/%d',idx),[gn '/1']);
+            blk(mdl,[J '_tau'],'nesl_utility/Simulink-PS Converter',[xj y0+260],'Unit','N*m','FilteringAndDerivatives','zero');
+            add_line(mdl,[gn '/1'],[J '_tau/1']);
+            con(mdl,[J '_tau'],'RConn',1,J,'LConn',2);
+            psS(mdl,[J '_q'],[xj+100 y0+300],'rad');  psS(mdl,[J '_w'],[xj+100 y0+340],'rad/s');
+            con(mdl,J,'RConn',2,[J '_q'],'LConn',1);  con(mdl,J,'RConn',3,[J '_w'],'LConn',1);
+            blk(mdl,[J '_qs'],'simulink/Math Operations/Gain',[xj+170 y0+300],'Gain',num2str(sg));
+            blk(mdl,[J '_ws'],'simulink/Math Operations/Gain',[xj+170 y0+340],'Gain',num2str(sg));
+            add_line(mdl,[J '_q/1'],[J '_qs/1']);  add_line(mdl,[J '_w/1'],[J '_ws/1']);
+            add_line(mdl,[J '_qs/1'],sprintf('qMux/%d',idx));  add_line(mdl,[J '_ws/1'],sprintf('wMux/%d',idx));
+        else
+            spsD(mdl,[J '_qin'],[xj y0+260],'rad');
+            for d = 0:2, add_line(mdl,sprintf('qDemux/%d',idx+6*d),sprintf('%s_qin/%d',J,d+1)); end
+            con(mdl,[J '_qin'],'RConn',1,J,'LConn',2);
+            psS(mdl,[J '_t'],[xj+100 y0+300],'N*m');
+            con(mdl,J,'RConn',2,[J '_t'],'LConn',1);
+            blk(mdl,[J '_ts'],'simulink/Math Operations/Gain',[xj+170 y0+300],'Gain',num2str(sg));
+            add_line(mdl,[J '_t/1'],[J '_ts/1']);
+            add_line(mdl,[J '_ts/1'],sprintf('tauMux/%d',idx));
+        end
+    end
+end
+set_param(mdl,'ZoomFactor','FitSystem');
+if opts.Save
+    here = fileparts(mfilename('fullpath'));  f = fullfile(here,[mdl '.slx']);
+    if isfile(f)
+        bk = fullfile(fileparts(here),'_backup',char(datetime('now','Format','yyyyMMdd')),'02_Exoskeleton_Model');
+        if ~isfolder(bk), mkdir(bk); end
+        copyfile(f, fullfile(bk,[mdl '_' char(datetime('now','Format','HHmmss')) '.slx']));
+    end
+    save_system(mdl, f);
+end
+end
+
+% ---------------------------------------------------------------------------------------------
+function blk(mdl,name,lib,pos,varargin)
+add_block(lib,[mdl '/' name],'Position',[pos pos+[60 40]]);
+if ~isempty(varargin), set_param([mdl '/' name],varargin{:}); end
+end
+function con(mdl,a,ta,ia,b,tb,ib)
+pa = get_param([mdl '/' a],'PortHandles');  pb = get_param([mdl '/' b],'PortHandles');
+add_line(mdl, pa.(ta)(ia), pb.(tb)(ib), 'autorouting','on');
+end
+function inertia(mdl,name,pos,m,c,I)
+blk(mdl,name,'sm_lib/Body Elements/Inertia',pos);
+set_param([mdl '/' name],'InertiaType','Custom','Mass',num2str(m,10),'CenterOfMass',mat2str(c,10), ...
+    'MomentsOfInertia',mat2str([I I I],10),'ProductsOfInertia','[0 0 0]');
+end
+function visual(mdl,name,pos,dims,offset,color)
+% Kütlesiz görsel kutu (Mechanics Explorer); kütle ayrı Inertia bloğunda.
+rt = [name '_off'];
+blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','None', ...
+    'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
+blk(mdl,name,'sm_lib/Body Elements/Brick Solid',pos,'BrickDimensions',mat2str(dims,6), ...
+    'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color));
+pr = get_param([mdl '/' rt],'PortHandles');
+add_line(mdl, pr.RConn(1), framePort(mdl,name), 'autorouting','on');
+end
+function conF(mdl,a,ta,ia,b)
+% a'nın portunu tek çerçeve portlu b bloğuna (Inertia/Solid) bağlar
+pa = get_param([mdl '/' a],'PortHandles');
+add_line(mdl, pa.(ta)(ia), framePort(mdl,b), 'autorouting','on');
+end
+function h = framePort(mdl,b)
+ph = get_param([mdl '/' b],'PortHandles');
+if ~isempty(ph.RConn), h = ph.RConn(1); else, h = ph.LConn(1); end
+end
+function spsD(mdl,name,pos,unit)
+% Hareket girişi: konum, hız ve ivme kullanıcıdan (giriş 1, 2, 3); filtre yok.
+blk(mdl,name,'nesl_utility/Simulink-PS Converter',pos,'Unit',unit,'FilteringAndDerivatives','provide', ...
+    'UdotUserProvided','2');
+end
+function psS(mdl,name,pos,unit)
+blk(mdl,name,'nesl_utility/PS-Simulink Converter',pos,'Unit',unit);
+end

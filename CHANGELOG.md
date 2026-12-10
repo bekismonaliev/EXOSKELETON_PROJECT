@@ -101,3 +101,18 @@
 - Sonuç (yeni aralık + yeni motor, closed_loop PID, sağlıklı): ML_Comelme RMSE 0.08°, E 338.7 J, insan RMS 15.4 N·m, limitte kalma yok. ML_One_Egilme RMSE 0.06°, E 152.9 J, insan RMS 14.3 N·m.
 - Test: regresyon 32/32; `run_smoke_tests` 21/21; `test_human_torque('all')` 25/25; `test_motion_library` 18/22 (merdiven moment ve CoP FAIL, değişmedi); checkcode uyarısız.
 - Yedek: `_backup/20261210/asama5_limit_motor/`.
+
+## 2026-12-10 – M3 adım 1: Simscape bilateral model betikle kuruldu ve doğrulandı
+- İnceleme (salt okunur; MD5 değişmedi): `Full_Exoskeleton_3D_Bilateral.slx` içinde sol taraftaki 12 blok hiç bağlı değil (45 port boşta). Sağ eklemlerin tork ve sensör portları da boşta; kütleler yoğunluğu 1000 kg/m³ olan kutular; eklem limitleri ±90°. `Full_Exoskeleton_3D.slx` yalnız sağ bacak ve hareket girişli. Bu, Bilinen sorun #8'i netleştiriyor.
+- Karar: Eski modeller onarılmadı. Yeni model `02_Exoskeleton_Model/build_exo_bilateral.m` betiğiyle kuruluyor: `Exo_Bilateral_M3.slx` (tork girişli) ve `Exo_Bilateral_M3_ID.slx` (hareket girişli). Yeni adla kaydediliyor; aynı adlı dosya varsa önce `_backup` altına kopyalanıyor.
+  - Pelvis X, Y ve eğim kinematik olarak sürülüyor.
+  - Gövde parametreleri `OpenSim_Body_Model` ile alınıyor (sayısal çekirdekle aynı kaynak).
+- Karar: Hareket girişlerinde konum, hız ve ivme doğrudan veriliyor (Simulink-PS `provide`, filtre yok). 2 ms filtreli ilk sürümde merdivende r = 0.986 kaldı; 0.5 ms filtre denemesi daha kötü sonuç verdi (r 0.06–0.99).
+- Eklendi: `Motion_Library('kin', ...)` ve kalça hızı (`K.dhip`); `test_m3_simscape.m`; `docs/M3_Simscape.md`.
+- Karar (kabul ölçütleri): inverse için r ≥ 0.99 ve RMSE ≤ %5 tepe-tepe; forward için açık çevrimde ilk 0.5 s RMSE ≤ 2°.
+- Test: `test_m3_simscape` 4/4 PASS.
+  - inverse (çömelme, merdiven çıkma): Simscape torku 2B ters dinamikle r = 1.0000, RMSE ≤ %0.02.
+  - forward: açık çevrimde RMSE < 0.005°.
+  - Regresyon 32/32, smoke 21/21, checkcode uyarısız.
+- Not: Başarısız ara koşuların çıktıları `_to_delete/06_Results/20261210_m3/` altına taşındı.
+- Bekleyen karar: Reznick 2021 merdiven verisi (`Normalized.mat` 1.53 GB, yalnız kinematik).
