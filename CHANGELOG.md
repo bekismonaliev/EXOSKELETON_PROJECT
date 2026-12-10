@@ -148,3 +148,13 @@
 - Regresyon 32/32, smoke 21/21, checkcode uyarısız. Yedek: `_backup/20261210/asama7_m3cl/`.
 - Not: Yürüme verisinde (subject01_walk1) `pelvis_tx` neredeyse sabit (1.2 s'de −0.9 cm).
 - Not: MATLAB oturumu deneme lisansıyla çalışıyor ve lisansın 4 gün içinde bitmesi bekleniyor.
+
+## 2026-12-10 – M3 adım 3: dış iskelet segment kütleleri (varsayımsal)
+- Karar (kullanıcı): MATLAB lisansı 4 gün içinde bitiyor. Öncelik sırası: (a) dış iskelet kütleleri, (b) M4 arayüz, (c) M5 sonuçları, (d) son gün tüm sonuçlar CSV/PNG olarak. Yürümede koşu bandı görünümü (veriye ilerleme eklenmeyecek); merdivende pelvis `Motion_Library`'den ilerliyor.
+- Eklendi: `02_Exoskeleton_Model/Exo_Parameters.m`. Değerler: pelvis 4.0, uyluk 2.2, baldır 1.6, ayak 0.6 kg (taraf başına); toplam 12.8 kg; varsayımsal.
+- Değişti: `build_exo_bilateral` (`opts.ExoMass`, dış iskelet görselleri, yarı saydam insan) ve `Simscape_Simulation_Manager`.
+  - `sopts.ExoMass` varsayılan true. Model D veya ExoMass değişince kendiliğinden yeniden kuruluyor.
+  - Ters dinamik modeli kütlesiz kalıyor.
+- Test: `test_m3_closed_loop` 11/11 PASS. Çapraz doğrulama 8/8 değişmedi.
+  - Kütleli koşu: yürüme RMSE 0.77°, insan RMS +%6.3; merdiven çıkma +%5.7; çömelme −%13.4. Enerji değişimi ≤ %1.3.
+- Yedek: `_backup/20261210/asama8_exokutle/`.
