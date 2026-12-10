@@ -88,9 +88,20 @@ switch name
         d = struct('T',[],'H',[],'Source','OpenSim gait2354 subject01 IK + ID (opensim-models)');
     case {'Merdiven_Cikma','Merdiven_Inme'}
         d = struct('T',1.4,'H',20,'Source', ...
-            'legacy stairAngles/ik2 (geometrik IK); basamak 17x29 cm (Riener 2002); T=1.4 s legacy (varsayımsal)');
+            ['KALİBRE EDİLMİŞ PROFİL: legacy stairAngles/ik2 dalga biçimi, tepe açı ve momentler Riener 2002 + ' ...
+             'Protopapadaki 2007 ortalamasına kalibre (Böhme 2022 Tablo A1/A2); basamak 17x29 cm; T=1.4 s legacy (varsayımsal)']);
         d.rise = 0.17;  d.tread = 0.29;  d.stance = 0.6;              % basamak: Riener 2002 17.0x29.0 cm
         d.trunkDeg = 8;  if strcmp(name,'Merdiven_Inme'), d.trunkDeg = 4; d.rise = -0.17; end  % legacy (varsayımsal)
+        % Kalibrasyon hedefleri: Riener 2002 ve Protopapadaki 2007 tepe değerlerinin ortalaması (yalnız biri
+        % varsa o). Kaynak tablo: Böhme ve ark. 2022, Wearable Technologies 3:e5, DOI 10.1017/wtc.2022.1, Tablo A1-A2.
+        % Açı (deg): kalça F, diz F, bilek PF, bilek DF.  Moment (N·m/kg): kalça F, kalça E, diz E, bilek PF.
+        if strcmp(name,'Merdiven_Cikma')    % Riener / Protopapadaki
+            d.cal = struct('hipF',mean([70 65]),'kneeF',mean([95 94]),'anklePF',mean([20 31]),'ankleDF',mean([12 11]), ...
+                'mHipF',mean([0.20 0.76]),'mHipE',0.54,'mKneeE',mean([1.14 0.58]),'mAnklePF',1.26);
+        else
+            d.cal = struct('hipF',mean([43 40]),'kneeF',mean([95 91]),'anklePF',mean([20 40]),'ankleDF',mean([18 21]), ...
+                'mHipF',mean([0.60 0.52]),'mHipE',mean([0.00 0.13]),'mKneeE',mean([1.35 0.40]),'mAnklePF',1.12);
+        end
     case 'Comelme'
         d = struct('T',3.0,'H',6,'Source', ...
             'Endo 2020 Tablo 1 (sağ): kalça 124.6, diz 125.2, gövde 33.2 deg; bilek statik dengeden (Endo 25.9 karşılaştırma); T=3 s legacy (varsayımsal)');
@@ -135,12 +146,13 @@ function M = buildSynthetic(name, D)
 d = defs(name);  B = OpenSim_Body_Model(D);
 T = d.T;  H = d.H;  Ng = 1000;  g = (0:Ng-1)/Ng;  tg = g*T;
 z = zeros(1,Ng);
-zsoleDepth = D.AnkleHeight;  unbal = false(1,Ng);   % dengeden çözülemeyen örnekler
+zsoleDepth = D.AnkleHeight;  unbal = false(1,Ng);  calA = [];   % dengeden çözülemeyen örnekler
 switch name
     case {'Merdiven_Cikma','Merdiven_Inme'}
         [R, hip] = stairLeg(g, d, B, D);
         Lg = stairLeg(mod(g+0.5,1), d, B, D);
         bP = -d.trunkDeg*pi/180 + z;  bT = bP;
+        [R, Lg, calA] = calibrateStairAngles(R, Lg, bP, d.cal);
         hipx = hip(1,:);  hipz = hip(2,:);                     % sağ bacak çerçevesinde (doğrusal + periyodik)
         vx = 2*d.tread/T;  vz = 2*d.rise/T;
         wR = double(g < d.stance);  wL = double(mod(g+0.5,1) < d.stance);
@@ -195,10 +207,24 @@ M.wGrid = [wR; wL];  M.tGrid = tg;  M.UnbalancedFrac = mean(unbal);
 Kz = kinFromCoef(M, tg);
 Kz.w = M.wGrid;  Kz.soleDepth = zsoleDepth;
 ID = Sagittal_Inverse_Dynamics(B, Kz);
-M.c.tau = A \ ID.tau';                                       % (2H+1) x 6
 M.CoPrelGrid = ID.CoPrel;  M.GRFGrid = ID.GRF;
-M.Body = B;
 M.TauSource = 'Sagittal_Inverse_Dynamics (OpenSim gait2354 subject01 gövde parametreleri, profile ölçekli)';
+tauG = ID.tau;
+if isfield(d,'cal')
+    [tauG, calM] = calibrateStairMoments(tauG, d.cal, D.Mass);
+    % Fourier uyumu dar tepeleri yumuşatır: ölçeklemeyi uyumlanmış sinyalde yakınsayana kadar tekrarla
+    for it = 1:8
+        tauF = (A*(A \ tauG'))';
+        tauG = calibrateStairMoments(tauF, d.cal, D.Mass);
+    end
+    M.Calibration = struct('Angles',calA,'Moments',calM,'Targets',d.cal, ...
+        'Note','Kalibre edilmiş profil: dalga biçimi legacy IK + 2B ters dinamikten, tepe değerler literatürden.');
+    M.CoPrelGrid(:) = NaN;                                   % ölçeklenmiş tau dinamik olarak tutarlı değil
+    M.TauSource = ['KALİBRE: 2B ters dinamik dalga biçimi, tepe momentler Riener 2002 + Protopapadaki 2007 ' ...
+        'ortalamasına ölçekli (N·m/kg x kütle)'];
+end
+M.c.tau = A \ tauG';                                         % (2H+1) x 6
+M.Body = B;
 end
 
 function [Lq, hip] = stairLeg(gl, d, B, D)
@@ -224,6 +250,39 @@ Lq.bt = hh;  Lq.bs = hh - kk;  Lq.bf = e;
 hip = [2*Tt*gl; Pa];
 end
 function y = cl2(x), y = min(max(x,-1),1); end
+
+function [R, L, C] = calibrateStairAngles(R, L, bP, cal)
+% Eklem açılarını dalga biçimini koruyarak literatür tepe değerlerine eşler (sağ bacaktan türetilen
+% eşleme her iki bacağa uygulanır), sonra segment açılarını yeniden kurar.
+%   kalça, diz: minimum korunur, maksimum hedefe (yalnız fleksiyon tepesi biliniyor)
+%   bilek: minimum -> -PF, maksimum -> +DF (iki uç da biliniyor)
+d2r = pi/180;
+h = R.bt - bP;  k = R.bt - R.bs;  a = R.bf - R.bs;
+C.raw = [max(h) max(k) -min(a) max(a)]/d2r;                % [kalçaF dizF bilekPF bilekDF] ham
+fh = @(x) min(h) + (x - min(h))*(cal.hipF*d2r - min(h))/(max(h) - min(h));
+fk = @(x) min(k) + (x - min(k))*(cal.kneeF*d2r - min(k))/(max(k) - min(k));
+fa = @(x) -cal.anklePF*d2r + (x - min(a))*((cal.ankleDF + cal.anklePF)*d2r)/(max(a) - min(a));
+R = rebuild(R, bP, fh, fk, fa);  L = rebuild(L, bP, fh, fk, fa);
+C.target = [cal.hipF cal.kneeF cal.anklePF cal.ankleDF];
+end
+function Q = rebuild(Q, bP, fh, fk, fa)
+h = fh(Q.bt - bP);  k = fk(Q.bt - Q.bs);  a = fa(Q.bf - Q.bs);
+Q.bt = bP + h;  Q.bs = Q.bt - k;  Q.bf = Q.bs + a;
+end
+
+function [tau, C] = calibrateStairMoments(tau, cal, mass)
+% tau_bio'yu literatür tepe momentlerine (N·m/kg x kütle) ölçekler; katsayılar sağ bacaktan.
+%   kalça: pozitif kısım -> fleksiyon tepesi, negatif kısım -> ekstansiyon tepesi (ayrı katsayılar)
+%   diz: ekstansiyon (negatif) tepesine göre tek katsayı; bilek: plantar fleksiyon (negatif) tepesine göre
+sf = @(target, raw) target*mass/max(raw, 1e-9);
+kHf = sf(cal.mHipF, max(tau(1,:)));   kHe = sf(cal.mHipE, -min(tau(1,:)));
+kK  = sf(cal.mKneeE, -min(tau(2,:)));  kA = sf(cal.mAnklePF, -min(tau(3,:)));
+C.raw = [max(tau(1,:)) -min(tau(1,:)) -min(tau(2,:)) -min(tau(3,:))]/mass;   % N·m/kg
+for j = [1 4], tau(j,:) = kHf*max(tau(j,:),0) + kHe*min(tau(j,:),0); end
+tau([2 5],:) = kK*tau([2 5],:);  tau([3 6],:) = kA*tau([3 6],:);
+C.factors = [kHf kHe kK kA];
+C.target = [cal.mHipF cal.mHipE cal.mKneeE cal.mAnklePF];
+end
 function y = ternary(c,a,b), if c, y = a; else, y = b; end, end
 
 function hip = hipFromFoot(Q, B)
