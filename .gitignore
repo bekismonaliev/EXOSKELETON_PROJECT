@@ -1,0 +1,12 @@
+# Kullanıcı kararı (10.12.2026)
+graphify-out/cache/
+_backup/
+_to_delete/
+
+# Kişisel Claude Code ayarları (izinler) - paylaşılmaz
+.claude/settings.local.json
+
+# MATLAB/Simulink tarafından üretilen önbellek ve otomatik kayıt dosyaları
+slprj/
+*.asv
+*.slxc

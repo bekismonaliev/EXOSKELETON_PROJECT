@@ -1,0 +1,22 @@
+Motion,Controller,Status,Detail
+Yürüme,PID,PASS,Numerical simulation executed
+Yürüme,IMPEDANCE,PASS,Numerical simulation executed
+Yürüme,MPC,PASS,Numerical simulation executed
+Merdiven çıkma,PID,PASS,Numerical simulation executed
+Merdiven çıkma,IMPEDANCE,PASS,Numerical simulation executed
+Merdiven çıkma,MPC,PASS,Numerical simulation executed
+Merdiven inme,PID,PASS,Numerical simulation executed
+Merdiven inme,IMPEDANCE,PASS,Numerical simulation executed
+Merdiven inme,MPC,PASS,Numerical simulation executed
+Çömelme,PID,PASS,Numerical simulation executed
+Çömelme,IMPEDANCE,PASS,Numerical simulation executed
+Çömelme,MPC,PASS,Numerical simulation executed
+Öne eğilme,PID,PASS,Numerical simulation executed
+Öne eğilme,IMPEDANCE,PASS,Numerical simulation executed
+Öne eğilme,MPC,PASS,Numerical simulation executed
+Ayakta duruş,PID,PASS,Numerical simulation executed
+Ayakta duruş,IMPEDANCE,PASS,Numerical simulation executed
+Ayakta duruş,MPC,PASS,Numerical simulation executed
+Oturup kalkma,PID,PASS,Numerical simulation executed
+Oturup kalkma,IMPEDANCE,PASS,Numerical simulation executed
+Oturup kalkma,MPC,PASS,Numerical simulation executed

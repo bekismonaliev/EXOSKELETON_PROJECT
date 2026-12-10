@@ -1,0 +1,15 @@
+Check,Status,Detail
+MATLAB,PASS,26.2.0.3433840 (R2026b) Update 1
+Simulink,PASS,Simulink lisansi mevcut
+Simscape Multibody,PASS,Simulink ve Simscape paketleri bulundu
+Folder: 01_Human_Model,PASS,Klasor mevcut
+Folder: 02_Exoskeleton_Model,PASS,Klasor mevcut
+Folder: 03_Control_Algorithms,PASS,Klasor mevcut
+Folder: 04_Energy_Optimization,PASS,Klasor mevcut
+Folder: 05_Simulation,PASS,Klasor mevcut
+Folder: 06_Results,PASS,Klasor mevcut
+Folder: 07_GUI,PASS,Klasor mevcut
+File: setup_project.m,PASS,Dosya mevcut
+File: run_project.m,PASS,Dosya mevcut
+File: run_exoskeleton.m,PASS,Dosya mevcut
+File: Human_exoskeleton_hil.m,PASS,Dosya mevcut

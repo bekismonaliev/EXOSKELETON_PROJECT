@@ -1,0 +1,106 @@
+Height_m,Mass_kg,Motion,Controller,Status,Detail
+1.55,45,Yürüme,PID,PASS,Numeric checks completed
+1.55,45,Yürüme,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Yürüme,MPC,PASS,Numeric checks completed
+1.55,45,Merdiven çıkma,PID,PASS,Numeric checks completed
+1.55,45,Merdiven çıkma,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Merdiven çıkma,MPC,PASS,Numeric checks completed
+1.55,45,Merdiven inme,PID,PASS,Numeric checks completed
+1.55,45,Merdiven inme,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Merdiven inme,MPC,PASS,Numeric checks completed
+1.55,45,Çömelme,PID,PASS,Numeric checks completed
+1.55,45,Çömelme,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Çömelme,MPC,PASS,Numeric checks completed
+1.55,45,Öne eğilme,PID,PASS,Numeric checks completed
+1.55,45,Öne eğilme,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Öne eğilme,MPC,PASS,Numeric checks completed
+1.55,45,Ayakta duruş,PID,PASS,Numeric checks completed
+1.55,45,Ayakta duruş,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Ayakta duruş,MPC,PASS,Numeric checks completed
+1.55,45,Oturup kalkma,PID,PASS,Numeric checks completed
+1.55,45,Oturup kalkma,IMPEDANCE,PASS,Numeric checks completed
+1.55,45,Oturup kalkma,MPC,PASS,Numeric checks completed
+1.65,60,Yürüme,PID,PASS,Numeric checks completed
+1.65,60,Yürüme,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Yürüme,MPC,PASS,Numeric checks completed
+1.65,60,Merdiven çıkma,PID,PASS,Numeric checks completed
+1.65,60,Merdiven çıkma,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Merdiven çıkma,MPC,PASS,Numeric checks completed
+1.65,60,Merdiven inme,PID,PASS,Numeric checks completed
+1.65,60,Merdiven inme,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Merdiven inme,MPC,PASS,Numeric checks completed
+1.65,60,Çömelme,PID,PASS,Numeric checks completed
+1.65,60,Çömelme,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Çömelme,MPC,PASS,Numeric checks completed
+1.65,60,Öne eğilme,PID,PASS,Numeric checks completed
+1.65,60,Öne eğilme,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Öne eğilme,MPC,PASS,Numeric checks completed
+1.65,60,Ayakta duruş,PID,PASS,Numeric checks completed
+1.65,60,Ayakta duruş,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Ayakta duruş,MPC,PASS,Numeric checks completed
+1.65,60,Oturup kalkma,PID,PASS,Numeric checks completed
+1.65,60,Oturup kalkma,IMPEDANCE,PASS,Numeric checks completed
+1.65,60,Oturup kalkma,MPC,PASS,Numeric checks completed
+1.75,75,Yürüme,PID,PASS,Numeric checks completed
+1.75,75,Yürüme,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Yürüme,MPC,PASS,Numeric checks completed
+1.75,75,Merdiven çıkma,PID,PASS,Numeric checks completed
+1.75,75,Merdiven çıkma,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Merdiven çıkma,MPC,PASS,Numeric checks completed
+1.75,75,Merdiven inme,PID,PASS,Numeric checks completed
+1.75,75,Merdiven inme,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Merdiven inme,MPC,PASS,Numeric checks completed
+1.75,75,Çömelme,PID,PASS,Numeric checks completed
+1.75,75,Çömelme,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Çömelme,MPC,PASS,Numeric checks completed
+1.75,75,Öne eğilme,PID,PASS,Numeric checks completed
+1.75,75,Öne eğilme,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Öne eğilme,MPC,PASS,Numeric checks completed
+1.75,75,Ayakta duruş,PID,PASS,Numeric checks completed
+1.75,75,Ayakta duruş,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Ayakta duruş,MPC,PASS,Numeric checks completed
+1.75,75,Oturup kalkma,PID,PASS,Numeric checks completed
+1.75,75,Oturup kalkma,IMPEDANCE,PASS,Numeric checks completed
+1.75,75,Oturup kalkma,MPC,PASS,Numeric checks completed
+1.85,90,Yürüme,PID,PASS,Numeric checks completed
+1.85,90,Yürüme,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Yürüme,MPC,PASS,Numeric checks completed
+1.85,90,Merdiven çıkma,PID,PASS,Numeric checks completed
+1.85,90,Merdiven çıkma,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Merdiven çıkma,MPC,PASS,Numeric checks completed
+1.85,90,Merdiven inme,PID,PASS,Numeric checks completed
+1.85,90,Merdiven inme,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Merdiven inme,MPC,PASS,Numeric checks completed
+1.85,90,Çömelme,PID,PASS,Numeric checks completed
+1.85,90,Çömelme,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Çömelme,MPC,PASS,Numeric checks completed
+1.85,90,Öne eğilme,PID,PASS,Numeric checks completed
+1.85,90,Öne eğilme,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Öne eğilme,MPC,PASS,Numeric checks completed
+1.85,90,Ayakta duruş,PID,PASS,Numeric checks completed
+1.85,90,Ayakta duruş,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Ayakta duruş,MPC,PASS,Numeric checks completed
+1.85,90,Oturup kalkma,PID,PASS,Numeric checks completed
+1.85,90,Oturup kalkma,IMPEDANCE,PASS,Numeric checks completed
+1.85,90,Oturup kalkma,MPC,PASS,Numeric checks completed
+1.95,120,Yürüme,PID,PASS,Numeric checks completed
+1.95,120,Yürüme,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Yürüme,MPC,PASS,Numeric checks completed
+1.95,120,Merdiven çıkma,PID,PASS,Numeric checks completed
+1.95,120,Merdiven çıkma,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Merdiven çıkma,MPC,PASS,Numeric checks completed
+1.95,120,Merdiven inme,PID,PASS,Numeric checks completed
+1.95,120,Merdiven inme,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Merdiven inme,MPC,PASS,Numeric checks completed
+1.95,120,Çömelme,PID,PASS,Numeric checks completed
+1.95,120,Çömelme,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Çömelme,MPC,PASS,Numeric checks completed
+1.95,120,Öne eğilme,PID,PASS,Numeric checks completed
+1.95,120,Öne eğilme,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Öne eğilme,MPC,PASS,Numeric checks completed
+1.95,120,Ayakta duruş,PID,PASS,Numeric checks completed
+1.95,120,Ayakta duruş,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Ayakta duruş,MPC,PASS,Numeric checks completed
+1.95,120,Oturup kalkma,PID,PASS,Numeric checks completed
+1.95,120,Oturup kalkma,IMPEDANCE,PASS,Numeric checks completed
+1.95,120,Oturup kalkma,MPC,PASS,Numeric checks completed
