@@ -31,7 +31,8 @@ Fiziksel HIL tez kapsamı DIŞINDA; "sanal test platformu / SIL" diye adlandır.
 - M5: Kontrolcü karşılaştırması, destek taraması, PSO/GA ile enerji optimizasyonu, tez grafikleri.
 
 ## TAKVİM (KESİN, 10.12.2026) — kapsam buna göre kısılır
-- **17 Aralık 2026: FİNAL SUNUM.** Arayüz 5 hareketi Simscape ile çalıştırıyor olmalı; sunumda canlı demo + yedek ekran kaydı.
+- **17 Aralık 2026: FİNAL SUNUM.** Arayüz 5 hareketi Simscape ile çalıştırıyor olmalı.
+- **Kapsam kararı (11.12.2026, kullanıcı): sunum içeriği kullanıcıda** (video, ekran kaydı, slayt, sunum/tez grafikleri, metin). Claude yalnız projeyi tamamlar: kod, model, arayüz, hesap sonuçları. Video üretme.
 - **28 Aralık 2026: basılı tez teslimi.**
 - Mevcut MATLAB lisansı 14 Aralık'ta bitiyor; kullanıcı sonrasında başka lisansla devam edecek. 14 Aralık'tan önce TÜM sonuçlar dosyaya yazılmış olmalı.
 
@@ -39,8 +40,8 @@ Günlük plan:
 - 10 Ara: M3 kapanış (dış iskelet kütleleri, en fazla 1 alt adım) → M4 arayüz iskeleti.
 - 11–12 Ara: M4 arayüz: 5 hareket, kontrolcü/yardım/senaryo seçimi, animasyon (koşu bandı), metrik paneli. 12 Ara akşamı ÖZELLİK DONDURMA.
 - 13 Ara: M5 sonuçları: 4 kontrolcü × 5 hareket × 2 senaryo (%60); destek taraması (0–100 %, en uygun destek oranı = enerji optimizasyonu sonucu). PSO/GA yalnızca vakit kalırsa (tek kontrolcü kazancı, kısa bütçe).
-- 14 Ara: tez/sunum grafikleri `06_Results/final/` altına (PNG 300 dpi + CSV); arayüz ekran kaydı; `docs/` güncel. Lisans bitmeden her şey commit.
-- 15–16 Ara: yalnızca hata düzeltme + sunum hazırlığı. Yeni özellik YOK.
+- 14 Ara: `docs/` güncel; hesap sonuçları (CSV) dosyada. Lisans bitmeden her şey commit. Sunum içeriği kullanıcıda.
+- 15–16 Ara: yalnızca hata düzeltme. Yeni özellik YOK. (Sunum hazırlığı kullanıcıda.)
 - 18–27 Ara: tez metni; kod değişikliği yalnızca hata için.
 Kapsam dışı (zaman yoksa): STL/gerçek kemik geometrisi, temas dinamiği, kapsamlı PSO/GA, fiziksel HIL.
 
