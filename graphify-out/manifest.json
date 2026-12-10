@@ -1,0 +1,350 @@
+{
+  "+exo/defaultConfig.m": {
+    "mtime": 1794666290.7470486,
+    "seen": 1796859928.5824616,
+    "ast_hash": "1918cb6785c87407789b41e0763ee485",
+    "semantic_hash": "1918cb6785c87407789b41e0763ee485"
+  },
+  "+exo/drawEllipsoid.m": {
+    "mtime": 1794666290.6972625,
+    "seen": 1796859928.5824752,
+    "ast_hash": "f2cc5ae0db8a0acdd40b92f672dd20ec",
+    "semantic_hash": "f2cc5ae0db8a0acdd40b92f672dd20ec"
+  },
+  "+exo/drawRing.m": {
+    "mtime": 1794666290.8472915,
+    "seen": 1796859928.582482,
+    "ast_hash": "0ac305454e7e1a466c25c887ca46bcfa",
+    "semantic_hash": "0ac305454e7e1a466c25c887ca46bcfa"
+  },
+  "+exo/drawSegment.m": {
+    "mtime": 1794668371.1475327,
+    "seen": 1796859928.582486,
+    "ast_hash": "526c1f8b71883eab9c1d2a58a4fa206d",
+    "semantic_hash": "526c1f8b71883eab9c1d2a58a4fa206d"
+  },
+  "+exo/launch.m": {
+    "mtime": 1794669320.5336506,
+    "seen": 1796859928.5824895,
+    "ast_hash": "1ac8de43666b8a0328fc244a66d7f3b0",
+    "semantic_hash": "1ac8de43666b8a0328fc244a66d7f3b0"
+  },
+  "+exo/renderModel.m": {
+    "mtime": 1794669108.4974387,
+    "seen": 1796859928.5824924,
+    "ast_hash": "d794b4b4f66c3ded74bf24c859e77289",
+    "semantic_hash": "d794b4b4f66c3ded74bf24c859e77289"
+  },
+  "+exo/validateConfig.m": {
+    "mtime": 1794666290.775736,
+    "seen": 1796859928.582496,
+    "ast_hash": "03f620668226c01cff8072604d5acde9",
+    "semantic_hash": "03f620668226c01cff8072604d5acde9"
+  },
+  "00_Original_Source/Human_exoskeleton_hil.m": {
+    "mtime": 1794665152.8031232,
+    "seen": 1796859928.5824993,
+    "ast_hash": "859bf0dd74294633a334fe0a949a0bdf",
+    "semantic_hash": "859bf0dd74294633a334fe0a949a0bdf"
+  },
+  "01_Human_Model/HumanProfile.m": {
+    "mtime": 1794688723.7113945,
+    "seen": 1796859928.5825021,
+    "ast_hash": "39923fa9c9871ebe484fc89b7e19f46a",
+    "semantic_hash": "39923fa9c9871ebe484fc89b7e19f46a"
+  },
+  "01_Human_Model/Human_Parameters.m": {
+    "mtime": 1794688723.7433145,
+    "seen": 1796859928.5825052,
+    "ast_hash": "6699a0c80993186f7950b0ec965d195b",
+    "semantic_hash": "6699a0c80993186f7950b0ec965d195b"
+  },
+  "02_Exoskeleton_Model/Collision_Configuration.m": {
+    "mtime": 1794737641.5276415,
+    "seen": 1796859928.5825083,
+    "ast_hash": "d0392d18baf43772d5aeee0ff14cd94b",
+    "semantic_hash": "d0392d18baf43772d5aeee0ff14cd94b"
+  },
+  "02_Exoskeleton_Model/Joint_Configuration.m": {
+    "mtime": 1794737641.5554237,
+    "seen": 1796859928.582512,
+    "ast_hash": "17c8e274dba891ef0c2f2a0dd8ab99c7",
+    "semantic_hash": "17c8e274dba891ef0c2f2a0dd8ab99c7"
+  },
+  "03_Control_Algorithms/Controller_Manager.m": {
+    "mtime": 1794688723.844478,
+    "seen": 1796859928.5825148,
+    "ast_hash": "f4202ab9d5521815fcd001005910e93f",
+    "semantic_hash": "f4202ab9d5521815fcd001005910e93f"
+  },
+  "03_Control_Algorithms/Hybrid_Controller_Manager.m": {
+    "mtime": 1795049068.1794934,
+    "seen": 1796859928.5825179,
+    "ast_hash": "d876188c0b3b7615beeaa5bea0c9441f",
+    "semantic_hash": "d876188c0b3b7615beeaa5bea0c9441f"
+  },
+  "03_Control_Algorithms/Impedance_Controller.m": {
+    "mtime": 1794688723.8947954,
+    "seen": 1796859928.5825205,
+    "ast_hash": "4cd54e47d131f3a8dd39e8477f3f0721",
+    "semantic_hash": "4cd54e47d131f3a8dd39e8477f3f0721"
+  },
+  "03_Control_Algorithms/MPC_Controller.m": {
+    "mtime": 1794688723.8227243,
+    "seen": 1796859928.5825236,
+    "ast_hash": "6fb0c0a95395beddf4f5fc6b119b5dfa",
+    "semantic_hash": "6fb0c0a95395beddf4f5fc6b119b5dfa"
+  },
+  "03_Control_Algorithms/PID_Controller.m": {
+    "mtime": 1795050668.553805,
+    "seen": 1796859928.582527,
+    "ast_hash": "0f06ef29e89aad616edc397998b874d4",
+    "semantic_hash": "0f06ef29e89aad616edc397998b874d4"
+  },
+  "03_Control_Algorithms/PID_Controller_Original.m": {
+    "mtime": 1794688723.0,
+    "seen": 1796859928.58253,
+    "ast_hash": "ceb920ac904c20c84d167177084b74bb",
+    "semantic_hash": "ceb920ac904c20c84d167177084b74bb"
+  },
+  "04_Energy_Optimization/Energy_Calculation.m": {
+    "mtime": 1794688723.6042316,
+    "seen": 1796859928.5825331,
+    "ast_hash": "d2ed763eb159ff54be2c24a135734ca6",
+    "semantic_hash": "d2ed763eb159ff54be2c24a135734ca6"
+  },
+  "04_Energy_Optimization/Genetic_Optimization.m": {
+    "mtime": 1794688723.6660895,
+    "seen": 1796859928.5825362,
+    "ast_hash": "7b0e7e66d087de483d7bf1bbcec44ffe",
+    "semantic_hash": "7b0e7e66d087de483d7bf1bbcec44ffe"
+  },
+  "04_Energy_Optimization/Motor_Model.m": {
+    "mtime": 1794688723.5851598,
+    "seen": 1796859928.5825393,
+    "ast_hash": "12747de306f646a85de70bd8e106b7a7",
+    "semantic_hash": "12747de306f646a85de70bd8e106b7a7"
+  },
+  "04_Energy_Optimization/Optimization_Problem.m": {
+    "mtime": 1794737641.781256,
+    "seen": 1796859928.5825422,
+    "ast_hash": "c082c522a15db4cbfd6cf9e84c46ce5b",
+    "semantic_hash": "c082c522a15db4cbfd6cf9e84c46ce5b"
+  },
+  "04_Energy_Optimization/PSO_Optimization.m": {
+    "mtime": 1794688723.632523,
+    "seen": 1796859928.582546,
+    "ast_hash": "83f012907da82e06173e1e50f750e8e3",
+    "semantic_hash": "83f012907da82e06173e1e50f750e8e3"
+  },
+  "05_Simulation/Hybrid_Simulation_Manager.m": {
+    "mtime": 1795038442.1960318,
+    "seen": 1796859928.582549,
+    "ast_hash": "159710fe5db7404b87d06a395089322d",
+    "semantic_hash": "159710fe5db7404b87d06a395089322d"
+  },
+  "05_Simulation/Leg_Dynamics.m": {
+    "mtime": 1794737641.855318,
+    "seen": 1796859928.5825517,
+    "ast_hash": "c99762a423ec781403a1e592b116e5bb",
+    "semantic_hash": "c99762a423ec781403a1e592b116e5bb"
+  },
+  "05_Simulation/Motion_Generator.m": {
+    "mtime": 1796859114.677268,
+    "seen": 1796859928.5825548,
+    "ast_hash": "c555e91e597cd028ee54c6497c8b2f40",
+    "semantic_hash": "c555e91e597cd028ee54c6497c8b2f40"
+  },
+  "05_Simulation/OpenSim_Reference_Loader.m": {
+    "mtime": 1796859140.1182468,
+    "seen": 1796859928.5825577,
+    "ast_hash": "88b393fdff8cea59554f6995859bec30",
+    "semantic_hash": "88b393fdff8cea59554f6995859bec30"
+  },
+  "05_Simulation/Simulation_Manager.m": {
+    "mtime": 1794688723.9719477,
+    "seen": 1796859928.5825605,
+    "ast_hash": "85a7543ded8eaadef02c1d7ccaa3696e",
+    "semantic_hash": "85a7543ded8eaadef02c1d7ccaa3696e"
+  },
+  "05_Simulation/Test_Manager.m": {
+    "mtime": 1794688723.9255438,
+    "seen": 1796859928.5825636,
+    "ast_hash": "96e7c85955c7029b9068ca2a387c7547",
+    "semantic_hash": "96e7c85955c7029b9068ca2a387c7547"
+  },
+  "06_Results/Performance_Analysis.m": {
+    "mtime": 1794737641.9596114,
+    "seen": 1796859928.5825665,
+    "ast_hash": "0d5557529b920b11ba4118e0ebb60304",
+    "semantic_hash": "0d5557529b920b11ba4118e0ebb60304"
+  },
+  "06_Results/Results_Manager.m": {
+    "mtime": 1794688723.774762,
+    "seen": 1796859928.5825694,
+    "ast_hash": "2563480c8e127dce87654440d255bb50",
+    "semantic_hash": "2563480c8e127dce87654440d255bb50"
+  },
+  "07_GUI/Main_App.m": {
+    "mtime": 1794688724.0873673,
+    "seen": 1796859928.5825722,
+    "ast_hash": "bfa8c228ad46284474dbb676c2889ef7",
+    "semantic_hash": "bfa8c228ad46284474dbb676c2889ef7"
+  },
+  "Human_exoskeleton_hil.m": {
+    "mtime": 1794688723.5214653,
+    "seen": 1796859928.582575,
+    "ast_hash": "382853cfeedfda931d7cdd564d8473ef",
+    "semantic_hash": "382853cfeedfda931d7cdd564d8473ef"
+  },
+  "_backup/20261210/05_Simulation/Motion_Generator.m": {
+    "mtime": 1794688723.0,
+    "seen": 1796859928.5825782,
+    "ast_hash": "913eacfff39a69e053eece0d9977edcb",
+    "semantic_hash": "913eacfff39a69e053eece0d9977edcb"
+  },
+  "legacy/Human_exoskeleton_hil.m": {
+    "mtime": 1794688724.015038,
+    "seen": 1796859928.582581,
+    "ast_hash": "859bf0dd74294633a334fe0a949a0bdf",
+    "semantic_hash": "859bf0dd74294633a334fe0a949a0bdf"
+  },
+  "run_exoskeleton.m": {
+    "mtime": 1794666290.5471747,
+    "seen": 1796859928.582584,
+    "ast_hash": "ec0805ae899097be2a31f5c80ea45a57",
+    "semantic_hash": "ec0805ae899097be2a31f5c80ea45a57"
+  },
+  "run_project.m": {
+    "mtime": 1794688723.5057683,
+    "seen": 1796859928.5825865,
+    "ast_hash": "9da2a31a3e5f1a31a187283b7c61e176",
+    "semantic_hash": "9da2a31a3e5f1a31a187283b7c61e176"
+  },
+  "run_smoke_tests.m": {
+    "mtime": 1794688723.5530446,
+    "seen": 1796859928.5825894,
+    "ast_hash": "0062ee15e4405a8f11d730daa077f66d",
+    "semantic_hash": "0062ee15e4405a8f11d730daa077f66d"
+  },
+  "setup_project.m": {
+    "mtime": 1794690080.063305,
+    "seen": 1796859928.5825922,
+    "ast_hash": "864f729e6f59d1fa2d3a2350c1606a07",
+    "semantic_hash": "864f729e6f59d1fa2d3a2350c1606a07"
+  },
+  "test_opensim_reference.m": {
+    "mtime": 1796859140.4331014,
+    "seen": 1796859928.582595,
+    "ast_hash": "2e0656e839b330bad67d3ceffc08612d",
+    "semantic_hash": "2e0656e839b330bad67d3ceffc08612d"
+  },
+  "validate_project.m": {
+    "mtime": 1794689677.7494707,
+    "seen": 1796859928.5825982,
+    "ast_hash": "b4ed6828637d620b6306f98a045e0984",
+    "semantic_hash": "b4ed6828637d620b6306f98a045e0984"
+  },
+  "02_Exoskeleton_Model/README_Model_Status.md": {
+    "mtime": 1794688990.343926,
+    "seen": 1796859928.5826013,
+    "ast_hash": "2ac5579fa492a9a7d4e5ef3d54529099",
+    "semantic_hash": "2ac5579fa492a9a7d4e5ef3d54529099"
+  },
+  "03_Control_Algorithms/README.md": {
+    "mtime": 1794688723.8701897,
+    "seen": 1796859928.5826042,
+    "ast_hash": "f7cc66252b857d5b6d759d06547a8fbe",
+    "semantic_hash": "f7cc66252b857d5b6d759d06547a8fbe"
+  },
+  "CHANGELOG.md": {
+    "mtime": 1796859144.1084247,
+    "seen": 1796859928.5826082,
+    "ast_hash": "76a74f748bae61762709de01037aa409",
+    "semantic_hash": "76a74f748bae61762709de01037aa409"
+  },
+  "CLAUDE.md": {
+    "mtime": 1796859140.4359102,
+    "seen": 1796859928.582611,
+    "ast_hash": "712704c401c5bfb13b8e6891dae9e4fb",
+    "semantic_hash": "712704c401c5bfb13b8e6891dae9e4fb"
+  },
+  "README.md": {
+    "mtime": 1794688723.5373435,
+    "seen": 1796859928.5826142,
+    "ast_hash": "be0b481203840ec9061b554eeec7db99",
+    "semantic_hash": "be0b481203840ec9061b554eeec7db99"
+  },
+  "_backup/20261210/root/CHANGELOG.md": {
+    "mtime": 1794666287.0,
+    "seen": 1796859928.582617,
+    "ast_hash": "e3eff553d2a3e31636f7f65bee7c57e2",
+    "semantic_hash": "e3eff553d2a3e31636f7f65bee7c57e2"
+  },
+  "_backup/20261210/root/CLAUDE.md": {
+    "mtime": 1796858280.0,
+    "seen": 1796859928.58262,
+    "ast_hash": "77430c5eb5d8f8459328fd15116e4b51",
+    "semantic_hash": "77430c5eb5d8f8459328fd15116e4b51"
+  },
+  "06_Results/Controller_Angle_Comparison.png": {
+    "mtime": 1795038011.3199716,
+    "seen": 1796859928.5826228,
+    "ast_hash": "b2be6cab8031979aa988322c14729cf8",
+    "semantic_hash": "b2be6cab8031979aa988322c14729cf8"
+  },
+  "06_Results/Controller_Torque_Comparison.png": {
+    "mtime": 1795037971.058865,
+    "seen": 1796859928.5826256,
+    "ast_hash": "859fe734a42f967beaeaa5b5cc89142d",
+    "semantic_hash": "859fe734a42f967beaeaa5b5cc89142d"
+  },
+  "06_Results/Controller_Tracking_Error.png": {
+    "mtime": 1795038054.0605993,
+    "seen": 1796859928.5826287,
+    "ast_hash": "43bfdd4a4fa52d77911d89f15947c058",
+    "semantic_hash": "43bfdd4a4fa52d77911d89f15947c058"
+  },
+  "06_Results/Energy_Comparison.png": {
+    "mtime": 1795051195.8084242,
+    "seen": 1796859928.5826313,
+    "ast_hash": "c45af1291aa24013f7fe1c0d828e66f3",
+    "semantic_hash": "c45af1291aa24013f7fe1c0d828e66f3"
+  },
+  "06_Results/Energy_Optimization_Graphs.png": {
+    "mtime": 1795050402.2317553,
+    "seen": 1796859928.5826342,
+    "ast_hash": "addc21a6a56b2026745e04b69f25b1be",
+    "semantic_hash": "addc21a6a56b2026745e04b69f25b1be"
+  },
+  "06_Results/Hybrid_100_Ankle_Torque.png": {
+    "mtime": 1795050542.0631013,
+    "seen": 1796859928.582637,
+    "ast_hash": "6c7721d2114297cb48a5ffdfa05539ba",
+    "semantic_hash": "6c7721d2114297cb48a5ffdfa05539ba"
+  },
+  "06_Results/Joint_RMSE_Comparison.png": {
+    "mtime": 1795051194.3056536,
+    "seen": 1796859928.58264,
+    "ast_hash": "31b700c22f5b3e1629abd131f8ff69f7",
+    "semantic_hash": "31b700c22f5b3e1629abd131f8ff69f7"
+  },
+  "06_Results/Right_Knee_Power_Energy.png": {
+    "mtime": 1795037188.2899237,
+    "seen": 1796859928.5826428,
+    "ast_hash": "28c60a506ab40a38f206e20acda78760",
+    "semantic_hash": "28c60a506ab40a38f206e20acda78760"
+  },
+  "06_Results/plots_20261115_000439.png": {
+    "mtime": 1794690284.2737527,
+    "seen": 1796859928.5826454,
+    "ast_hash": "a8f56967a6eb9eca50b74d95fcb559a8",
+    "semantic_hash": "a8f56967a6eb9eca50b74d95fcb559a8"
+  },
+  "06_Results/plots_20261118_195718.png": {
+    "mtime": 1795021048.1434717,
+    "seen": 1796859928.5826488,
+    "ast_hash": "26a0f662914b22e75a686e158d609fb7",
+    "semantic_hash": "26a0f662914b22e75a686e158d609fb7"
+  }
+}
