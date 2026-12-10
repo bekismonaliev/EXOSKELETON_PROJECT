@@ -165,3 +165,27 @@ Gövde parametreleri `opensim-models/Pipelines/Gait2354_Simbody/OutputReference/
 - Karar: Kural hem çıkış hem iniş için uygulanıyor; inişteki DF momenti de kalibre edilmemişti.
 - Sonuç: DF tepesi iki harekette de 0.227 N·m/kg. Diğer moment ve açı hedefleri değişmedi. `test_motion_library` 24/24 (yeni kontrol: DF tepe = hedef ± max(0.05, %5)).
 - Yedek: `_backup/20261210/asama17_bilekDF/`.
+
+## Merdiven inişi: ayak–basamak teması (10.12.2026)
+
+**Sorun:** Legacy ters kinematik bileği duruş boyunca sabit tutuyor. İnişte DF 19.5° ile sınırlı "düz ayak" duruşun ikinci yarısında bilek etrafında dönüyor ve parmak basamağa 7 cm batıyordu; arayüzde ayağın bir kısmı basamağın içinde kalıp "kopuk" görünüyordu. Temasta da parmak (−21°) basamağa 3.7 cm batıyordu.
+
+**Düzeltme (`liftContact`, yalnız inişte; Karar):**
+- Basamak yüzeyi sağ ayağın en düz duruş anından tanımlanıyor: üst = taban, ön kenar = parmak ucu + 1 cm, ölçü 17x29 cm.
+- Taban yüzeyin altına indiği her örnekte bilek gerektiği kadar yukarı alınıyor. Duruş sonunda bu topuk kalkışı (ayak parmak ucu etrafında döner), temasta ise parmakla basıştan sonra topuğun inmesi demek.
+- İki bacağın aynı anda ihtiyaç duyduğu kısım (çift destek) pelvisin yükselmesiyle karşılanıyor. Pelvis payı ±150 örnek, bilek kaldırması ±40 örnek pencereyle yumuşatılıyor; dar pencerede ham ID momentleri sıçrıyordu (diz 15.6 N·m/kg).
+- Bilek açısı (a = bf − bs) değişmiyor; uyluk/baldır açıları ters kinematikle yeniden çözülüyor.
+- Temas düzeltmesi ile açı kalibrasyonu 6 tur dönüşümlü uygulanıyor; son adım kalibrasyon, bu yüzden tepe açılar hedefte.
+
+**Sonuç (175 cm, 75 kg):**
+- Tepe açılar [kalçaF dizF bilekPF bilekDF]: [41.5 93.0 30.4 19.7]°, hedef [41.5 93 30 19.5].
+- Momentler hedefte. Ham moment tepeleri düzeltme öncesiyle aynı düzeyde: [0.78 0.63 1.95 0.79 2.20] N·m/kg.
+- Pelvis çift destekte en fazla 14 cm daha yüksek. Legacy yolu inişte çömelmiş (alçak) bir duruş veriyordu.
+- Sahne geometrisi (`test_stairs_geometry`): duruşta batma 0.4 cm, salınımda çakışma 0, duruş boşluğu medyanı 0.1 cm.
+- Uyarı: Bu değişiklik inişin `tau_bio`'sunu değiştirdi. M5 iniş sonuçları yeniden üretildi (`docs/M5_Results.md`).
+
+**Bilinen sınırlama, merdiven çıkma (düzeltilmedi):** Duruşta ayak ~36° parmak aşağı eğik; basamağa ön ayakla basılıyor, topuk alt basamağın üstünde kalıyor.
+- Neden: Legacy pelvis yolu alçak, duruşta baldır 27–35° öne eğik. Literatür DF hedefi (11.5°) ile düz ayak mümkün değil.
+- Batma ve çakışma yok (`test_stairs_geometry` 0.2 cm / 0.04 cm).
+- Düzeltmek için pelvis yüksekliği ve ayak yerleşimi yeniden tasarlanmalı; bu, kalibrasyonu ve M5'i değiştirir. Tez metninde sınırlama olarak belirtilmeli.
+- Yedek: `_backup/20261210/asama18_merdiven/`.

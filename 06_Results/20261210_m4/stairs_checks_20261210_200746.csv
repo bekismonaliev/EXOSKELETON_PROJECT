@@ -1,0 +1,13 @@
+Check,Status,Detail
+"ML_Merdiven_Cikma: referans, duruşta batma <= 1 cm",PASS,"0.16 cm"
+"ML_Merdiven_Cikma: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)",PASS,"0.04 cm"
+"ML_Merdiven_Cikma: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)",PASS,"0.25 cm"
+"ML_Merdiven_Cikma: duruşta ayak eğimi ve topuk yüksekliği (medyan)",BILGI,"ayak -36 deg (negatif: parmak aşağı), topuk basamak üstünden 29.8 cm"
+"ML_Merdiven_Cikma: basamaklar yürüme yönünde (yukarı)",PASS,"rise +0.17 m, pelvis dx +1.66, dz +0.96 m"
+"ML_Merdiven_Cikma: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm",PASS,"batma 0.13 cm, salınım çakışma 0.02 cm (RMSE 0.06 deg)"
+"ML_Merdiven_Inme: referans, duruşta batma <= 1 cm",PASS,"0.00 cm"
+"ML_Merdiven_Inme: referans, salınımda ayak-kenar çakışması yok (<= 1 mm)",PASS,"0.00 cm"
+"ML_Merdiven_Inme: duruşta taban basamak yüzeyinde (boşluk medyanı <= 2 cm)",PASS,"1.63 cm"
+"ML_Merdiven_Inme: duruşta ayak eğimi ve topuk yüksekliği (medyan)",BILGI,"ayak -0 deg (negatif: parmak aşağı), topuk basamak üstünden 1.6 cm"
+"ML_Merdiven_Inme: basamaklar yürüme yönünde (aşağı)",PASS,"rise -0.17 m, pelvis dx +1.66, dz -1.01 m"
+"ML_Merdiven_Inme: simüle (sayısal çekirdek PID %60), duruşta batma <= 1 cm",PASS,"batma 0.00 cm, salınım çakışma 0.00 cm (RMSE 0.06 deg)"

@@ -258,3 +258,14 @@
 - Düzeltme (önceki kayıt): "Sahne PNG'leri ... takılan koşudan" ifadesi yanlıştı. `scene_*.png` ve `app_1.png`, `Exo_Scene` düzeltmesinden sonra üretildi; yalnız `app_2.png` eski.
 - Not: M5 tabloları merdiven hareketleri için bu değişiklikten önce üretildi; yeniden üretilmeli.
 - Yedek: `_backup/20261210/asama17_bilekDF/`.
+
+## 2026-12-10 – Merdiven basamakları ayak temasından; iniş teması düzeltildi
+- Karar (kullanıcı): Basamaklar Motion_Library referans ayak temas noktalarından üretiliyor. Ölçütler: duruşta batma ≤ 1 cm, salınımda ayak–kenar çakışması yok, inişte basamaklar aşağı. Arayüz açmayan test: `test_stairs_geometry` (10/10).
+- Karar: İnişte "kopuk" görünen ayağın nedeni kinematikteydi: ayak bilek etrafında dönüp basamağa 7 cm batıyordu. `Motion_Library` `liftContact` eklendi:
+  - Bilek yükseltiliyor (topuk kalkışı); çift destekte pelvis yükseliyor (en fazla 14 cm).
+  - Kalibrasyonla dönüşümlü 6 tur; tepe açılar ve momentler hedefte.
+  - Ayrıntı: `docs/M2_Motion_Library.md`.
+- `Exo_Scene`: basamak uydurması referans kinematikten, kısıtlı ofset/yükseklik taraması; kamera alt sınırı ayağa göre.
+- Bilinen sınırlama: Merdiven çıkmada ön ayakla basış (ayak ~36° eğik) var. Legacy pelvis yolu ve DF 11.5° hedefi nedeniyle; batma yok. Düzeltilmedi, belgelendi.
+- Test: `test_motion_library` 24/24, `test_stairs_geometry` 10/10, `test_m3_closed_loop` 11/11, regresyon 32/32, smoke 21/21, checkcode uyarısız.
+- Yedek: `_backup/20261210/asama18_merdiven/`.
