@@ -216,3 +216,16 @@
   - PID-PSO: g 0.25–0.44; enerji kazancı küçük (yürüme 87 → 85 W).
 - Eski 45 N·m B grafiği `_to_delete/06_Results/20261210_m5/` altına taşındı.
 - Test: `run_m5_results` A/B/S/C/W/P hatasız; önceki adımda regresyon 32/32, smoke 21/21, `test_m3_closed_loop` 11/11; checkcode uyarısız.
+
+## 2026-12-10 – Bilek 80 N·m; M5 yeniden üretildi (sıralı, tek oturum)
+- Karar (kullanıcı): Bilek sınırı 80 N·m = yürüme biyolojik PF tepesinin (133.5 N·m) %60'ı. `setup_project.m`, `docs/Exo_Design_Requirements.md` §2.
+  - Etki (sayısal, sağlıklı, PID, %60): yürümede bilek doyması %9.4 → %1.7.
+- Karar (kullanıcı): Simscape/MATLAB işleri asla paralel çalıştırılmayacak; sırayla ve tek oturumda (CLAUDE.md Kurallar). Önceki paralel M5-A/M5-B koşusu, aynı modeli iki oturumun kurması yüzünden yarıda kalmıştı ve sonuç yazmamıştı.
+- M5 sırayla yeniden koşuldu: A ve çapraz doğrulama, ardından B, ardından S/C/W/P.
+  - `test_m3_closed_loop` 11/11.
+  - Seçilen ayarlar değişmedi: sağlıklıda PID %30–40, zayıfta PID %30.
+  - Eşit-J noktaları %50–90 destek.
+  - Zayıf senaryoda RMSE 0.39–1.56°.
+  - PID-PSO'da g = 0.25 (alt sınır aktif).
+  - W: optimum destek ağırlığa göre %19–75.
+- Test: regresyon 32/32, smoke 21/21, checkcode uyarısız.
