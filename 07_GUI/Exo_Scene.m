@@ -265,55 +265,30 @@ switch F.Floor
         box(H.floor,[-1.2 1.2],[-0.7 0.7],[fz-0.05 fz],[0.72 0.72 0.70],1);
 end
 light(ax,'Position',[1 -2 3]);  light(ax,'Position',[-2 2 2]);  lighting(ax,'gouraud');
-% --- başlangıç görünümü (Karar 11.12.2026, kullanıcı; düzeltme: kamera kilitli DEĞİL) ---
-% Kamera ve eksen sınırları yalnız burada (animasyon başı) ve Exo_Scene('reset', H) ile ("Görünümü sıfırla")
-% ayarlanır; frame() kamera/limit özelliklerine hiç dokunmaz, böylece kullanıcının döndürme/yakınlaştırma/
-% kaydırma ile seçtiği bakış oynatma sırasında korunur. Önceden merdivende kamera pelvisi izliyor, sınırlar
-% her karede değişiyordu (basamaklar ayağın altından kayıyor, görünen aralık 1.5–2.4 m oynuyordu).
-% Sınırlar geniş: x ve z'de insanın tüm yolu (pelvis, baş üstü, ayaklar) + 0.5 m, y en az ±1 m;
-% DataAspectRatio [1 1 1]. Tüm çizim nesnelerinde Clipping 'off' (kaydırınca/döndürünce kaybolmasın).
+% --- başlangıç görünümü (Karar 11.12.2026, kullanıcı) ---
+% Kamera/fare davranışı 62f958b'deki gibi: kamera özellikleri hiçbir yerde set edilmez (modlar auto),
+% MATLAB'ın varsayılan etkileşimi ve araç çubuğu kullanılır. Eksen sınırları burada bir kez, insanın tüm
+% yolunu kapsayacak şekilde (pelvis, baş üstü, ayaklar + 0.5 m; y ±1 m) ayarlanır ve frame() sınırlara
+% dokunmaz: önceden merdivende sınırlar her karede pelvisi izliyordu, basamaklar ayağın altından kayıyordu.
+% Izgara açık, tick etiketleri gizli; tüm çizim nesnelerinde Clipping 'off'.
 X = [F.pel(1,:), F.heel(1,:), F.heel(3,:), F.toe(1,:), F.toe(3,:)];
 Z = [F.pel(2,:), F.pel(2,:) + 0.95*sc, F.heel(2,:), F.heel(4,:), F.toe(2,:), F.toe(4,:)];
 xl = [min(X(:)) - 0.5, max(X(:)) + 0.5];  zl = [min([Z(:); fz]) - 0.5, max(Z(:)) + 0.5];
 if strcmp(F.Floor,'treadmill'), xl = [min(xl(1),-1.15), max(xl(2),1.15)]; end
 az = [-38 16];  if strcmp(F.Name,'Merdiven_Inme'), az = [40 16]; end  % inişte önden-yandan (sahanlık bacakları kapatmasın)
-set(ax,'XLim',xl,'YLim',[-1 1],'ZLim',zl,'DataAspectRatio',[1 1 1]);
-view(ax,az);
-cam = {'CameraPosition','CameraTarget','CameraUpVector','CameraViewAngle'};
-H.view0 = struct('XLim',xl,'YLim',[-1 1],'ZLim',zl);
-for i = 1:numel(cam), H.view0.(cam{i}) = get(ax, cam{i}); end
-grid(ax,'on');  ax.Box = 'on';  ax.Visible = 'on';            % ızgara ve eksen kutusu görünür
+axis(ax,'equal');  set(ax,'XLim',xl,'YLim',[-1 1],'ZLim',zl);  grid(ax,'on');  view(ax,az);
+ax.Box = 'on';
 set(ax,'XTickLabel',{},'YTickLabel',{},'ZTickLabel',{});      % tick etiketleri gizli
 xlabel(ax,'');  ylabel(ax,'');  zlabel(ax,'');
 set(findall(ax,'Type','patch','-or','Type','surface','-or','Type','line'),'Clipping','off');
-H.ax = ax;  resetView(H);
-H.tb = setupInteraction(H);
+H.ax = ax;  H.view0 = struct('XLim',xl,'YLim',[-1 1],'ZLim',zl,'View',az);
 H.F = F;
 end
-function tb = setupInteraction(H)
-% Fare etkileşimi (Karar 11.12.2026, kullanıcı; düzeltme: 3B sahne arayüzde döndürülemiyordu).
-% Sürükleme = döndürme, tekerlek = yakınlaştırma. rotate ile pan aynı Interactions dizisinde olamaz
-% ("Conflicting interactions found", ikisi de sürükleme), bu yüzden kaydırma araç çubuğundaki pan düğmesiyle.
-% enableDefaultInteractivity Interactions'ı varsayılana sıfırladığı için önce çağrılır. cla/hold bunları
-% sıfırlamıyor (denendi); yine de build her seferinde sonunda yeniden kurar.
-ax = H.ax;  v = H.view0;
-enableDefaultInteractivity(ax);
-ax.Interactions = [rotateInteraction zoomInteraction];
-io = ax.InteractionOptions;                                   % çift tıklama ile geri dönüş aynı başlangıç bakışı
-io.RestoredXLimits = v.XLim;  io.RestoredYLimits = v.YLim;  io.RestoredZLimits = v.ZLim;
-io.ZoomLimitsBounded = 'off';  io.PanLimitsBounded = 'off';
-[az, el] = view(ax);  io.RestoredView = [az el];
-ax.InteractionOptions = io;                                   % değer nesnesi: geri yazılmalı
-tb = axtoolbar(ax, {'rotate','pan','zoomin','zoomout','restoreview'});
-rb = findobj(tb.Children, 'Tag', 'restoreview');             % "Görünümü sıfırla" ile aynı başlangıç bakışı
-rb.ButtonPushedFcn = @(~,~) resetView(H);
-end
 function resetView(H)
-% Başlangıç görünümüne dön ("Görünümü sıfırla"): sınırlar, oran ve kamera
+% "Görünümü sıfırla": yalnız başlangıç bakış açısı (view) ve eksen sınırları; kamera özelliği set edilmez
 v = H.view0;
-set(H.ax,'XLim',v.XLim,'YLim',v.YLim,'ZLim',v.ZLim,'DataAspectRatio',[1 1 1], ...
-    'CameraPosition',v.CameraPosition,'CameraTarget',v.CameraTarget, ...
-    'CameraUpVector',v.CameraUpVector,'CameraViewAngle',v.CameraViewAngle);
+set(H.ax,'XLim',v.XLim,'YLim',v.YLim,'ZLim',v.ZLim);
+view(H.ax, v.View);
 end
 
 function frame(H, F, k)
