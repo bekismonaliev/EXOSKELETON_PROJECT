@@ -530,3 +530,8 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Log: `06_Results/log_20261211_me_gorsel.txt`.
   - ME görünümü elle doğrulanacak (kullanıcı).
 - Yedek: `_backup/20261211/asama_me_gorsel/`.
+
+## 2026-12-11 – Arayüz: "Yürüme" görünen adı
+- `07_GUI/Exo_Platform_App.m`: hareket listesinde `'Yürüme (OpenSim gait2354)'` → `'Yürüme'`. 3B sahne başlığı ve ilerleme/rapor metinleri `dMot.Value`'dan geldiği için onlar da "Yürüme" gösteriyor. Yalnız görünen metin: `motKeys` (`ML_Yurume` …) indeksle eşleniyor, iç anahtarlar/hesaplar değişmedi. Veri kaynağı (OpenSim gait2354) docs/ ve tezde belirtilmeye devam ediyor.
+- Test: `checkcode` 0 uyarı, `run_smoke_tests` 21/21 PASS, `test_m4_scene_lock` 37/37 PASS, `test_m4_gui(false)` 5/5 PASS. Log: `06_Results/log_20261211_yurume_label.txt`.
+- Yedek: `_backup/20261211/07_GUI/Exo_Platform_App.m`.

@@ -1,0 +1,150 @@
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+checkcode: 0 uyari
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+          Motion           Controller       Status                  Detail              
+    __________________    _____________    ________    _________________________________
+
+    {'Yürüme'        }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Yürüme'        }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven çıkma'}    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Merdiven inme' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Çömelme'       }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Öne eğilme'    }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Ayakta duruş'  }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'PID'      }    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'IMPEDANCE'}    {'PASS'}    {'Numerical simulation executed'}
+    {'Oturup kalkma' }    {'MPC'      }    {'PASS'}    {'Numerical simulation executed'}
+
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                                                   Check                                                     Status                                              Detail                                         
+    ____________________________________________________________________________________________________    ________    ________________________________________________________________________________________
+
+    {'Exo_Scene.m: kamera özelliği / etkileşim / araç çubuğu / fare olayı kodu yok'                    }    {'PASS'}    {'yok'                                                                                 }
+    {'Exo_Platform_App.m: kamera özelliği / etkileşim / araç çubuğu / fare olayı kodu yok'             }    {'PASS'}    {'yok'                                                                                 }
+    {'ML_Yurume: kare güncellemesi sınırları ve view'ı değiştirmiyor'                                  }    {'PASS'}    {'101 kare, en büyük fark 0'                                                           }
+    {'ML_Yurume: kamera modları auto'                                                                  }    {'PASS'}    {'auto, auto, auto, auto'                                                              }
+    {'ML_Yurume: kullanıcının bakışı (view, sınırlar) oynatmada korunuyor'                             }    {'PASS'}    {'oynatma sonrası fark 0'                                                              }
+    {'ML_Yurume: "Görünümü sıfırla" başlangıç view ve sınırlarına dönüyor, kamera modları auto'        }    {'PASS'}    {'fark 0'                                                                              }
+    {'ML_Yurume: ızgara açık, tick etiketleri gizli, DataAspectRatio [1 1 1]'                          }    {'PASS'}    {'grid on, DAR [1 1 1]'                                                                }
+    {'ML_Yurume: tüm patch/surface/line nesnelerinde Clipping off'                                     }    {'PASS'}    {'41 nesne, Clipping on: 0'                                                            }
+    {'ML_Yurume: başlangıç sınırları y ±1 m, x/z = yol + 0.5 m'                                        }    {'PASS'}    {'x [-1.15 1.51] (veri 0.03..1.01), y [-1.0 1.0], z [-0.47 2.40] (veri 0.03..1.80) m'  }
+    {'ML_Merdiven_Cikma: kare güncellemesi sınırları ve view'ı değiştirmiyor'                          }    {'PASS'}    {'101 kare, en büyük fark 0'                                                           }
+    {'ML_Merdiven_Cikma: kamera modları auto'                                                          }    {'PASS'}    {'auto, auto, auto, auto'                                                              }
+    {'ML_Merdiven_Cikma: kullanıcının bakışı (view, sınırlar) oynatmada korunuyor'                     }    {'PASS'}    {'oynatma sonrası fark 0'                                                              }
+    {'ML_Merdiven_Cikma: "Görünümü sıfırla" başlangıç view ve sınırlarına dönüyor, kamera modları auto'}    {'PASS'}    {'fark 0'                                                                              }
+    {'ML_Merdiven_Cikma: ızgara açık, tick etiketleri gizli, DataAspectRatio [1 1 1]'                  }    {'PASS'}    {'grid on, DAR [1 1 1]'                                                                }
+    {'ML_Merdiven_Cikma: tüm patch/surface/line nesnelerinde Clipping off'                             }    {'PASS'}    {'44 nesne, Clipping on: 0'                                                            }
+    {'ML_Merdiven_Cikma: başlangıç sınırları y ±1 m, x/z = yol + 0.5 m'                                }    {'PASS'}    {'x [-0.72 2.29] (veri -0.22..1.79), y [-1.0 1.0], z [-0.73 3.09] (veri -0.22..2.49) m'}
+    {'ML_Merdiven_Inme: kare güncellemesi sınırları ve view'ı değiştirmiyor'                           }    {'PASS'}    {'101 kare, en büyük fark 0'                                                           }
+    {'ML_Merdiven_Inme: kamera modları auto'                                                           }    {'PASS'}    {'auto, auto, auto, auto'                                                              }
+    {'ML_Merdiven_Inme: kullanıcının bakışı (view, sınırlar) oynatmada korunuyor'                      }    {'PASS'}    {'oynatma sonrası fark 0'                                                              }
+    {'ML_Merdiven_Inme: "Görünümü sıfırla" başlangıç view ve sınırlarına dönüyor, kamera modları auto' }    {'PASS'}    {'fark 0'                                                                              }
+    {'ML_Merdiven_Inme: ızgara açık, tick etiketleri gizli, DataAspectRatio [1 1 1]'                   }    {'PASS'}    {'grid on, DAR [1 1 1]'                                                                }
+    {'ML_Merdiven_Inme: tüm patch/surface/line nesnelerinde Clipping off'                              }    {'PASS'}    {'44 nesne, Clipping on: 0'                                                            }
+    {'ML_Merdiven_Inme: başlangıç sınırları y ±1 m, x/z = yol + 0.5 m'                                 }    {'PASS'}    {'x [-0.57 2.40] (veri -0.07..1.90), y [-1.0 1.0], z [-1.37 2.42] (veri -0.87..1.82) m'}
+    {'ML_Comelme: kare güncellemesi sınırları ve view'ı değiştirmiyor'                                 }    {'PASS'}    {'101 kare, en büyük fark 0'                                                           }
+    {'ML_Comelme: kamera modları auto'                                                                 }    {'PASS'}    {'auto, auto, auto, auto'                                                              }
+    {'ML_Comelme: kullanıcının bakışı (view, sınırlar) oynatmada korunuyor'                            }    {'PASS'}    {'oynatma sonrası fark 0'                                                              }
+    {'ML_Comelme: "Görünümü sıfırla" başlangıç view ve sınırlarına dönüyor, kamera modları auto'       }    {'PASS'}    {'fark 0'                                                                              }
+    {'ML_Comelme: ızgara açık, tick etiketleri gizli, DataAspectRatio [1 1 1]'                         }    {'PASS'}    {'grid on, DAR [1 1 1]'                                                                }
+    {'ML_Comelme: tüm patch/surface/line nesnelerinde Clipping off'                                    }    {'PASS'}    {'28 nesne, Clipping on: 0'                                                            }
+    {'ML_Comelme: başlangıç sınırları y ±1 m, x/z = yol + 0.5 m'                                       }    {'PASS'}    {'x [-0.72 0.67] (veri -0.22..0.17), y [-1.0 1.0], z [-0.55 2.31] (veri -0.05..1.71) m'}
+    {'ML_One_Egilme: kare güncellemesi sınırları ve view'ı değiştirmiyor'                              }    {'PASS'}    {'101 kare, en büyük fark 0'                                                           }
+    {'ML_One_Egilme: kamera modları auto'                                                              }    {'PASS'}    {'auto, auto, auto, auto'                                                              }
+    {'ML_One_Egilme: kullanıcının bakışı (view, sınırlar) oynatmada korunuyor'                         }    {'PASS'}    {'oynatma sonrası fark 0'                                                              }
+    {'ML_One_Egilme: "Görünümü sıfırla" başlangıç view ve sınırlarına dönüyor, kamera modları auto'    }    {'PASS'}    {'fark 0'                                                                              }
+    {'ML_One_Egilme: ızgara açık, tick etiketleri gizli, DataAspectRatio [1 1 1]'                      }    {'PASS'}    {'grid on, DAR [1 1 1]'                                                                }
+    {'ML_One_Egilme: tüm patch/surface/line nesnelerinde Clipping off'                                 }    {'PASS'}    {'28 nesne, Clipping on: 0'                                                            }
+    {'ML_One_Egilme: başlangıç sınırları y ±1 m, x/z = yol + 0.5 m'                                    }    {'PASS'}    {'x [-0.78 0.67] (veri -0.28..0.17), y [-1.0 1.0], z [-0.55 2.31] (veri -0.05..1.71) m'}
+
+37/37 kontrol PASS
+
+============================================
+ EXOSKELETON PROJECT INITIALIZATION
+============================================
+Project root : C:\Users\W11\Documents\EXOSKELETON_PROJECT
+MATLAB       : 26.2.0.3433840 (R2026b) Update 1
+Sample time  : 0.0100 s
+Duration     : 4.00 s
+Gravity      : 9.81 m/s^2
+Controller   : PID
+Motion       : Yürüme
+Assist       : 60 %
+Motor eta    : 0.82
+Motor etaReg : 0.35
+============================================
+Configuration saved successfully.
+============================================
+
+                             Check                               Status                                               Detail                                          
+    ________________________________________________________    ________    __________________________________________________________________________________________
+
+    {'sahne ML_Yurume: ayak zemine/basamağa uyumlu'        }    {'PASS'}    {'en derin batma -0.0 cm, en küçük boşluk R/L 0.9/0.0 cm, zemin treadmill, bant 1.07 m/s'}
+    {'sahne ML_Merdiven_Cikma: ayak zemine/basamağa uyumlu'}    {'PASS'}    {'en derin batma 0.0 cm, en küçük boşluk R/L -0.0/-0.0 cm, zemin stairs'                 }
+    {'sahne ML_Merdiven_Inme: ayak zemine/basamağa uyumlu' }    {'PASS'}    {'en derin batma 0.6 cm, en küçük boşluk R/L -0.6/-0.6 cm, zemin stairs'                 }
+    {'sahne ML_Comelme: ayak zemine/basamağa uyumlu'       }    {'PASS'}    {'en derin batma -0.0 cm, en küçük boşluk R/L 0.0/0.0 cm, zemin flat'                    }
+    {'sahne ML_One_Egilme: ayak zemine/basamağa uyumlu'    }    {'PASS'}    {'en derin batma -0.0 cm, en küçük boşluk R/L 0.0/0.0 cm, zemin flat'                    }
+
+5/5 kontrol PASS (0 BILGI)
