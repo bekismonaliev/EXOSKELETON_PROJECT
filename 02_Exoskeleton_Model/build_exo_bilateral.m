@@ -350,7 +350,7 @@ else
     blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',pos-[90 0],'RotationMethod','None', ...
         'TranslationMethod','Cartesian','TranslationCartesianOffset',mat2str(offset,6));
 end
-g = {'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor',mat2str(color),'GraphicOpacity',num2str(opacity)};
+g = [visInertia() {'GraphicDiffuseColor',mat2str(color),'GraphicOpacity',num2str(opacity)}];
 switch shape
     case 'brick', blk(mdl,name,'sm_lib/Body Elements/Brick Solid',pos,'BrickDimensions',mat2str(sz,6),g{:});
     case 'cyl',   blk(mdl,name,'sm_lib/Body Elements/Cylindrical Solid',pos,'CylinderRadius',num2str(sz(1),6),'CylinderLength',num2str(sz(2),6),g{:});
@@ -378,19 +378,29 @@ for i = 1:numel(sl)
 end
 end
 function floorVis(mdl)
-% Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (10x5) = [cx cy dx dy opaklık] satır başına tuğla.
-% Simscape_Simulation_Manager harekete göre doldurur (yürüme: koşu bandı zemini, merdiven: basamaklar).
-for i = 1:10
+% Zemin / basamaklar (yalnız görsel, dünyaya sabit): clSteps (nFloorBricks x 5) = [cx cy dx dy opaklık]
+% satır başına tuğla. Simscape_Simulation_Manager harekete göre doldurur (yürüme: koşu bandı zemini, merdiven:
+% basamaklar, insanın tüm yolu + 2 basamak). 24 tuğla: arayüzün en uzun süresi (8 s) merdivende ~20 basamak.
+for i = 1:nFloorBricks()
     rt = sprintf('Floor%d_off',i);  nm = sprintf('Floor%d',i);
     blk(mdl,rt,'sm_lib/Frames and Transforms/Rigid Transform',[60 1000+50*i],'RotationMethod','None', ...
         'TranslationMethod','Cartesian','TranslationCartesianOffset',sprintf('[clSteps(%d,1) clSteps(%d,2) 0]',i,i));
-    blk(mdl,nm,'sm_lib/Body Elements/Brick Solid',[150 1000+50*i],'BrickDimensions',sprintf('[clSteps(%d,3) clSteps(%d,4) 0.7]',i,i), ...
-        'InertiaType','PointMass','Mass','1e-6','GraphicDiffuseColor','[0.72 0.70 0.66]', ...
+    vi = visInertia();
+    blk(mdl,nm,'sm_lib/Body Elements/Brick Solid',[150 1000+50*i],'BrickDimensions',sprintf('[clSteps(%d,3) clSteps(%d,4) 1.2]',i,i), ...
+        vi{:},'GraphicDiffuseColor','[0.72 0.70 0.66]', ...
         'GraphicOpacity',sprintf('clSteps(%d,5)',i));
     con(mdl,'World','RConn',1,rt,'LConn',1);
     pr = get_param([mdl '/' rt],'PortHandles');
     add_line(mdl, pr.RConn(1), framePort(mdl,nm), 'autorouting','on');
 end
+end
+function n = nFloorBricks(), n = 24; end
+function c = visInertia()
+% Görsel solid'lerin kütlesi (11.12.2026, kullanıcı): 'PointMass' Mechanics Explorer'da eklemlerin yanında gri
+% ağırlık simgesi çiziyordu. 'Custom': kütle aynı (1e-6 kg), kütle merkezi [0 0 0], atalet 1e-12 kg·m^2.
+% Gerçek kütle/atalet Inertia bloklarında; değişmez.
+c = {'InertiaType','Custom','Mass','1e-6','CenterOfMass','[0 0 0]', ...
+     'MomentsOfInertia','[1e-12 1e-12 1e-12]','ProductsOfInertia','[0 0 0]'};
 end
 function conF(mdl,a,ta,ia,b)
 % a'nın portunu tek çerçeve portlu b bloğuna (Inertia/Solid) bağlar

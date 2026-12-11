@@ -11,7 +11,8 @@ function S = Human_Mesh_STL(D, varargin)
 %     R/L_Thigh, R/L_Shank, R/L_Foot            -> ilgili Revolute eklem çerçevesi (proksimal eklem)
 %   Her grup malzemeye göre ayrı STL (ten, saç, göz, tişört, pantolon, ayakkabı); renk malzemenin tüm mesh'teki
 %   medyanı (segment sınırında aynı malzeme aynı tonda);
-%   File Solid'ler 1 mg nokta kütleli (yalnız görsel): KÜTLE VE ATALET Inertia bloklarındadır, DEĞİŞMEZ.
+%   Eklemde her iki yana ~2.5 cm üçgen örtüşmesi (11.12.2026; aralık görünmesin).
+%   File Solid'ler 1 mg kütleli (yalnız görsel): KÜTLE VE ATALET Inertia bloklarındadır, DEĞİŞMEZ.
 %   Eksen dönüşümü: sahne (X ileri, Y sol, Z yukarı) -> Simscape (x ileri, y yukarı, z sağa): [X, Z, -Y].
 %   Kalça yarı aralığı: Simscape eklemi OpenSim hz'de (dinamik), mesh bacağı mesh kalçasında (görsel).
 %   Bacak görselleri eklem ekseni (z) boyunca ±(hz_mesh - hz_sim) kaydırılır; z ekseni dönme ekseni
@@ -23,7 +24,7 @@ outDir = fullfile(root,'data','human_male_175','stl',sprintf('h%03d_m%03d',round
 man = fullfile(outDir,'manifest.mat');
 if ~p.Results.Rebuild && isfile(man)
     L = load(man,'S');
-    if isfield(L.S,'Version') && L.S.Version == 3, S = L.S; return; end
+    if isfield(L.S,'Version') && L.S.Version == 4, S = L.S; return; end
 end
 if ~isfolder(outDir), mkdir(outDir); end
 
@@ -62,6 +63,27 @@ for f = 1:size(R.F,1)
 end
 fgrp = grpOfSeg(fseg)';
 groups = unique(grpOfSeg,'stable');
+% Eklem örtüşmesi (11.12.2026, kullanıcı: segmentler eklemde birleşmiyor, aralık görünüyordu). Komşu iki grubun
+% (kalça: HAT-uyluk, diz: uyluk-baldır, bilek: baldır-ayak) eklem noktasına r'den yakın üçgenlerinden, diğer
+% gruba ov = 2.5 cm'den yakın olanlar O gruba da eklenir (her iki yana ~2.5 cm). Yalnız görsel; kütle değişmez.
+member = false(size(R.F,1), numel(groups));
+for g = 1:numel(groups), member(:,g) = strcmp(fgrp, groups{g}); end
+Cf = (V(R.F(:,1),:) + V(R.F(:,2),:) + V(R.F(:,3),:))/3;        % nötr poz üçgen merkezleri (sahne)
+ov = 0.025;  ovl = 0;
+for sd = 'RL'
+    pr = {'HAT',[sd '_Thigh'],['thigh_' sd],0.15; [sd '_Thigh'],[sd '_Shank'],['shank_' sd],0.12; ...
+          [sd '_Shank'],[sd '_Foot'],['foot_' sd],0.15};
+    for i = 1:size(pr,1)
+        J = T0(1:3,4,strcmp(segs,pr{i,3}))';                    % distal segment çerçevesinin orijini = eklem
+        near = vecnorm(Cf - J, 2, 2) < pr{i,4};
+        ia = find(strcmp(fgrp,pr{i,1}) & near);  ib = find(strcmp(fgrp,pr{i,2}) & near);
+        if isempty(ia) || isempty(ib), continue; end
+        d2 = (Cf(ib,1) - Cf(ia,1)').^2 + (Cf(ib,2) - Cf(ia,2)').^2 + (Cf(ib,3) - Cf(ia,3)').^2;
+        gA = strcmp(groups,pr{i,1});  gB = strcmp(groups,pr{i,2});
+        addA = ib(min(d2,[],2) < ov^2);  addB = ia(min(d2,[],1)' < ov^2);
+        member(addA, gA) = true;  member(addB, gB) = true;  ovl = ovl + numel(addA) + numel(addB);
+    end
+end
 solids = struct('group',{},'material',{},'file',{},'color',{},'nTris',{});
 for g = 1:numel(groups)
     G = groups{g};
@@ -71,8 +93,8 @@ for g = 1:numel(groups)
     Vl = (Tg \ [V ones(size(V,1),1)]')';
     Vs = [Vl(:,1) Vl(:,3) -Vl(:,2)];                           % Simscape ekseni
     if G(1) == 'R', Vs(:,3) = Vs(:,3) + dz; elseif G(1) == 'L', Vs(:,3) = Vs(:,3) - dz; end
-    for mt = unique(mat(strcmp(fgrp,G)))'
-        sel = strcmp(fgrp,G) & strcmp(mat,mt{1});
+    for mt = unique(mat(member(:,g)))'
+        sel = member(:,g) & strcmp(mat,mt{1});
         if nnz(sel) < 20, continue; end
         Fg = R.F(sel,:);  [u, ~, ic] = unique(Fg(:));
         Fn = reshape(ic, size(Fg));
@@ -111,7 +133,7 @@ for k = 1:2                                                       % kemer yanın
     ex.link(k) = struct('center',[0 (ztop - 0.01)/2 (zSide(k) + zA(k))/2], ...
         'dims',[0.04 ztop + 0.01 abs(zA(k) - zSide(k))]);
 end
-S = struct('Version',3,'Dir',outDir,'D',D,'solids',solids,'exo',ex,'nTris',sum([solids.nTris]), ...
+S = struct('Version',4,'OverlapTris',ovl,'Dir',outDir,'D',D,'solids',solids,'exo',ex,'nTris',sum([solids.nTris]), ...
     'Note','Yalnız görsel; kütle/atalet OpenSim_Body_Model ve Exo_Parameters (VARSAYIMSAL).');
 save(man,'S');
 end
