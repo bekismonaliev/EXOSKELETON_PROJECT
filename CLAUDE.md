@@ -58,6 +58,9 @@ Mesh gelince (11.12):
 7. Simscape için mesh'i baskın kemiğe göre segment STL'lerine böl (File Solid); kütle ve atalet DEĞİŞMEZ, çapraz doğrulama aynı kalmalı.
 8. Doğrulama: `figure` + `exportgraphics` ile görüntü üret ve görüntülere bak (uifigure/`test_m4_gui(true)` batch'te KULLANILMAZ).
 
+## AÇIK İŞLER (kullanıcı, 11.12.2026)
+- YAPILDI (11.12.2026): Arayüzde hareket listesinde ve 3B sahne başlığında "Yürüme (OpenSim gait2354)" yerine yalnız "Yürüme" yazsın (07_GUI/Exo_Platform_App.m motNames ve başlık metni). Yalnız görünen metin; iç hareket anahtarları, testler ve hesaplar değişmesin. Veri kaynağı docs/ ve tezde belirtilmeye devam eder.
+
 ## MATLAB'ı çalıştırma
 ```bat
 matlab -sd "C:\Users\W11\Documents\EXOSKELETON_PROJECT" -batch "setup_project; validate_project; run_smoke_tests"

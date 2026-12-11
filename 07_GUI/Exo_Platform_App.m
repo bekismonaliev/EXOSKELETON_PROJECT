@@ -12,7 +12,7 @@ cfg = setup_project();
 here = fileparts(mfilename('fullpath'));  root0 = fileparts(here);
 addpath(here);  addpath(fullfile(root0,'02_Exoskeleton_Model'));
 
-motNames = {'Yürüme (OpenSim gait2354)','Merdiven çıkma','Merdiven inme','Çömelme','Öne eğilme'};
+motNames = {'Yürüme','Merdiven çıkma','Merdiven inme','Çömelme','Öne eğilme'};
 motKeys  = {'ML_Yurume','ML_Merdiven_Cikma','ML_Merdiven_Inme','ML_Comelme','ML_One_Egilme'};
 ctlNames = {'PID','Empedans','MPC','Hibrit (kalça MPC + diz/bilek PID)'};
 ctlKeys  = {'PID','IMPEDANCE','MPC','HYBRID'};
