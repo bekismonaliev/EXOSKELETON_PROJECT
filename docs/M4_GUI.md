@@ -80,7 +80,14 @@ Not: Bilek tork sınırı 80 N·m'ye çıkarıldı (`docs/Exo_Design_Requirement
 
 ## Mechanics Explorer görünümü (elle, 11.12.2026)
 
-Zemin ve basamaklar yarı saydam (opaklık 0.3) ve 0.7 m genişlikte; insanı örtmez (`build_exo_bilateral/floorVis`, `Simscape_Simulation_Manager/floorRows`).
+ME görseli (`build_exo_bilateral`, `Simscape_Simulation_Manager/floorRows`, `Human_Mesh_STL`), 11.12.2026 son durum:
+- Zemin ve basamaklar opak (opaklık 1), 1.2 m derinlikte. Kısa süre denenen 0.3 opaklık ve 0.7 m genişlik geri alındı (kullanıcı).
+- Merdivende 24 tuğla. Basamaklar insanın tüm ayak yolunu kapsıyor, her iki uçta 2 basamak fazlası var. Kullanılmayan tuğlalar görünmez.
+- Görsel solid'ler (insan STL'leri, zemin, dış iskelet görselleri) InertiaType 'Custom': 1e-6 kg, atalet 1e-12. 'PointMass' eklemlerin yanında gri ağırlık simgesi çiziyordu.
+- İnsan STL segmentleri eklemde her iki yana ~2.5 cm örtüşüyor (manifest sürüm 4).
+  - Büyük bükülmede (ör. diz 70°, kalça 40°) dizin önünde ve kalçanın arkasında küçük kama biçimli açıklıklar kalabilir: rijit segment sınırı.
+  - Kontrol görseli: `06_Results/20261211_m4/stl_overlap.png`.
+- Bu ayarlar ME'de elle doğrulanmalı (batch'te açılmıyor).
 
 Açılış görünümü koddan ayarlanmıyor:
 - Önceki `meSideView` belgelenmemiş iç fonksiyonları (`simmechanics.sli.internal.explorer.setView/fitView`) kullanıyordu.

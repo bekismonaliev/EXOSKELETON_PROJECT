@@ -511,3 +511,22 @@ Kullanıcı geri bildirimi (4 madde). Hesaplar değişmedi; yalnız görsel katm
   - Fare testi elle (kullanıcı).
 - `docs/M4_GUI.md`'de commit edilmemiş değişiklik bulunmadı; son düzenleme 7759d2f'deydi. Bu düzeltme için belge güncellendi.
 - Yedek: `_backup/20261211/07_GUI/*_B2.m`.
+
+## 2026-12-11 – Mechanics Explorer görseli (yalnız görsel; arayüz ve hesaplar değişmedi)
+- Kullanıcı: ME çalışıyor. d879b74'teki zemin değişiklikleri geri alındı: derinlik 1.2 m, opaklık 1 (62f958b'deki gibi). Kullanılmayan tuğlalar opaklık 0 kaldı (gri nokta düzeltmesi).
+- Gri ağırlık simgeleri: görsel solid'ler (insan STL'leri, zemin/basamak tuğlaları, dış iskelet görselleri) 'PointMass' idi.
+  - Artık 'Custom': kütle 1e-6 kg (aynı), kütle merkezi [0 0 0], atalet [1e-12 1e-12 1e-12], ürünler 0 (`build_exo_bilateral/visInertia`).
+  - CL modelinde 75 görsel solid'in hepsi Custom; PointMass kalmadı. Gerçek kütleli Inertia bloklarına dokunulmadı.
+- Merdivende ME basamakları 4 s'lik yolu kapsamıyordu (sabit 10 basamak, k = -2..7).
+  - `floorRows`: basamaklar ayak yolunun tamamını + her iki uçta 2 basamak kapsıyor.
+  - Tuğla sayısı 10 → 24 (arayüzün en uzun süresi 8 s); 24'ü aşarsa uyarı.
+- İnsan STL segmentleri eklemde birleşmiyordu.
+  - `Human_Mesh_STL` (manifest sürüm 3 → 4): kalça (HAT–uyluk), diz ve bilekte, eklem noktasına 12–15 cm içindeki üçgenlerden komşu gruba 2.5 cm'den yakın olanlar o gruba da ekleniyor. 824 üçgen örtüşme; yeni `R/L_Foot_pants.stl`.
+  - Görsel kontrol (`06_Results/20261211_m4/stl_overlap.png`): diz 0°'de kesintisiz. Diz 70° / kalça 40°'de dizin önünde ve kalçanın arkasında küçük kama açıklıklar kalıyor (rijit segment; 2–3 cm sınırı aşılmadı).
+- Test:
+  - checkcode temiz; regresyon 32/32 birebir aynı; smoke 21/21.
+  - `test_m3_simscape` 4/4, `test_m3_closed_loop` 11/11, `test_m4_mesh` 33/33.
+  - Çapraz doğrulama sayıları önceki koşuyla: hesap sütunlarında en büyük göreli fark 9.7e-7 (`M3_closed_loop`), 9.4e-8 (`M3_exo_mass`). Görsel solid'lerin 1e-12 ataletinden; duvar saati sütunu hariç.
+  - Log: `06_Results/log_20261211_me_gorsel.txt`.
+  - ME görünümü elle doğrulanacak (kullanıcı).
+- Yedek: `_backup/20261211/asama_me_gorsel/`.
